@@ -1,7 +1,7 @@
 # Liquid-Simulations
 A repository dedicated for Liquid Democracy simulations 
 
-## Structure oof the code :
+## Structure of the code :
 
 A class for the delegation forest F :
 - Digraph (NetwrokX package)
