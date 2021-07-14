@@ -8,38 +8,32 @@ import itertools as it
 
 
 class forest:
+    """
+    This class is created by an Election to track delegations that have happened. It stores delegations in a forest
+    structure.
+    """
 
     # The constructors for this class
-    def __init__(self):
+    def __init__(self, n):
+        # create empty graph with n nodes, add edges between them as we add delegations
+        self.G = nx.DiGraph()
+        self.G.add_nodes_from(list(range(n)))
+
+    def add_delegation(self, i, j):
+        """
+        Add a delegation from voter i to voter j.
+        #TODO: This method could check for cycles and not add an edge that is not allowed
+        :param i:
+        :param j:
+        :return:
+        """
+        self.G.add_edge(i, j)
+
+    def get_gurus(self):
+        """
+        Return a list of the node indices that are gurus (have no outgoing edges).
+        :return:
+        """
         pass
 
-    """
-    @:return the probability of retrieving the ground truth, 
-    calculated with dynamic programming.
-    """
-    def pL_dynamic(self):
-        pass
-
-    """
-    @:param iterations - the number of runs to avarage the result on.
-    @:return - the probability of retrieving the ground truth, 
-    calculated with Monte Carlo simulation.
-    """
-    def pL_monteCarlo(self, iterations=100):
-        pass
-
-    """
-    @:return - the probability of retrieving the ground truth, 
-    calculated by brute force over all possible coalitions.
-    """
-
-    def pL_bruteForce(self):
-        pass
-
-    """
-    @:return - the probability of retrieving the ground truth,
-    under direct democracy (using plurality).
-    """
-    def pD(self):
-        pass
 
