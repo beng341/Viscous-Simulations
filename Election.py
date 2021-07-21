@@ -1,19 +1,24 @@
 import numpy as np
 import networkx as nx
+import itertools as it
+import math
+import random
+from scipy.special import binom
 from delegationForest import forest
 
 
 class Election:
 
-    def __init__(self, n):
+    def __init__(self, n, num_samples=1000):
 
         self.n = n
         self.network = nx.Graph()
         self.network_is_set = False
         self.competencies = []
         self.competencies_is_set = False
-        self.delegations = forest()
+        self.delegations = forest(n)
         self.delegations_is_set = False
+        self.num_samples = num_samples
 
     def set_network(self, network_type, args=[]):
         """
@@ -39,7 +44,15 @@ class Election:
         :param args: args required for the competency distribution
         :return:
         """
-        pass
+
+        if isinstance(dist, list):
+            self.competencies = dist
+        elif isinstance(dist, str):
+            if dist == "uniform":
+                self.competencies = np.random.uniform(low=args[0], high=args[1], size=self.n).tolist()
+
+        self.competencies_is_set = True
+
 
     def set_delegations(self, mechanism, args=[]):
         """
@@ -48,7 +61,7 @@ class Election:
         :param args: Any args required for the delegation mechanism
         :return:
         """
-        pass
+        self.delegations_is_set = True
 
     def prob_liquid(self):
         """
@@ -62,10 +75,54 @@ class Election:
     def prob_direct(self):
         """
         Calculate the probability that voters with the current set of competencies will select the correct outcome.
+        If the number of voters is small, calculate this exactly. Otherwise, approximate it.
         :return:
         """
         assert self.network_is_set and self.competencies_is_set and self.delegations_is_set
-        pass
+
+        if self.n < 15:     # could move this threshold to a parameter in the configuration file
+            return self.prob_direct_exact()
+        else:
+            return self.prob_direct_approximate()
+
+    def prob_direct_exact(self):
+        """
+        Calculate the exact probability that voters with the current set of competencies will select the correct outcome
+
+        For each possible number of correct votes in a majority and each set of voters of that size, calculate the
+        chance of exactly that set of voters being correct.
+        :return:
+        """
+
+        success_chance = 0
+        voter_indices = list(range(self.n))
+
+        majority_threshold = self.n - self.n//2
+        for num_correct in range(majority_threshold, self.n+1):
+            for majority_members in it.combinations(voter_indices, num_correct):
+
+                marginal_chance = np.prod([self.competencies[i] if i in majority_members else 1-self.competencies[i] for i in voter_indices])
+                success_chance += marginal_chance
+
+        return success_chance
+
+    def prob_direct_approximate(self):
+        """
+        Approximate the probability that voters with the current set of competencies will select the correct outcome.
+
+        Sample the predetermined number of outcomes and return the average chance that an election turns out correctly.
+        :return:
+        """
+        majority_threshold = self.n - self.n // 2
+
+        num_correct = 0
+        for i in range(self.num_samples):
+            votes = [random.random() < self.competencies[v] for v in range(self.n)]
+            if sum(votes) >= majority_threshold:
+                num_correct += 1
+
+        success_chance = num_correct/self.num_samples
+        return success_chance
 
     def prob_sortition(self):
         """
