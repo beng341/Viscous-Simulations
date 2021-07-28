@@ -42,7 +42,7 @@ class Experiment(object):
         self.delegation_args = config_data["delegation_args"]
 
         self.trials = config_data["trials"]
-        self.num_voters = config_data["num_voters"]
+        self.num_voters = config_data["num_voters"] # will be overwritten if custom network is provided
 
         self.calculate_liquid_prob = config_data["calculate_liquid_prob"]
         self.calculate_direct_prob = config_data["calculate_direct_prob"]
@@ -57,7 +57,9 @@ class Experiment(object):
             dg.add_edges_from(edges)
             self.network_type = dg
 
-    def run(self):
+            self.num_voters = len(dg.nodes)
+
+    def run(self, verbose=True):
         """
         Run the experiment defined by the current variable values.
         Yield the list of results as it is created to allow for saving results incrementally.
@@ -73,6 +75,11 @@ class Experiment(object):
             el.set_network(self.network_type, self.network_args)
             el.set_competencies(self.competencies_dist, self.competencies_args)
             el.set_delegations(self.delegation_mech, self.delegation_args)
+
+            if verbose:
+                print(f"num voters: {el.n}")
+                print(f"# gurus: {len(el.delegations.get_gurus())}")
+                print(f"sorted guru weights: {sorted(el.delegations.get_guru_weights(), reverse=True)}")
 
             if self.calculate_direct_prob:
                 trial_results.append(el.prob_direct())
@@ -92,3 +99,4 @@ if __name__ == "__main__":
 
     for results in ex.run():
         print(f"Trial results: {results}")
+        print()

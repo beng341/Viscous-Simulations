@@ -53,15 +53,43 @@ class Election:
 
         self.competencies_is_set = True
 
-
     def set_delegations(self, mechanism, args=[]):
         """
         Set the delegations using the given mechanism.
+        # TODO: Separate each mechanism into a different method.
         :param mechanism: Most likely a string saying what mechanism to use. Could also pass a delegation function itself
         :param args: Any args required for the delegation mechanism
         :return:
         """
         self.delegations_is_set = True
+
+        if isinstance(mechanism, list):
+            raise NotImplementedError("Still need to implement functionality for custom pre-decided delegations.")
+        elif isinstance(mechanism, str):
+            if mechanism == "random":
+
+                for i in range(self.n):
+
+                    # find random neighbour to delegate to, or try all and find they all lead to a cycle
+                    neighbours = list(self.network.neighbors(i))
+                    random.shuffle(neighbours)
+                    for j in neighbours:
+                        if self.delegations.add_delegation(i, j):
+                            break
+
+            if mechanism == "max":
+                # delegate to most accurate neighbour that won't cause a cycle
+
+                for i in range(self.n):
+
+                    neighbour_acc_pairs = [(self.competencies[n], n) for n in list(self.network.neighbors(i))]
+                    neighbour_acc_pairs.sort(key=lambda x: x[0], reverse=True)   # sort from most to least accurate
+
+                    for (c, j) in neighbour_acc_pairs:
+                        if self.delegations.add_delegation(i, j):
+                            break
+
+        pass
 
     def prob_liquid(self):
         """
@@ -70,7 +98,9 @@ class Election:
         :return:
         """
         assert self.network_is_set and self.competencies_is_set and self.delegations_is_set
+
         pass
+
 
     def prob_direct(self):
         """
