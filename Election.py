@@ -53,6 +53,23 @@ class Election:
 
         self.competencies_is_set = True
 
+    def reset_election(self):
+        """
+        Reset all parameters in order to start a new trial of an election.
+        For now, we reset network, delegations, and competencies. But we could keep some of that constant over several
+        trials if desired.
+        :return:
+        """
+
+        self.competencies = []
+        self.competencies_is_set = False
+
+        self.network = nx.Graph()
+        self.network_is_set = False
+
+        self.delegations = forest(self.n)
+        self.delegations_is_set = False
+
     def set_delegations(self, mechanism, args=[]):
         """
         Set the delegations using the given mechanism.
@@ -83,6 +100,7 @@ class Election:
                 for i in range(self.n):
 
                     neighbour_acc_pairs = [(self.competencies[n], n) for n in list(self.network.neighbors(i))]
+                    neighbour_acc_pairs.append((self.competencies[i], i))
                     neighbour_acc_pairs.sort(key=lambda x: x[0], reverse=True)   # sort from most to least accurate
 
                     for (c, j) in neighbour_acc_pairs:
@@ -99,8 +117,7 @@ class Election:
         """
         assert self.network_is_set and self.competencies_is_set and self.delegations_is_set
 
-        pass
-
+        return self.delegations.accuracy_of_forest(self.competencies)
 
     def prob_direct(self):
         """
