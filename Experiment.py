@@ -79,7 +79,9 @@ class Experiment(object):
             if verbose:
                 print(f"num voters: {el.n}")
                 print(f"# gurus: {len(el.delegations.get_gurus())}")
-                print(f"sorted guru weights: {sorted(el.delegations.get_guru_weights(), reverse=True)}")
+                print(f"sorted guru weights: {sorted(el.delegations.get_guru_weights().values(), reverse=True)}")
+                print(f"guru accuracies: {el.delegations.get_guru_accuracies(el.competencies).values()}")
+                print(f"all accuracies: {el.competencies}")
 
             if self.calculate_direct_prob:
                 trial_results.append(el.prob_direct())
@@ -87,6 +89,8 @@ class Experiment(object):
                 trial_results.append(el.prob_liquid())
             if self.calculate_sortition_prob:
                 trial_results.append(el.prob_sortition())
+
+            el.reset_election()
 
             yield trial_results
 
