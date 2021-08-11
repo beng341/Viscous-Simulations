@@ -125,17 +125,6 @@ class forest:
         mapping = {i: gurus[i] for i in range(len(gurus))}
         nx.relabel_nodes(self.guru_tree, mapping, copy=False)
 
-        # for node in self.guru_tree.nodes:
-        #     print(f"in neighbours of {node}")
-        #     for in_node in self.guru_tree.predecessors(node):
-        #         print(in_node, end=", ")
-        #     print()
-        #     print(f"out neighbours of {node}")
-        #     for out_node in self.guru_tree.successors(node):
-        #         print(out_node, end=", ")
-        #     print()
-        #     print('-------------------')
-
     def accuracy_of_forest(self, all_accuracies):
         """
         Given accuracy of all voters in the entire network, determine the accuracy of system with the current
