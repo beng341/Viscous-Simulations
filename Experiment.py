@@ -1,13 +1,16 @@
-import numpy as np
-import configparser as cp
+import config
 from Election import Election
 import utils.file_utils as fu
 import networkx as nx
+import numpy as np
+import os
 
 
 class Experiment(object):
 
     def __init__(self):
+
+        self.config_data = None
 
         self.network_type = None
         self.network_args = None
@@ -28,36 +31,7 @@ class Experiment(object):
 
         self.num_samples = 1000
 
-    def init_from_config_file(self, file):
-        # config_path = "/Users/ben/PycharmProjects/Liquid-Simulations/election_config.ini"
-        config_data = fu.read_config_file(file)
-
-        self.network_type = config_data["network_type"]
-        self.network_args = config_data["network_args"]
-
-        self.competencies_dist = config_data["competencies_dist"]
-        self.competencies_args = config_data["competencies_args"]
-
-        self.delegation_mech = config_data["delegation_mech"]
-        self.delegation_args = config_data["delegation_args"]
-
-        self.trials = config_data["trials"]
-        self.num_voters = config_data["num_voters"] # will be overwritten if custom network is provided
-
-        self.calculate_liquid_prob = config_data["calculate_liquid_prob"]
-        self.calculate_direct_prob = config_data["calculate_direct_prob"]
-        self.calculate_sortition_prob = config_data["calculate_sortition_prob"]
-
-        self.num_samples = config_data["num_samples"]
-
-        if self.network_type == "custom":
-            path = config_data["network_path"]
-            edges = fu.read_network_file(path)
-            dg = nx.DiGraph()
-            dg.add_edges_from(edges)
-            self.network_type = dg
-
-            self.num_voters = len(dg.nodes)
+        self.results = []
 
     def run(self, verbose=True):
         """
@@ -85,22 +59,84 @@ class Experiment(object):
 
             if self.calculate_direct_prob:
                 trial_results.append(el.prob_direct())
+            else:
+                trial_results.append(-1)
             if self.calculate_liquid_prob:
                 trial_results.append(el.prob_liquid())
+            else:
+                trial_results.append(-1)
             if self.calculate_sortition_prob:
                 trial_results.append(el.prob_sortition())
+            else:
+                trial_results.append(-1)
+
+            self.results.append(trial_results)
 
             el.reset_election()
 
             yield trial_results
 
+    def mean_results(self):
+        """
+        Assuming experiment is complete, return the average accuracy of each different method.
+        :return:
+        """
+        assert len(self.results) == self.trials
 
-if __name__ == "__main__":
-    config_path = "/Users/ben/PycharmProjects/Liquid-Simulations/election_config.ini"
+        arr = np.array(self.results)
+        return arr.mean(axis=0).tolist()
+
+
+def init_from_config_file(config_data):
 
     ex = Experiment()
-    ex.init_from_config_file(file=config_path)
+    ex.config_data = config_data
 
-    for results in ex.run():
-        print(f"Trial results: {results}")
-        print()
+    ex.network_type = config_data["election"]["network_type"]
+    ex.network_args = config_data["election"]["network_args"]
+
+    ex.competencies_dist = config_data["election"]["competencies_dist"]
+    ex.competencies_args = config_data["election"]["competencies_args"]
+
+    ex.delegation_mech = config_data["liquid"]["delegation_mech"]
+    ex.delegation_args = config_data["liquid"]["delegation_args"]
+
+    ex.trials = config_data["experiment"]["trials"]
+    ex.num_voters = config_data["experiment"]["num_voters"] # will be overwritten if custom network is provided
+
+    ex.calculate_liquid_prob = config_data["experiment"]["calculate_liquid_prob"]
+    ex.calculate_direct_prob = config_data["experiment"]["calculate_direct_prob"]
+    ex.calculate_sortition_prob = config_data["experiment"]["calculate_sortition_prob"]
+
+    ex.num_samples = config_data["direct"]["num_samples"]
+
+    if ex.network_type == "custom":
+        path = config_data["election"]["network_path"]
+        edges = fu.read_network_file(path)
+        dg = nx.DiGraph()
+        dg.add_edges_from(edges)
+        ex.network_type = dg
+
+        ex.num_voters = len(dg.nodes)
+
+    return ex
+
+
+if __name__ == "__main__":
+    config_path = os.getcwd() + "/election_config.ini"
+
+    config_data, configparser = config.parse_config_file(config_path)
+
+    all_experiment_params = config.all_experiment_params_from_config_data(config_data)
+    all_experiments = [init_from_config_file(param_dict) for param_dict in all_experiment_params]
+
+    for ex in all_experiments:
+
+        iteration = 0
+        for results in ex.run():
+            print(f"Trial {iteration} results: {results}")
+            print()
+            iteration += 1
+
+    df = fu.dataframe_from_experiments(all_experiments, config_data)
+    fu.save_experiments(configparser, df)
