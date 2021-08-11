@@ -5,7 +5,7 @@ import math
 import random
 from scipy.special import binom
 from delegationForest import forest
-
+import scipy.stats as sts
 
 class Election:
 
@@ -53,7 +53,16 @@ class Election:
         elif isinstance(dist, str):
             if dist == "uniform":
                 self.competencies = np.random.uniform(low=args[0], high=args[1], size=self.n).tolist()
+            if dist == "gaussian":
 
+                lower = args[0]
+                upper = args[1]
+                mu = args[2]
+                sigma = args[3]
+                N = self.n
+
+                self.competencies = sts.truncnorm.rvs(
+                    (lower - mu) / sigma, (upper - mu) / sigma, loc=mu, scale=sigma, size=N)
         self.competencies_is_set = True
 
     def reset_election(self):
@@ -129,8 +138,8 @@ class Election:
         :return:
         """
         assert self.network_is_set and self.competencies_is_set and self.delegations_is_set
-
-        if self.n < 15:     # could move this threshold to a parameter in the configuration file
+        SMALL = 15
+        if self.n < SMALL:     # could move this threshold to a parameter in the configuration file
             return self.prob_direct_exact()
         else:
             return self.prob_direct_approximate()
