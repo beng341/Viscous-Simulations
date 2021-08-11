@@ -20,19 +20,22 @@ class Election:
         self.delegations_is_set = False
         self.num_samples = num_samples
 
-    def set_network(self, network_type, args=[]):
+    def set_network(self, network_type, args=()):
         """
         Create and/or set the network that voters will exist upon.
         :param network_type: A string detailing the type of graph to be used, or an already instantiated nx.Graph object
-        :param args: any args required for the Graph generator
+        :param args: a tuple containing any args required for the Graph generator
         :return:
         """
         if isinstance(network_type, nx.Graph):
             self.network = network_type
+            self.n = len(self.network.nodes)
         elif isinstance(network_type, str):
             if network_type == "complete":
+                args = (self.n, )
                 self.network = nx.complete_graph(*args)
             if network_type == "ER":
+                args = (self.n, ) + args
                 self.network = nx.erdos_renyi_graph(*args)
 
         self.network_is_set = True
@@ -95,7 +98,7 @@ class Election:
                             break
 
             if mechanism == "max":
-                # delegate to most accurate neighbour that won't cause a cycle
+                # delegate to most accurate neighbour that won't cause a cycle, including yourself as an option
 
                 for i in range(self.n):
 

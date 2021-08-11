@@ -1,5 +1,19 @@
-import configparser
-import ast
+import pandas as pd
+import config
+import string
+import random
+import os
+
+
+def random_string(length=8):
+    """
+    Make a random string to be prepended to some set of files that go together.
+    :param length:
+    :return:
+    """
+    letters = string.ascii_letters
+    return ''.join(random.choice(letters) for i in range(length))
+
 
 def read_network_file(filename):
     """
@@ -17,30 +31,115 @@ def read_network_file(filename):
     return edges
 
 
-def read_config_file(filename):
+def dataframe_from_experiments(experiments, config_data):
     """
-    Load a config file formatted according to Python's confiparser standard. Return it as a dictionary.
-    Not the most elegant solution, new values in the config file must be mapped to a type in the data dict.
-    :param filename:
+
+    :param config_data: original config data containing each value to experiment over
     :return:
     """
-    config = configparser.ConfigParser()
-    config.read(filename)
+    # first determine which variables have changed over multiple experiments, if any, by comparing each config dict
+        # e.g. trials and num_voters
+    multi_value_params, single_value_params = config._flatten_multiparam_dict(config_data)
+    if len(multi_value_params) > 0:
+        import itertools
+        param_names, values = zip(*multi_value_params.items())
+        param_combos = [v for v in itertools.product(*values)]
+    else:
+        # if each param has only a single value add some placeholder values to get one combo
+        param_names = [("experiment", "trials")]
+        param_combos = [(config_data["experiment"]["trials"], )]
 
-    data = dict()
-    data["network_type"] = str(config["ELECTION"]["network_type"])
-    data["network_args"] = ast.literal_eval(config["ELECTION"]["network_args"])
-    data["network_path"] = str(config["ELECTION"]["network_path"])
-    data["competencies_dist"] = str(config["ELECTION"]["competencies_dist"])
-    data["competencies_args"] = ast.literal_eval(config["ELECTION"]["competencies_args"])
-    data["delegation_mech"] = str(config["ELECTION"]["delegation_mech"])
-    data["delegation_args"] = ast.literal_eval(config["ELECTION"]["delegation_args"])
-    data["num_samples"] = ast.literal_eval(config["ELECTION"]["num_samples"])
+    param_combos.sort()
 
-    data["trials"] = int(config["EXPERIMENT"]["trials"])
-    data["num_voters"] = int(config["EXPERIMENT"]["num_voters"])
-    data["calculate_direct_prob"] = ast.literal_eval(config["EXPERIMENT"]["calculate_direct_prob"])
-    data["calculate_liquid_prob"] = ast.literal_eval(config["EXPERIMENT"]["calculate_liquid_prob"])
-    data["calculate_sortition_prob"] = ast.literal_eval(config["EXPERIMENT"]["calculate_sortition_prob"])
+    # want list of changed variables: [trials, num_voters] and pairs of values: [(2, 10), (3, 10), (2, 100), (3, 100)]
 
-    return data
+    # add row for each combination of varied param values
+    param_value_rows = []
+    for i, param_name in enumerate(param_names):    # each (section, param name) tuple that was changed
+        row = [param_name]
+        for param_values in param_combos:   # should be tuples with all combinations of param values
+            row.append(param_values[i])
+        param_value_rows.append(row)
+
+    # add row of results for each voting method calculated
+    result_cols = []
+    for param_idx in range(1, len(param_value_rows[0])):    # skip first index, it is the param name
+        # make dict of each param value then find the one experiment that matches those values, add results
+        specific_values = dict()
+        for single_param_row in param_value_rows:
+            specific_values[single_param_row[0]] = single_param_row[param_idx]
+
+        col = []
+        # find the specific experiment that matches the current dict of param values
+        for ex in experiments:
+            if len(result_cols) == 0:
+                # add first column with labels for each voting method used
+                name_col = []
+                if ex.calculate_direct_prob:
+                    name_col.append("direct")
+                if ex.calculate_liquid_prob:
+                    name_col.append("liquid")
+                if ex.calculate_sortition_prob:
+                    name_col.append("sortition")
+                result_cols.append(name_col)
+
+            perfect_match = True
+            for param_name_tuple, param_value in specific_values.items():
+                if ex.config_data[param_name_tuple[0]][param_name_tuple[1]] != param_value:
+                    perfect_match = False
+
+            if perfect_match:
+                ex_results = ex.mean_results()
+                if ex.calculate_direct_prob:
+                    col.append(ex_results[0])
+                if ex.calculate_liquid_prob:
+                    col.append(ex_results[1])
+                if ex.calculate_sortition_prob:
+                    col.append(ex_results[2])
+                result_cols.append(col)
+
+    # transpose the result columns to match the form of param_value_rows
+    result_rows = list(map(list, zip(*result_cols)))
+
+    # from param_names create a good name for the resulting csv
+    changed_params = [name_tuple[1] for name_tuple in param_names]
+    param_part = "-".join(changed_params)
+    random_part = random_string(length=8)
+    filename = f"experiment-{param_part}-{random_part}"
+
+
+    all_rows = param_value_rows + result_rows
+    df = pd.DataFrame(data=all_rows, index=None)
+    df.name = filename
+
+    return df
+
+
+def save_experiments(configparser, df):
+    """
+    Given a named dataframe containing the formatted results of an experiment, save it and the config data that created
+    it to file in the same folder, within the results folder.
+    Create folders that don't exist.
+    :param configparser:
+    :param df:
+    :return:
+    """
+    print(df.name)
+    ex_name = df.name
+
+    # make results directory if it does not exist
+    path = os.path.join(os.getcwd(), f"results")
+    if not os.path.exists(path):
+        os.mkdir(path)
+
+    # make folder to contain the result csv and generating config file
+    path = os.path.join(os.getcwd(), f"results/{ex_name}")
+    if not os.path.exists(path):
+        os.mkdir(path)
+
+    df.to_csv(path + f"/{df.name}.csv", index=False, header=False )
+
+    with open(path + f"/config-{ex_name}.txt", 'w') as f:
+        configparser.write(f)
+
+

@@ -1,2 +1,8 @@
 #The pycharm files
 .idea/*
+
+# mac system files
+.DS_store
+
+# ignore contents of results folder
+results/*
