@@ -3,16 +3,7 @@ import config
 import string
 import random
 import os
-
-
-def random_string(length=8):
-    """
-    Make a random string to be prepended to some set of files that go together.
-    :param length:
-    :return:
-    """
-    letters = string.ascii_letters
-    return ''.join(random.choice(letters) for i in range(length))
+from datetime import datetime
 
 
 def read_network_file(filename):
@@ -104,9 +95,8 @@ def dataframe_from_experiments(experiments, config_data):
     # from param_names create a good name for the resulting csv
     changed_params = [name_tuple[1] for name_tuple in param_names]
     param_part = "-".join(changed_params)
-    random_part = random_string(length=8)
-    filename = f"experiment-{param_part}-{random_part}"
-
+    unique_part = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    filename = f"experiment-{unique_part}-{param_part}"
 
     all_rows = param_value_rows + result_rows
     df = pd.DataFrame(data=all_rows, index=None)
