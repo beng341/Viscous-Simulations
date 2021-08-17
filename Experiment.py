@@ -1,5 +1,6 @@
 import config
 from Election import Election
+from forest_annealing import ForestAnnealing
 import utils.file_utils as fu
 import networkx as nx
 import numpy as np
@@ -20,9 +21,12 @@ class Experiment(object):
 
         self.delegation_mech = None
         self.delegation_args = None
+        self.delegation_chance = None
 
         self.trials = 0
         self.num_voters = 0
+
+        self.use_annealing = False
 
         # the results the experiment will return
         self.calculate_liquid_prob = False
@@ -48,7 +52,7 @@ class Experiment(object):
 
             el.set_network(self.network_type, self.network_args)
             el.set_competencies(self.competencies_dist, self.competencies_args)
-            el.set_delegations(self.delegation_mech, self.delegation_args)
+            el.set_delegations(self.delegation_chance, self.delegation_mech, self.delegation_args)
 
             if verbose:
                 print(f"num voters: {el.n}")
@@ -57,6 +61,7 @@ class Experiment(object):
                 print(f"guru accuracies: {el.delegations.get_guru_accuracies(el.competencies).values()}")
                 print(f"all accuracies: {el.competencies}")
 
+            # add a result value for each method of calculating accuracy
             if self.calculate_direct_prob:
                 trial_results.append(el.prob_direct())
             else:
@@ -65,6 +70,17 @@ class Experiment(object):
                 trial_results.append(el.prob_liquid())
             else:
                 trial_results.append(-1)
+
+            if self.use_annealing:
+                fa = ForestAnnealing(f=el.delegations,
+                                     election=el,
+                                     metric=self.config_data["annealing"]["score_metric"],
+                                     guru_changes=self.config_data["annealing"]["allow_guru_changes"])
+                fa.run_annealing()
+                trial_results.append(el.prob_liquid())
+            else:
+                trial_results.append(-1)
+
             if self.calculate_sortition_prob:
                 trial_results.append(el.prob_sortition())
             else:
@@ -100,6 +116,7 @@ def init_from_config_file(config_data):
 
     ex.delegation_mech = config_data["liquid"]["delegation_mech"]
     ex.delegation_args = config_data["liquid"]["delegation_args"]
+    ex.delegation_chance = config_data["liquid"]["delegation_chance"]
 
     ex.trials = config_data["experiment"]["trials"]
     ex.num_voters = config_data["experiment"]["num_voters"] # will be overwritten if custom network is provided
@@ -109,6 +126,8 @@ def init_from_config_file(config_data):
     ex.calculate_sortition_prob = config_data["experiment"]["calculate_sortition_prob"]
 
     ex.num_samples = config_data["direct"]["num_samples"]
+
+    ex.use_annealing = config_data["annealing"]["use_annealing"]
 
     if ex.network_type == "custom":
         path = config_data["election"]["network_path"]
@@ -133,7 +152,7 @@ if __name__ == "__main__":
     for ex in all_experiments:
 
         iteration = 0
-        for results in ex.run():
+        for results in ex.run(verbose=False):
             print(f"Trial {iteration} results: {results}")
             print()
             iteration += 1
