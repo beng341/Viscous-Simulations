@@ -18,7 +18,7 @@ class ForestAnnealing:
         This is called whenever the basinhopping algorithm takes a new step, should randomly change a number of
         delegations proportional to step_size
         """
-        def __init__(self, annealer, stepsize=10):
+        def __init__(self, annealer, stepsize=20):
             self.annealer = annealer
             self.stepsize = stepsize
 
@@ -38,6 +38,9 @@ class ForestAnnealing:
             for _ in range(real_stepsize):
                 # TODO: should get all voters if allowing changes in gurus
                 delegators = self.annealer.forest.get_delegators()
+                if len(delegators) == 0:
+                    # TODO: should do something more sophisticated if there are no delegators
+                    continue
 
                 d = random.choice(delegators)
                 new_delegate = self.annealer.forest.make_random_delegation(d,
@@ -48,7 +51,10 @@ class ForestAnnealing:
             if start_gurus != end_gurus:
                 print("not optimized away")
 
-            return self.annealer.forest.get_delegators()
+            if len(self.annealer.forest.get_delegators()) == 0:
+                print("everyone delegates")
+
+            return self.annealer.forest.get_gurus()
 
     def score_delegations(self):
         """
@@ -111,7 +117,7 @@ class ForestAnnealing:
     def run_annealing(self, niter=100):
 
         take_step = self.StepFunc(self)
-        x0 = self.forest.get_delegators()
+        x0 = self.forest.get_gurus()
         ret = basinhopping(self.score_delegations(), x0=x0, niter=niter, take_step=take_step,
                            disp=True, callback=self.callback_func())
         print(f"Global min: x = {ret.x} found in {ret.nit} iterations")
