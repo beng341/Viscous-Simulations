@@ -20,6 +20,7 @@ def parse_config_file(filename):
     all_params["liquid"] = _liquid_config(config)
     all_params["direct"] = _direct_config(config)
     all_params["sortition"] = _sortition_config(config)
+    all_params["annealing"] = _annealing_config(config)
 
     return all_params, config
 
@@ -67,7 +68,7 @@ def _liquid_config(config):
     results = dict()
     results["delegation_mech"] = ast.literal_eval(config.get("liquid", "delegation_mech", fallback="random"))
     results["delegation_args"] = ast.literal_eval(config.get("liquid", "delegation_args", fallback="[]"))
-    results["delegation_chance"] = ast.literal_eval(config.get("election", "delegation_chance", fallback="0.5"))
+    results["delegation_chance"] = ast.literal_eval(config.get("liquid", "delegation_chance", fallback="0.5"))
     return results
 
 
@@ -90,6 +91,19 @@ def _sortition_config(config):
     """
     results = dict()
     results["sortition_chance"] = ast.literal_eval(config.get("sortition", "sortition_chance", fallback="0.1"))
+    return results
+
+
+def _annealing_config(config):
+    """
+
+    :param config:
+    :return:
+    """
+    results = dict()
+    results["use_annealing"] = ast.literal_eval(config.get("annealing", "use_annealing", fallback="False"))
+    results["score_metric"] = ast.literal_eval(config.get("annealing", "score_metric", fallback="group accuracy"))
+    results["allow_guru_changes"] = ast.literal_eval(config.get("annealing", "allow_guru_changes", fallback="False"))
     return results
 
 

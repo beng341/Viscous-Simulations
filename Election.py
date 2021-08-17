@@ -1,11 +1,10 @@
 import numpy as np
 import networkx as nx
 import itertools as it
-import math
 import random
-from scipy.special import binom
 from delegationForest import forest
 import scipy.stats as sts
+
 
 class Election:
 
@@ -18,6 +17,7 @@ class Election:
         self.competencies_is_set = False
         self.delegations = forest(n)
         self.delegations_is_set = False
+        self.delegation_chance = 1
         self.num_samples = num_samples
 
     def set_network(self, network_type, args=()):
@@ -82,7 +82,7 @@ class Election:
         self.delegations = forest(self.n)
         self.delegations_is_set = False
 
-    def set_delegations(self, mechanism, args=[]):
+    def set_delegations(self, delegation_chance, mechanism, args=[]):
         """
         Set the delegations using the given mechanism.
         # TODO: Separate each mechanism into a different method.
@@ -91,25 +91,28 @@ class Election:
         :return:
         """
         self.delegations_is_set = True
+        self.delegation_chance = delegation_chance
 
         if isinstance(mechanism, list):
             raise NotImplementedError("Still need to implement functionality for custom pre-decided delegations.")
         elif isinstance(mechanism, str):
-            if mechanism == "random":
 
-                for i in range(self.n):
+            for i in range(self.n):
+                if random.random() > self.delegation_chance:
+                    # this voter will "choose" to not delegate
+                    continue
 
+                if mechanism == "random":
                     # find random neighbour to delegate to, or try all and find they all lead to a cycle
+
                     neighbours = list(self.network.neighbors(i))
                     random.shuffle(neighbours)
                     for j in neighbours:
                         if self.delegations.add_delegation(i, j):
                             break
 
-            if mechanism == "max":
-                # delegate to most accurate neighbour that won't cause a cycle, including yourself as an option
-
-                for i in range(self.n):
+                if mechanism == "max":
+                    # delegate to most accurate neighbour that won't cause a cycle, including yourself as an option
 
                     neighbour_acc_pairs = [(self.competencies[n], n) for n in list(self.network.neighbors(i))]
                     neighbour_acc_pairs.append((self.competencies[i], i))
@@ -118,8 +121,6 @@ class Election:
                     for (c, j) in neighbour_acc_pairs:
                         if self.delegations.add_delegation(i, j):
                             break
-
-        pass
 
     def prob_liquid(self):
         """

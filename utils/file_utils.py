@@ -70,6 +70,8 @@ def dataframe_from_experiments(experiments, config_data):
                     name_col.append("direct")
                 if ex.calculate_liquid_prob:
                     name_col.append("liquid")
+                if ex.use_annealing:
+                    name_col.append("liquid-annealing")
                 if ex.calculate_sortition_prob:
                     name_col.append("sortition")
                 result_cols.append(name_col)
@@ -85,8 +87,10 @@ def dataframe_from_experiments(experiments, config_data):
                     col.append(ex_results[0])
                 if ex.calculate_liquid_prob:
                     col.append(ex_results[1])
-                if ex.calculate_sortition_prob:
+                if ex.use_annealing:
                     col.append(ex_results[2])
+                if ex.calculate_sortition_prob:
+                    col.append(ex_results[3])
                 result_cols.append(col)
 
     # transpose the result columns to match the form of param_value_rows

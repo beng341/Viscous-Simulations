@@ -4,7 +4,7 @@ import sys
 
 # The main package behind the graph data structures.
 import networkx as nx
-import itertools as it
+import random
 
 
 class forest:
@@ -49,8 +49,6 @@ class forest:
         except nx.NetworkXNoCycle:
             cycle = False
 
-        # TODO: Test this!
-
         if cycle:
             # remove newly added edge
             # add back old delegations
@@ -60,13 +58,39 @@ class forest:
 
         return True
 
+    def make_random_delegation(self, delegator, voter_network, allow_guru_changes=False):
+        """
+        Have the given node make a random delegation. Based on the parameter, this may be a delegation to itself which
+        causes the node to become (or remain) a guru. No guarantee that the result will be different than the
+        current delegation.
+        :param delegator: index of the voter changing their delegation
+        :param voter_network: The network the voters exist upon
+        :param allow_guru_changes:
+        :return:
+        """
+        neighbors = list(voter_network.neighbors(delegator))
+        if allow_guru_changes:
+            neighbors.append(delegator)
+
+        new_delegate = random.choice(neighbors)
+        self.add_delegation(delegator, new_delegate)
+        return new_delegate
+
     def get_gurus(self):
         """
-        Return a list of the node indices that are gurus (have no outgoing edges).
+        Return a list of the node indices that are gurus (have no outgoing edges). The result has no ordering guarantee.
         :return:
         """
         sink_nodes = [node for node in self.G.nodes() if self.G.out_degree(node) == 0]
         return sink_nodes
+
+    def get_delegators(self):
+        """
+        Return a list of the node indices that delegate (have an outgoing edge). The result has no ordering guarantee.
+        :return:
+        """
+        delegating_nodes = [node for node in self.G.nodes() if self.G.out_degree(node) == 1]
+        return delegating_nodes
 
     def get_guru_of_voter(self, voter):
         """
@@ -110,6 +134,20 @@ class forest:
         :return:
         """
         return {i: all_accuracies[i] for i in self.get_gurus()}
+
+    def get_delegation_list(self):
+        """
+        Return a list of length n where element i is the voter that voter i delegates to, or i if i is a guru.
+        :return:
+        """
+        # TODO: Consider making this a parameter that is updated whenever a delegation changes
+        delegations = []
+        for i in range(len(self.G.nodes)):
+            if self.G.out_degree(i) > 0:
+                delegations.append(list(self.G.successors(i))[0])
+            else:
+                delegations.append(i)
+        return delegations
 
     def create_guru_tree(self):
         """
