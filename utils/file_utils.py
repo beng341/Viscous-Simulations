@@ -22,10 +22,21 @@ def read_network_file(filename):
     return edges
 
 
+def file_paths_in_folder(folder_path, format=".txt"):
+    """
+    Return a list of paths, one for each file in a given folder.
+    :param folder_path:
+    :return:
+    """
+    file_paths = [f for f in os.listdir(folder_path) if os.path.isfile(os.path.join(folder_path, f)) if f.endswith(format)]
+    return file_paths
+
+
 def dataframe_from_experiments(experiments, config_data):
     """
-
-    :param config_data: original config data containing each value to experiment over
+    From a list of experiments and the config data create a Dataframe which is used to save the results in a csv.
+    From the config data identify which parameters have varied over experiments and  create a row for each of them.
+    :param config_data: original config data loaded from file which contains each value to experiment over
     :return:
     """
     # first determine which variables have changed over multiple experiments, if any, by comparing each config dict

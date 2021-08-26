@@ -5,6 +5,7 @@ import utils.file_utils as fu
 import networkx as nx
 import numpy as np
 import os
+import copy
 
 
 class Experiment(object):
@@ -103,34 +104,69 @@ class Experiment(object):
         return arr.mean(axis=0).tolist()
 
 
-def init_from_config_file(config_data):
+def experiments_from_config_params(all_experiment_params):
 
+    all_experiments = []
+
+    for param_dict in all_experiment_params:
+        ex = single_experiment_from_config(param_dict)
+        all_experiments.append(ex)
+
+    return all_experiments
+
+
+def single_experiment_from_config(param_dict):
+    """
+
+    :param param_dict:
+    :return:
+    """
     ex = Experiment()
-    ex.config_data = config_data
+    ex.config_data = param_dict
 
-    ex.network_type = config_data["election"]["network_type"]
-    ex.network_args = config_data["election"]["network_args"]
+    ex.network_type = param_dict["election"]["network_type"]
+    ex.network_args = param_dict["election"]["network_args"]
 
-    ex.competencies_dist = config_data["election"]["competencies_dist"]
-    ex.competencies_args = config_data["election"]["competencies_args"]
+    ex.competencies_dist = param_dict["election"]["competencies_dist"]
+    ex.competencies_args = param_dict["election"]["competencies_args"]
 
-    ex.delegation_mech = config_data["liquid"]["delegation_mech"]
-    ex.delegation_args = config_data["liquid"]["delegation_args"]
-    ex.delegation_chance = config_data["liquid"]["delegation_chance"]
+    ex.delegation_mech = param_dict["liquid"]["delegation_mech"]
+    ex.delegation_args = param_dict["liquid"]["delegation_args"]
+    ex.delegation_chance = param_dict["liquid"]["delegation_chance"]
 
-    ex.trials = config_data["experiment"]["trials"]
-    ex.num_voters = config_data["experiment"]["num_voters"] # will be overwritten if custom network is provided
+    ex.trials = param_dict["experiment"]["trials"]
+    ex.num_voters = param_dict["experiment"]["num_voters"]  # will be overwritten if custom network is provided
 
-    ex.calculate_liquid_prob = config_data["experiment"]["calculate_liquid_prob"]
-    ex.calculate_direct_prob = config_data["experiment"]["calculate_direct_prob"]
-    ex.calculate_sortition_prob = config_data["experiment"]["calculate_sortition_prob"]
+    ex.calculate_liquid_prob = param_dict["experiment"]["calculate_liquid_prob"]
+    ex.calculate_direct_prob = param_dict["experiment"]["calculate_direct_prob"]
+    ex.calculate_sortition_prob = param_dict["experiment"]["calculate_sortition_prob"]
 
-    ex.num_samples = config_data["direct"]["num_samples"]
+    ex.num_samples = param_dict["direct"]["num_samples"]
 
-    ex.use_annealing = config_data["annealing"]["use_annealing"]
+    ex.use_annealing = param_dict["annealing"]["use_annealing"]
 
-    if ex.network_type == "custom":
-        path = config_data["election"]["network_path"]
+    if ex.network_type == "folder":
+        # get file paths from file_utils
+        # for each file path:
+            # deepcopy param_dict
+            # change network type to custom and add network path attribute
+            # call this recursively
+
+        folder_path = param_dict["election"]["network_path"]
+        if not os.path.isabs(folder_path):
+            folder_path = os.path.abspath(folder_path)
+        paths = fu.file_paths_in_folder(folder_path=folder_path)
+
+        batch_experiments = []
+        for path in paths:
+            new_param_dict = copy.deepcopy(param_dict)
+            new_param_dict["election"]["network_type"] = "custom"
+            new_param_dict["election"]["network_path"] = os.path.join(folder_path, path)
+
+            batch_experiments.append(single_experiment_from_config(new_param_dict))
+        return batch_experiments
+    elif ex.network_type == "custom":
+        path = param_dict["election"]["network_path"]
         edges = fu.read_network_file(path)
         dg = nx.DiGraph()
         dg.add_edges_from(edges)
@@ -141,21 +177,49 @@ def init_from_config_file(config_data):
     return ex
 
 
+def run_batch_experiments(experiments):
+    """
+    Run a list of experiments. Compute result metrics on the entire list of experiments as a whole.
+    :return:
+    """
+    for ex in experiments:
+        run_single_experiment(ex)
+
+def run_single_experiment(experiment):
+    """
+    Run one experiment. Compute results (e.g. mean liquid acc over all trials) only for the single experiment.
+    :param experiment:
+    :return: No return value needed since the experiment will save the results.
+    """
+    iteration = 0
+    for results in experiment.run(verbose=False):
+        print(f"Trial {iteration} results: {results}")
+        print()
+        iteration += 1
+
+
 if __name__ == "__main__":
+
     config_path = os.getcwd() + "/election_config.ini"
 
-    config_data, configparser = config.parse_config_file(config_path)
+    param_dict, configparser = config.parse_config_file(config_path)
 
-    all_experiment_params = config.all_experiment_params_from_config_data(config_data)
-    all_experiments = [init_from_config_file(param_dict) for param_dict in all_experiment_params]
+    all_experiment_params = config.all_experiment_params_from_config_data(param_dict)
+    all_experiments = experiments_from_config_params(all_experiment_params)
+    # all_experiments = [init_from_config_file(param_dict) for param_dict in all_experiment_params]
 
     for ex in all_experiments:
 
-        iteration = 0
-        for results in ex.run(verbose=False):
-            print(f"Trial {iteration} results: {results}")
-            print()
-            iteration += 1
+        if isinstance(ex, list):
+            run_batch_experiments(ex)
+        elif isinstance(ex, Experiment):
+            run_single_experiment(ex)
 
-    df = fu.dataframe_from_experiments(all_experiments, config_data)
+        # iteration = 0
+        # for results in ex.run(verbose=False):
+        #     print(f"Trial {iteration} results: {results}")
+        #     print()
+        #     iteration += 1
+
+    df = fu.dataframe_from_experiments(all_experiments, param_dict)
     fu.save_experiments(configparser, df)
