@@ -36,6 +36,8 @@ class Election:
                                                       num_nodes=self.n,
                                                       args=args)
 
+        self.network = nu.validate_network(self.network)
+
         self.network_is_set = True
 
     def set_competencies(self, dist, args=[]):

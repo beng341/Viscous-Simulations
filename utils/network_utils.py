@@ -47,6 +47,25 @@ def generate_many_networks(network_type, all_n, all_args, networks_per_param_set
     return networks
 
 
+def validate_network(network):
+    """
+    Given a Graph with n nodes, relabel the nodes so that they have consecutive labels from 0:n-1.
+    This may not be the case if generating networks with low attachment probability. e.g. If we are loading the edges of
+    a network with 10 nodes where node 2 doesn't have any edges it will not be in the network and the network will have
+    only 9 nodes which causes issues with other functions..
+    :param network:
+    :return:
+    """
+    nodes = list(network.nodes)
+    nodes.sort()
+
+    new_labels = dict()
+    for i in range(len(nodes)):
+        new_labels[nodes[i]] = i
+
+    return nx.relabel_nodes(network, mapping=new_labels, copy=True)
+
+
 def save_network_to_file(path, network):
     """
     Save the edge data for the given network to a file at the given directory.
