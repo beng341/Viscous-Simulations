@@ -112,10 +112,10 @@ def all_experiment_params_from_config_data(config_data):
 
     :param config_data: Single dict containing data required to initialize all experiments specified by the config file
     that was read.
-    :return: List with each element complete configuration data for a single experiment
+    :return: List with each element containing complete configuration data for a single experiment
     """
 
-    # each element of config_data should be a dict corresponding to the values in a single section of the config file
+    # each element of param_dict should be a dict corresponding to the values in a single section of the config file
     # first "flatten" that dict, then get all combinations of values, then "unflatten" each result dict
 
     # identify all the parameters that are lists and will therefore lead to multiple experiments

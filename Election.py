@@ -4,6 +4,7 @@ import itertools as it
 import random
 from delegationForest import forest
 import scipy.stats as sts
+from utils import network_utils as nu
 
 
 class Election:
@@ -31,12 +32,9 @@ class Election:
             self.network = network_type
             self.n = len(self.network.nodes)
         elif isinstance(network_type, str):
-            if network_type == "complete":
-                args = (self.n, )
-                self.network = nx.complete_graph(*args)
-            if network_type == "ER":
-                args = (self.n, ) + args
-                self.network = nx.erdos_renyi_graph(*args)
+            self.network = nu.generate_single_network(network_type=network_type,
+                                                      num_nodes=self.n,
+                                                      args=args)
 
         self.network_is_set = True
 
