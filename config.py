@@ -16,6 +16,7 @@ def parse_config_file(filename):
 
     # organize param values by section of config file
     all_params["experiment"] = _experiment_config(config)
+    all_params["output"] = _output_config(config)
     all_params["election"] = _election_config(config)
     all_params["liquid"] = _liquid_config(config)
     all_params["direct"] = _direct_config(config)
@@ -39,6 +40,21 @@ def _experiment_config(config):
     results["calculate_liquid_prob"] = config.getboolean("experiment", "calculate_liquid_prob", fallback=False)
     results["calculate_sortition_prob"] = config.getboolean("experiment", "calculate_sortition_prob", fallback=False)
 
+    return results
+
+
+def _output_config(config):
+    """
+
+    :param config:
+    :return:
+    """
+    results = dict()
+    results["direct_acc"] = ast.literal_eval(config.get("output", "direct_acc", fallback="False"))
+    results["liquid_acc"] = ast.literal_eval(config.get("output", "liquid_acc", fallback="False"))
+    results["sortition_acc"] = ast.literal_eval(config.get("output", "sortition_acc", fallback="False"))
+    results["annealing_acc"] = ast.literal_eval(config.get("output", "sortition_acc", fallback="False"))
+    results["num_gurus"] = ast.literal_eval(config.get("output", "num_gurus", fallback="False"))
     return results
 
 

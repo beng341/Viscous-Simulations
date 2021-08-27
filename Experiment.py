@@ -1,14 +1,14 @@
 import config
 from Election import Election
 from forest_annealing import ForestAnnealing
-import utils.file_utils as fu
+from utils import file_utils as fu
 import networkx as nx
 import numpy as np
 import os
 import copy
 
 
-class Experiment(object):
+class Experiment:
 
     def __init__(self):
 
@@ -36,6 +36,7 @@ class Experiment(object):
 
         self.num_samples = 1000
 
+        self.elections = []
         self.results = []
 
     def run(self, verbose=True):
@@ -45,9 +46,8 @@ class Experiment(object):
         :return:
         """
 
-        el = Election(self.num_voters, num_samples=self.num_samples)
-
         for i in range(self.trials):
+            el = Election(self.num_voters, num_samples=self.num_samples)
             print(f"Starting trial #{i}")
             trial_results = []
 
@@ -87,9 +87,8 @@ class Experiment(object):
             else:
                 trial_results.append(-1)
 
+            self.elections.append(el)
             self.results.append(trial_results)
-
-            el.reset_election()
 
             yield trial_results
 
@@ -102,6 +101,55 @@ class Experiment(object):
 
         arr = np.array(self.results)
         return arr.mean(axis=0).tolist()
+
+
+def experiment_results_dict(config_data, experiment):
+    """
+    Return a dict containing all the results requested in the output section of the config file.
+    Return dict should have two entries, one giving a list of the names of each output and another giving the value of
+    each output variable.
+    TODO: This description of return values is wrong. Should update.
+    :param config_data:
+    :param experiment: A single experiment or a batch of experiments.
+    :return:
+    """
+
+    # so that we can assume experiment is a list of Experiments
+    # can't check if it is an Experiment directly due to weird python reasons related to executing this file as main
+    if not isinstance(experiment, list):
+        experiment = [experiment]
+
+
+    # can we assume that config_data output section is the same in each experiment?
+    # then we can just use the config data from any single experiment
+    # nvm, if it's the same in all we can also pass it in from the calling function
+
+    results = dict()
+
+    if "direct_acc" in config_data["output"]:
+        ex_results = [ex.mean_results() for ex in experiment]
+        accs = [r[0] for r in ex_results]
+        results["direct_acc"] = np.mean(accs)
+
+    if "liquid_acc" in config_data["output"]:
+        ex_results = [ex.mean_results() for ex in experiment]
+        accs = [r[1] for r in ex_results]
+        results["liquid_acc"] = np.mean(accs)
+
+    if "annealing_acc" in config_data["output"]:
+        ex_results = [ex.mean_results() for ex in experiment]
+        accs = [r[2] for r in ex_results]
+        results["annealing_acc"] = np.mean(accs)
+
+    if "sortition_acc" in config_data["output"]:
+        ex_results = [ex.mean_results() for ex in experiment]
+        accs = [r[3] for r in ex_results]
+        results["sortition_acc"] = np.mean(accs)
+
+    if "num_gurus" in config_data["output"]:
+        results["num_gurus"] = -1
+
+    return results
 
 
 def experiments_from_config_params(all_experiment_params):

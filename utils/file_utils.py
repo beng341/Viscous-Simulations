@@ -3,6 +3,7 @@ import config
 import string
 import random
 import os
+import Experiment
 from datetime import datetime
 
 
@@ -63,45 +64,44 @@ def dataframe_from_experiments(experiments, config_data):
             row.append(param_values[i])
         param_value_rows.append(row)
 
+    ex_results_dict = dict()
+    for ex in experiments:
+        ex_results = Experiment.experiment_results_dict(config_data, ex)
+        ex_results_dict[tuple(ex)] = ex_results
+
     # add row of results for each voting method calculated
     result_cols = []
+    param_name_col = list(list(ex_results_dict.values())[0].keys())
+    result_cols.append(param_name_col)
+
     for param_idx in range(1, len(param_value_rows[0])):    # skip first index, it is the param name
         # make dict of each param value then find the one experiment that matches those values, add results
         specific_values = dict()
         for single_param_row in param_value_rows:
             specific_values[single_param_row[0]] = single_param_row[param_idx]
 
-        col = []
         # find the specific experiment that matches the current dict of param values
         for ex in experiments:
-            if len(result_cols) == 0:
-                # add first column with labels for each voting method used
-                name_col = []
-                if ex.calculate_direct_prob:
-                    name_col.append("direct")
-                if ex.calculate_liquid_prob:
-                    name_col.append("liquid")
-                if ex.use_annealing:
-                    name_col.append("liquid-annealing")
-                if ex.calculate_sortition_prob:
-                    name_col.append("sortition")
-                result_cols.append(name_col)
 
             perfect_match = True
             for param_name_tuple, param_value in specific_values.items():
-                if ex.config_data[param_name_tuple[0]][param_name_tuple[1]] != param_value:
-                    perfect_match = False
+
+                if isinstance(ex, list):
+                    if ex[0].config_data[param_name_tuple[0]][param_name_tuple[1]] != param_value:
+                        perfect_match = False
+                else:
+                    if ex.config_data[param_name_tuple[0]][param_name_tuple[1]] != param_value:
+                        perfect_match = False
 
             if perfect_match:
-                ex_results = ex.mean_results()
-                if ex.calculate_direct_prob:
-                    col.append(ex_results[0])
-                if ex.calculate_liquid_prob:
-                    col.append(ex_results[1])
-                if ex.use_annealing:
-                    col.append(ex_results[2])
-                if ex.calculate_sortition_prob:
-                    col.append(ex_results[3])
+
+                ex_results = ex_results_dict[tuple(ex)]
+
+                col = []
+
+                for result_name in param_name_col:
+                    col.append(ex_results[result_name])
+
                 result_cols.append(col)
 
     # transpose the result columns to match the form of param_value_rows
