@@ -67,7 +67,8 @@ def dataframe_from_experiments(experiments, config_data):
     ex_results_dict = dict()
     for ex in experiments:
         ex_results = Experiment.experiment_results_dict(config_data, ex)
-        ex_results_dict[tuple(ex)] = ex_results
+        ex_key = tuple(ex) if isinstance(ex, list) else tuple([ex])
+        ex_results_dict[ex_key] = ex_results
 
     # add row of results for each voting method calculated
     result_cols = []
@@ -95,7 +96,8 @@ def dataframe_from_experiments(experiments, config_data):
 
             if perfect_match:
 
-                ex_results = ex_results_dict[tuple(ex)]
+                ex_key = tuple(ex) if isinstance(ex, list) else tuple([ex])
+                ex_results = ex_results_dict[ex_key]
 
                 col = []
 
