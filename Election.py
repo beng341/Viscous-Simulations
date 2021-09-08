@@ -5,6 +5,7 @@ import random
 from delegationForest import forest
 import scipy.stats as sts
 from utils import network_utils as nu
+import math
 
 
 class Election:
@@ -19,6 +20,7 @@ class Election:
         self.delegations = forest(n)
         self.delegations_is_set = False
         self.delegation_chance = 1
+        self.sortition_amount = 1
         self.num_samples = num_samples
 
     def set_network(self, network_type, args=()):
@@ -143,7 +145,7 @@ class Election:
         if self.n < SMALL:     # could move this threshold to a parameter in the configuration file
             return self.prob_direct_exact()
         else:
-            return self.prob_direct_approximate()
+            return self.prob_correct_approximate(self.competencies)
 
     def prob_direct_exact(self):
         """
@@ -166,28 +168,62 @@ class Election:
 
         return success_chance
 
-    def prob_direct_approximate(self):
+    def prob_correct_approximate(self, voter_competencies, weights=None):
         """
         Approximate the probability that voters with the current set of competencies will select the correct outcome.
 
         Sample the predetermined number of outcomes and return the average chance that an election turns out correctly.
         :return:
         """
-        majority_threshold = self.n - self.n // 2
+        if weights is None:
+            weights = [1 for _ in voter_competencies]
+        num_voters = len(voter_competencies)
+        # majority_threshold = num_voters - num_voters // 2
+        majority_threshold = sum(weights) - sum(weights) / 2
 
         num_correct = 0
         for i in range(self.num_samples):
-            votes = [random.random() < self.competencies[v] for v in range(self.n)]
-            if sum(votes) >= majority_threshold:
+            votes = [random.random() < voter_competencies[v] for v in range(num_voters)]
+            correct_weight = [weights[i] if votes[i] else 0 for i in range(num_voters)]
+            if sum(correct_weight) >= majority_threshold:
                 num_correct += 1
 
         success_chance = num_correct/self.num_samples
         return success_chance
 
-    def prob_sortition(self):
+    def prob_sortition(self, sortition_amount, sortition_method):
         """
         Calculate the probability that voters chosen by some sortition mechanism will select the correct outcome
         :return:
         """
-        assert self.network_is_set and self.competencies_is_set and self.delegations_is_set
-        pass
+        assert self.network_is_set and self.competencies_is_set
+
+        if 0 < sortition_amount < 1:
+            num_voters = int(sortition_amount * self.n)
+        elif sortition_amount >= 1:
+            num_voters = int(sortition_amount)
+        else:
+            raise ValueError("Must pass in a positive value for sortition amount.")
+
+        weights = None
+        if sortition_method == "random":
+            voter_competencies = random.sample(self.competencies, k=num_voters)
+
+        elif sortition_method == "weighted random":
+            voter_competencies = random.sample(self.competencies, k=num_voters)
+            weights = [math.log2(p/(1-p)) for p in voter_competencies]
+            weights = [float(i) / sum(weights) for i in weights]
+
+        elif sortition_method == "most accurate":
+            all_competencies = sorted(self.competencies, reverse=True)
+            voter_competencies = all_competencies[0:num_voters]
+
+        elif sortition_method == "weighted most accurate":
+            all_competencies = sorted(self.competencies, reverse=True)
+            voter_competencies = all_competencies[0:num_voters]
+            weights = [math.log2(p / (1 - p)) for p in voter_competencies]
+            weights = [float(i) / sum(weights) for i in weights]
+        else:
+            raise ValueError(f"Passed {sortition_method} as sortition_method which is not a supported value.")
+
+        return self.prob_correct_approximate(voter_competencies, weights)
