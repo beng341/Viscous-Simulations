@@ -106,7 +106,8 @@ def _sortition_config(config):
     :return:
     """
     results = dict()
-    results["sortition_chance"] = ast.literal_eval(config.get("sortition", "sortition_chance", fallback="0.1"))
+    results["sortition_amount"] = ast.literal_eval(config.get("sortition", "sortition_amount", fallback="0.1"))
+    results["sortition_method"] = ast.literal_eval(config.get("sortition", "sortition_method", fallback="random"))
     return results
 
 
