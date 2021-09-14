@@ -17,19 +17,20 @@ def read_network_file(filename):
     file = open(filename, "r")
     edges = []
     for line in file.readlines():
+        line = line.replace("\t", " ").rstrip()
         nodes = line.split(" ")
         edges.append(tuple([int(node) for node in nodes]))
 
     return edges
 
 
-def file_paths_in_folder(folder_path, format=".txt"):
+def file_paths_in_folder(folder_path, extension=".txt"):
     """
     Return a list of paths, one for each file in a given folder.
     :param folder_path:
     :return:
     """
-    file_paths = [f for f in os.listdir(folder_path) if os.path.isfile(os.path.join(folder_path, f)) if f.endswith(format)]
+    file_paths = [f for f in os.listdir(folder_path) if os.path.isfile(os.path.join(folder_path, f)) if f.endswith(extension)]
     return file_paths
 
 
