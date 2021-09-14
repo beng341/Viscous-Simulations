@@ -6,6 +6,7 @@ import networkx as nx
 import numpy as np
 import os
 import copy
+import sys
 
 
 class Experiment:
@@ -209,7 +210,7 @@ def single_experiment_from_config(param_dict):
         folder_path = param_dict["election"]["network_path"]
         if not os.path.isabs(folder_path):
             folder_path = os.path.abspath(folder_path)
-        paths = fu.file_paths_in_folder(folder_path=folder_path)
+        paths = fu.file_paths_in_folder(folder_path=folder_path, extension=".edges")
 
         batch_experiments = []
         for path in paths:
@@ -255,6 +256,10 @@ def run_single_experiment(experiment):
 if __name__ == "__main__":
 
     config_path = os.getcwd() + "/election_config.ini"
+
+    s = sys.argv
+    if len(sys.argv) > 1:
+        config_path = f"{os.getcwd()}/{sys.argv[1]}"
 
     param_dict, configparser = config.parse_config_file(config_path)
 
