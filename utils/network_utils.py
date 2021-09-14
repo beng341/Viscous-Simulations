@@ -80,7 +80,7 @@ def save_network_to_file(path, network):
         network_string += f"{e1} {e2}\n"
 
     # get file name for network
-    network_name = f"{network.name}-{len(network.nodes)}-{int(time.time()*10000)}.txt"
+    network_name = f"{network.name}-{len(network.nodes)}-{int(time.time()*10000)}.edges"
 
     network_name = os.path.join(path, network_name)
     network_name = os.path.abspath(network_name)
@@ -92,8 +92,8 @@ def save_network_to_file(path, network):
 
 
 if __name__ == "__main__":
-    all_n = [10, 10, 10, 100, 100, 100]
-    all_args = [(0.2, ), (0.4, ), (0.6, ), (0.2, ), (0.4, ), (0.6, )]
+    all_n = [20, 50]
+    all_args = [(0.1, ), (0.1, )]
     repetitions = 3
 
     networks = generate_many_networks(network_type="ER",
