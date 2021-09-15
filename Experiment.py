@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 import config
 from Election import Election
 from forest_annealing import ForestAnnealing
