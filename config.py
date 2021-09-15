@@ -34,6 +34,7 @@ def _experiment_config(config):
     """
     results = dict()
 
+    results["experiment_name"] = ast.literal_eval(config.get("experiment", "experiment_name", fallback="unnamed"))
     results["trials"] = ast.literal_eval(config.get("experiment", "trials", fallback="10"))
     results["num_voters"] = ast.literal_eval(config.get("experiment", "num_voters", fallback="100"))
     results["calculate_direct_prob"] = config.getboolean("experiment", "calculate_direct_prob", fallback=False)
@@ -53,8 +54,9 @@ def _output_config(config):
     results["direct_acc"] = ast.literal_eval(config.get("output", "direct_acc", fallback="False"))
     results["liquid_acc"] = ast.literal_eval(config.get("output", "liquid_acc", fallback="False"))
     results["sortition_acc"] = ast.literal_eval(config.get("output", "sortition_acc", fallback="False"))
-    results["annealing_acc"] = ast.literal_eval(config.get("output", "sortition_acc", fallback="False"))
+    results["annealing_acc"] = ast.literal_eval(config.get("output", "annealing_acc", fallback="False"))
     results["num_gurus"] = ast.literal_eval(config.get("output", "num_gurus", fallback="False"))
+    results["cpu_time_ms"] = ast.literal_eval(config.get("output", "cpu_time_ms", fallback="False"))
     return results
 
 

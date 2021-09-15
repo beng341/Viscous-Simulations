@@ -7,6 +7,7 @@ import numpy as np
 import os
 import copy
 import sys
+import time
 
 
 class Experiment:
@@ -42,6 +43,8 @@ class Experiment:
 
         self.elections = []
         self.results = []
+
+        self.cpu_time = None
 
     def run(self, verbose=True):
         """
@@ -130,28 +133,32 @@ def experiment_results_dict(config_data, experiment):
 
     results = dict()
 
-    if "direct_acc" in config_data["output"]:
+    if "direct_acc" in config_data["output"] and config_data["output"]["direct_acc"]:
         ex_results = [ex.mean_results() for ex in experiment]
         accs = [r[0] for r in ex_results]
         results["direct_acc"] = np.mean(accs)
 
-    if "liquid_acc" in config_data["output"]:
+    if "liquid_acc" in config_data["output"] and config_data["output"]["liquid_acc"]:
         ex_results = [ex.mean_results() for ex in experiment]
         accs = [r[1] for r in ex_results]
         results["liquid_acc"] = np.mean(accs)
 
-    if "annealing_acc" in config_data["output"]:
+    if "annealing_acc" in config_data["output"] and config_data["output"]["annealing_acc"]:
         ex_results = [ex.mean_results() for ex in experiment]
         accs = [r[2] for r in ex_results]
         results["annealing_acc"] = np.mean(accs)
 
-    if "sortition_acc" in config_data["output"]:
+    if "sortition_acc" in config_data["output"] and config_data["output"]["sortition_acc"]:
         ex_results = [ex.mean_results() for ex in experiment]
         accs = [r[3] for r in ex_results]
         results["sortition_acc"] = np.mean(accs)
 
-    if "num_gurus" in config_data["output"]:
+    if "num_gurus" in config_data["output"] and config_data["output"]["num_gurus"]:
         results["num_gurus"] = -1
+
+    if "cpu_time_ms" in config_data["output"] and config_data["output"]["cpu_time_ms"]:
+        times = [ex.cpu_time for ex in experiment]
+        results["cpu_time_ms"] = int(np.mean(times))
 
     return results
 
@@ -240,6 +247,7 @@ def run_batch_experiments(experiments):
     for ex in experiments:
         run_single_experiment(ex)
 
+
 def run_single_experiment(experiment):
     """
     Run one experiment. Compute results (e.g. mean liquid acc over all trials) only for the single experiment.
@@ -247,10 +255,12 @@ def run_single_experiment(experiment):
     :return: No return value needed since the experiment will save the results.
     """
     iteration = 0
+    start_time = time.time()
     for results in experiment.run(verbose=False):
         print(f"Trial {iteration} results: {results}")
         print()
         iteration += 1
+    experiment.cpu_time = int(1000*(time.time() - start_time))
 
 
 if __name__ == "__main__":

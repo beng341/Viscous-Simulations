@@ -111,12 +111,13 @@ def dataframe_from_experiments(experiments, config_data):
     result_rows = list(map(list, zip(*result_cols)))
 
     # from param_names create a good name for the resulting csv
+    ex_name = config_data["experiment"]["experiment_name"]
     changed_params = [name_tuple[1] for name_tuple in param_names]
     param_part = "-".join(changed_params)
     unique_part = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
-    filename = f"experiment-{unique_part}-{param_part}"
+    filename = f"experiment-{unique_part}-{param_part}-name={ex_name}"
 
-    all_rows = param_value_rows + result_rows
+    all_rows = [[ex_name]] + param_value_rows + result_rows
     df = pd.DataFrame(data=all_rows, index=None)
     df.name = filename
 
