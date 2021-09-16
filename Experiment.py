@@ -111,6 +111,16 @@ class Experiment:
         arr = np.array(self.results)
         return arr.mean(axis=0).tolist()
 
+    def std_results(self):
+        """
+        Assuming experiment is complete, return the average accuracy of each different method.
+        :return:
+        """
+        assert len(self.results) == self.trials
+
+        arr = np.array(self.results)
+        return arr.std(axis=0).tolist()
+
 
 def experiment_results_dict(config_data, experiment):
     """
@@ -140,23 +150,40 @@ def experiment_results_dict(config_data, experiment):
         accs = [r[0] for r in ex_results]
         results["direct_acc"] = np.mean(accs)
 
+        ex_results = [ex.std_results() for ex in experiment]
+        stds = [r[0] for r in ex_results]
+        results["direct_acc_std"] = np.mean(stds)
+
     if "liquid_acc" in config_data["output"] and config_data["output"]["liquid_acc"]:
         ex_results = [ex.mean_results() for ex in experiment]
         accs = [r[1] for r in ex_results]
         results["liquid_acc"] = np.mean(accs)
+
+        ex_results = [ex.std_results() for ex in experiment]
+        stds = [r[1] for r in ex_results]
+        results["liquid_acc_std"] = np.mean(stds)
 
     if "annealing_acc" in config_data["output"] and config_data["output"]["annealing_acc"]:
         ex_results = [ex.mean_results() for ex in experiment]
         accs = [r[2] for r in ex_results]
         results["annealing_acc"] = np.mean(accs)
 
+        ex_results = [ex.std_results() for ex in experiment]
+        stds = [r[2] for r in ex_results]
+        results["annealing_acc_std"] = np.mean(stds)
+
     if "sortition_acc" in config_data["output"] and config_data["output"]["sortition_acc"]:
         ex_results = [ex.mean_results() for ex in experiment]
         accs = [r[3] for r in ex_results]
         results["sortition_acc"] = np.mean(accs)
 
+        ex_results = [ex.std_results() for ex in experiment]
+        stds = [r[3] for r in ex_results]
+        results["sortition_acc_std"] = np.mean(stds)
+
     if "num_gurus" in config_data["output"] and config_data["output"]["num_gurus"]:
-        results["num_gurus"] = -1
+        all_guru_counts = [[len(el.delegations.get_gurus()) for el in ex.elections] for ex in experiment]
+        results["num_gurus"] = np.mean(all_guru_counts)
 
     if "cpu_time_ms" in config_data["output"] and config_data["output"]["cpu_time_ms"]:
         times = [ex.cpu_time for ex in experiment]

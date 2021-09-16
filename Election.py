@@ -124,6 +124,21 @@ class Election:
                         if self.delegations.add_delegation(i, j):
                             break
 
+                if mechanism == "random_better":
+                    # delegate to a randomly chosen neighbour that is more competent than yourself
+
+                    my_competency = self.competencies[i]
+
+                    better_neighbours = [(self.competencies[n], n) for n in list(self.network.neighbors(i))]
+                    better_neighbours = list(filter(lambda c: c[0] > my_competency, better_neighbours))
+
+                    if len(better_neighbours) > 0:
+                        j = random.choice(better_neighbours)[1]
+                        while not self.delegations.add_delegation(i, j):
+                            j = random.choice(better_neighbours)[1]
+
+                    pass
+
     def prob_liquid(self):
         """
         Use dynamic programming to calculate the probability that the current delegations and competencies will select
