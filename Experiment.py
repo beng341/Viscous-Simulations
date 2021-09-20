@@ -26,7 +26,7 @@ class Experiment:
 
         self.delegation_mech = None
         self.delegation_args = None
-        self.delegation_chance = None
+        self.guru_chance = None
 
         self.sortition_amount = None
         self.sortition_method = None
@@ -62,7 +62,7 @@ class Experiment:
 
             el.set_network(self.network_type, self.network_args)
             el.set_competencies(self.competencies_dist, self.competencies_args)
-            el.set_delegations(self.delegation_chance, self.delegation_mech, self.delegation_args)
+            el.set_delegations(self.guru_chance, self.delegation_mech, self.delegation_args)
 
             if verbose:
                 print(f"num voters: {el.n}")
@@ -220,7 +220,7 @@ def single_experiment_from_config(param_dict):
 
     ex.delegation_mech = param_dict["liquid"]["delegation_mech"]
     ex.delegation_args = param_dict["liquid"]["delegation_args"]
-    ex.delegation_chance = param_dict["liquid"]["delegation_chance"]
+    ex.guru_chance = param_dict["liquid"]["guru_chance"]
 
     ex.sortition_amount = param_dict["sortition"]["sortition_amount"]
     ex.sortition_method = param_dict["sortition"]["sortition_method"]

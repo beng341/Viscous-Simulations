@@ -5,6 +5,7 @@ import random
 import os
 import Experiment
 from datetime import datetime
+import ast
 
 
 def read_network_file(filename):
@@ -137,12 +138,13 @@ def save_experiments(configparser, df):
     ex_name = df.name
 
     # make results directory if it does not exist
-    path = os.path.join(os.getcwd(), f"results")
+    out_folder = ast.literal_eval(configparser.get("output", "output_path", fallback="results"))
+    path = os.path.join(os.getcwd(), f"{out_folder}")
     if not os.path.exists(path):
-        os.mkdir(path)
+        os.makedirs(path, exist_ok=True)
 
     # make folder to contain the result csv and generating config file
-    path = os.path.join(os.getcwd(), f"results/{ex_name}")
+    path = os.path.join(os.getcwd(), f"{out_folder}/{ex_name}")
     if not os.path.exists(path):
         os.mkdir(path)
 
