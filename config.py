@@ -51,6 +51,7 @@ def _output_config(config):
     :return:
     """
     results = dict()
+    # results["output_path"] = ast.literal_eval(config.get("output", "output_path", fallback="results"))
     results["direct_acc"] = ast.literal_eval(config.get("output", "direct_acc", fallback="False"))
     results["liquid_acc"] = ast.literal_eval(config.get("output", "liquid_acc", fallback="False"))
     results["sortition_acc"] = ast.literal_eval(config.get("output", "sortition_acc", fallback="False"))
@@ -86,7 +87,7 @@ def _liquid_config(config):
     results = dict()
     results["delegation_mech"] = ast.literal_eval(config.get("liquid", "delegation_mech", fallback="random"))
     results["delegation_args"] = ast.literal_eval(config.get("liquid", "delegation_args", fallback="[]"))
-    results["delegation_chance"] = ast.literal_eval(config.get("liquid", "delegation_chance", fallback="0.5"))
+    results["guru_chance"] = ast.literal_eval(config.get("liquid", "guru_chance", fallback="0.5"))
     return results
 
 

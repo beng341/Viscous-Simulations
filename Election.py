@@ -19,7 +19,7 @@ class Election:
         self.competencies_is_set = False
         self.delegations = forest(n)
         self.delegations_is_set = False
-        self.delegation_chance = 1
+        self.guru_chance = 1
         self.sortition_amount = 1
         self.num_samples = num_samples
 
@@ -84,7 +84,7 @@ class Election:
         self.delegations = forest(self.n)
         self.delegations_is_set = False
 
-    def set_delegations(self, delegation_chance, mechanism, args=[]):
+    def set_delegations(self, guru_chance, mechanism, args=[]):
         """
         Set the delegations using the given mechanism.
         # TODO: Separate each mechanism into a different method.
@@ -93,15 +93,15 @@ class Election:
         :return:
         """
         self.delegations_is_set = True
-        self.delegation_chance = delegation_chance
+        self.guru_chance = guru_chance
 
         if isinstance(mechanism, list):
             raise NotImplementedError("Still need to implement functionality for custom pre-decided delegations.")
         elif isinstance(mechanism, str):
 
             for i in range(self.n):
-                if random.random() > self.delegation_chance:
-                    # this voter will "choose" to not delegate
+                if random.random() < self.guru_chance:
+                    # this voter will "choose" to act as a guru
                     continue
 
                 if mechanism == "random":
@@ -137,11 +137,6 @@ class Election:
                         for comp, j in better_neighbours:
                             if self.delegations.add_delegation(i, j):
                                 break
-                        # j = random.choice(better_neighbours)[1]
-                        # while not self.delegations.add_delegation(i, j):
-                        #     j = random.choice(better_neighbours)[1]
-
-                    pass
 
     def prob_liquid(self):
         """
