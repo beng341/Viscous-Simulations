@@ -117,7 +117,7 @@ def dataframe_from_experiments(experiments, config_data):
     unique_part = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     filename = f"experiment-{unique_part}-{param_part}-name={ex_name}"
 
-    all_rows = [[ex_name]] + param_value_rows + result_rows
+    all_rows = param_value_rows + result_rows + [[ex_name]]
     df = pd.DataFrame(data=all_rows, index=None)
     df.name = filename
 
