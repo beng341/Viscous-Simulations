@@ -64,7 +64,7 @@ class Election:
                 N = self.n
 
                 self.competencies = sts.truncnorm.rvs(
-                    (lower - mu) / sigma, (upper - mu) / sigma, loc=mu, scale=sigma, size=N)
+                    (lower - mu) / sigma, (upper - mu) / sigma, loc=mu, scale=sigma, size=N).tolist()
         self.competencies_is_set = True
 
     def reset_election(self):
@@ -133,9 +133,13 @@ class Election:
                     better_neighbours = list(filter(lambda c: c[0] > my_competency, better_neighbours))
 
                     if len(better_neighbours) > 0:
-                        j = random.choice(better_neighbours)[1]
-                        while not self.delegations.add_delegation(i, j):
-                            j = random.choice(better_neighbours)[1]
+                        random.shuffle(better_neighbours)
+                        for comp, j in better_neighbours:
+                            if self.delegations.add_delegation(i, j):
+                                break
+                        # j = random.choice(better_neighbours)[1]
+                        # while not self.delegations.add_delegation(i, j):
+                        #     j = random.choice(better_neighbours)[1]
 
                     pass
 
