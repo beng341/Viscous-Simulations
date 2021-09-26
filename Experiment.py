@@ -294,7 +294,7 @@ def run_single_experiment(experiment):
 
 if __name__ == "__main__":
 
-    config_path = os.getcwd() + "/experiments/liquid_vs_sortition/liquid_config_single_dist.ini"
+    config_path = os.getcwd() + "/election_config.ini"
 
     s = sys.argv
     if len(sys.argv) > 1:

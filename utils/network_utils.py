@@ -1,6 +1,10 @@
 import networkx as nx
 import os
 import time
+from utils import file_utils as fu
+import numpy as np
+import pandas as pd
+# import utils.file_utils as fu
 
 
 def generate_single_network(network_type, num_nodes, args=()):
@@ -47,6 +51,101 @@ def generate_many_networks(network_type, all_n, all_args, networks_per_param_set
     return networks
 
 
+def sample_network(network, num_nodes, num_samples):
+    """
+
+    :param network:
+    :param num_nodes:
+    :param num_samples:
+    :return:
+    """
+    from littleballoffur import MetropolisHastingsRandomWalkSampler
+
+    sampler = MetropolisHastingsRandomWalkSampler(number_of_nodes=num_nodes)
+    new_graphs = [sampler.sample(network) for _ in range(num_samples)]
+
+    return new_graphs
+
+
+def make_sampled_networks():
+    """
+
+    :return:
+    """
+
+    network_name = "email-Eu-core"
+    input_network_path = "/Users/ben/PycharmProjects/Liquid-Simulations/data/email-Eu-core.edges.txt"
+    output_path = "data/sampled"
+    edges = fu.read_network_file(input_network_path)
+    dg = nx.DiGraph()
+    dg.add_edges_from(edges)
+
+    print(f"# nodes originally: {len(dg.nodes)}")
+
+    # convert the directed graph to undirected and ensure we are looking at only the largest connected component
+    graph_to_sample = dg.to_undirected()
+    Gcc = sorted(nx.connected_components(graph_to_sample), key=len, reverse=True)
+    graph_to_sample = graph_to_sample.subgraph(Gcc[0])
+    graph_to_sample = validate_network(graph_to_sample)
+
+    print(f"# nodes in largest component: {len(dg.nodes)}")
+
+    num_samples = 10
+    num_nodes = min(60, len(dg.nodes))
+    sampled_networks = sample_network(graph_to_sample, num_nodes=num_nodes, num_samples=num_samples)
+
+    # now we have undirected sampled networks
+    # convert those to directed networks using the original digraph
+    # sampled_digraphs = [dg.subgraph(list(sample.nodes)) for sample in sampled_networks]
+
+    # for sample in sampled_digraphs:
+    for idx, sample in enumerate(sampled_networks):
+        sample = validate_network(sample)
+        sample.name = f"sampled-{network_name}-{idx}"
+
+        save_network_to_file(path=output_path, network=sample)
+
+    data_labels = ["network name", "neighbour_degree", "connectivity", "radius"]
+
+    save_network_statistics(sampled_networks, data_labels, output_path, network_name)
+
+
+def save_network_statistics(networks, data_labels, path, network_name):
+    """
+    Given
+    :param networks:
+    :param data_labels: List of strings corresponding to the computed network statistics
+    :return:
+    """
+
+    all_results = []
+    for idx, network in enumerate(networks):
+        print(f"Computing stats for network {idx}")
+        stats = calculate_network_statistics(network)
+        stats.insert(0, f"network-{idx}")
+        all_results.append(stats)
+
+    df = pd.DataFrame(data=all_results, columns=data_labels)
+    df.name = network_name
+    df.to_csv(path + f"/{df.name}-sampled_network_statistics.csv", index=False, header=False)
+
+
+def calculate_network_statistics(g):
+    """
+    Calculate various statistics for a given Graph. For now only focus on the undirected graph, not a directed version.
+    :param g:
+    :return: List containing the measures being calculated
+    """
+    neighbour_degrees = nx.average_neighbor_degree(g)
+    neighbour_degrees = np.mean([item for key, item in neighbour_degrees.items()])
+
+    connectivity = nx.average_node_connectivity(g)
+
+    radius = nx.radius(g)
+
+    return [neighbour_degrees, connectivity, radius]
+
+
 def validate_network(network):
     """
     Given a Graph with n nodes, relabel the nodes so that they have consecutive labels from 0:n-1.
@@ -79,11 +178,18 @@ def save_network_to_file(path, network):
     for e1, e2 in list(network.edges):
         network_string += f"{e1} {e2}\n"
 
+        if not isinstance(network, nx.DiGraph):
+            network_string += f"{e2} {e1}\n"
+
     # get file name for network
-    network_name = f"{network.name}-{len(network.nodes)}-{int(time.time()*10000)}.edges"
+    network_name = f"{network.name}-{len(network.nodes)}-{int(time.time()*10000)}.edges.txt"
 
     network_name = os.path.join(path, network_name)
     network_name = os.path.abspath(network_name)
+
+    path = os.path.join(os.getcwd(), f"{path}")
+    if not os.path.exists(path):
+        os.makedirs(path, exist_ok=True)
 
     f1 = open(network_name, "w")
     f1.write(network_string)
@@ -92,17 +198,20 @@ def save_network_to_file(path, network):
 
 
 if __name__ == "__main__":
-    all_n = [20, 50]
-    all_args = [(0.1, ), (0.1, )]
-    repetitions = 3
 
-    networks = generate_many_networks(network_type="ER",
-                                      all_n=all_n,
-                                      all_args=all_args,
-                                      networks_per_param_set=repetitions)
+    make_sampled_networks()
 
-    for network in networks:
-        filename = f"{network.name}-{len(network.nodes)}"
-
-        save_network_to_file(path="data/generated", network=network)
-    print(networks)
+    # all_n = [20, 50]
+    # all_args = [(0.1, ), (0.1, )]
+    # repetitions = 3
+    #
+    # networks = generate_many_networks(network_type="ER",
+    #                                   all_n=all_n,
+    #                                   all_args=all_args,
+    #                                   networks_per_param_set=repetitions)
+    #
+    # for network in networks:
+    #     filename = f"{network.name}-{len(network.nodes)}"
+    #
+    #     save_network_to_file(path="data/generated", network=network)
+    # print(networks)
