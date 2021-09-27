@@ -115,7 +115,6 @@ def save_experiments(configparser, df):
     :param df:
     :return:
     """
-    print(df.name)
     ex_name = df.name
 
     # make results directory if it does not exist
@@ -123,6 +122,8 @@ def save_experiments(configparser, df):
     path = os.path.join(os.getcwd(), f"{out_folder}")
     if not os.path.exists(path):
         os.makedirs(path, exist_ok=True)
+
+    print(f"Saving results {df.name} to path")
 
     # make folder to contain the result csv and generating config file
     path = os.path.join(os.getcwd(), f"{out_folder}/{ex_name}")

@@ -75,7 +75,7 @@ def make_sampled_networks():
     NODES =10
 
     network_name = "test1"
-    input_network_path = "data/Medium-Networks/facebook1/3437.edges"
+    input_network_path = "/Users/asgard/UNI_BGU/Liquid-Simulations/data/Medium-Networks/facebook1/3437.edges"
     output_path = "data/sampled/3437"
     edges = read_network_file(input_network_path)
     dg = nx.DiGraph()
@@ -93,7 +93,6 @@ def make_sampled_networks():
     num_nodes = min(NODES, len(dg.nodes))
 
     sampled_networks = sample_network(graph_to_sample, num_nodes=num_nodes, num_samples=NUM_SAMPLES)
-
     # now we have undirected sampled networks
     # convert those to directed networks using the original digraph
     # sampled_digraphs = [dg.subgraph(list(sample.nodes)) for sample in sampled_networks]
