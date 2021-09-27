@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import config
+import utils.network_utils
 from Election import Election
 from forest_annealing import ForestAnnealing
 from utils import file_utils as fu
@@ -258,7 +259,7 @@ def single_experiment_from_config(param_dict):
         return batch_experiments
     elif ex.network_type == "custom":
         path = param_dict["election"]["network_path"]
-        edges = fu.read_network_file(path)
+        edges = utils.network_utils.read_network_file(path)
         dg = nx.DiGraph()
         dg.add_edges_from(edges)
         ex.network_type = dg

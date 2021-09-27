@@ -1,10 +1,8 @@
 import networkx as nx
 import os
 import time
-from utils import file_utils as fu
 import numpy as np
 import pandas as pd
-# import utils.file_utils as fu
 
 
 def generate_single_network(network_type, num_nodes, args=()):
@@ -76,7 +74,7 @@ def make_sampled_networks():
     network_name = "email-Eu-core"
     input_network_path = "/Users/ben/PycharmProjects/Liquid-Simulations/data/email-Eu-core.edges.txt"
     output_path = "data/sampled"
-    edges = fu.read_network_file(input_network_path)
+    edges = read_network_file(input_network_path)
     dg = nx.DiGraph()
     dg.add_edges_from(edges)
 
@@ -194,6 +192,23 @@ def save_network_to_file(path, network):
     f1 = open(network_name, "w")
     f1.write(network_string)
     f1.close()
+
+
+def read_network_file(filename):
+    """
+    Load a file that contains a list of edges describing a particular network.
+    Assumes the file has one edge per line, formatted as two node indices; "0 1" is an edge from 0 to 1
+    :param filename: path+name of the file
+    :return: List of edges that can be used to construct an nx.DiGraph
+    """
+    file = open(filename, "r")
+    edges = []
+    for line in file.readlines():
+        line = line.replace("\t", " ").rstrip()
+        nodes = line.split(" ")
+        edges.append(tuple([int(node) for node in nodes]))
+
+    return edges
 
 
 
