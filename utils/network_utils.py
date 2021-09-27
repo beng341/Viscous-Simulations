@@ -71,9 +71,12 @@ def make_sampled_networks():
     :return:
     """
 
-    network_name = "email-Eu-core"
-    input_network_path = "/Users/ben/PycharmProjects/Liquid-Simulations/data/email-Eu-core.edges.txt"
-    output_path = "data/sampled"
+    NUM_SAMPLES = 10
+    NODES =10
+
+    network_name = "test1"
+    input_network_path = "data/Medium-Networks/facebook1/3437.edges"
+    output_path = "data/sampled/3437"
     edges = read_network_file(input_network_path)
     dg = nx.DiGraph()
     dg.add_edges_from(edges)
@@ -87,10 +90,9 @@ def make_sampled_networks():
     graph_to_sample = validate_network(graph_to_sample)
 
     print(f"# nodes in largest component: {len(dg.nodes)}")
+    num_nodes = min(NODES, len(dg.nodes))
 
-    num_samples = 10
-    num_nodes = min(60, len(dg.nodes))
-    sampled_networks = sample_network(graph_to_sample, num_nodes=num_nodes, num_samples=num_samples)
+    sampled_networks = sample_network(graph_to_sample, num_nodes=num_nodes, num_samples=NUM_SAMPLES)
 
     # now we have undirected sampled networks
     # convert those to directed networks using the original digraph
