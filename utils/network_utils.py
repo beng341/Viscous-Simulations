@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 import networkx as nx
 import os
 import time
@@ -71,12 +73,12 @@ def make_sampled_networks():
     :return:
     """
 
-    NUM_SAMPLES = 10
-    NODES =10
+    NUM_SAMPLES = 100
+    NODES =100
 
-    network_name = "test1"
-    input_network_path = "/Users/asgard/UNI_BGU/Liquid-Simulations/data/Medium-Networks/facebook1/3437.edges"
-    output_path = "data/sampled/3437"
+    network_name = "athletes-100-nodes"
+    input_network_path = "/home/nimrod/Liquid-Simulations/Liquid-Simulations/data/Larger-Networks/gemsec_facebook_dataset/athletes_edge.edges"
+    output_path = "data/sampled/athletes-tiny"
     edges = read_network_file(input_network_path)
     dg = nx.DiGraph()
     dg.add_edges_from(edges)
@@ -181,7 +183,7 @@ def save_network_to_file(path, network):
             network_string += f"{e2} {e1}\n"
 
     # get file name for network
-    network_name = f"{network.name}-{len(network.nodes)}-{int(time.time()*10000)}.edges.txt"
+    network_name = f"{network.name}-{len(network.nodes)}-{int(time.time()*10000)}.edges"
 
     network_name = os.path.join(path, network_name)
     network_name = os.path.abspath(network_name)
