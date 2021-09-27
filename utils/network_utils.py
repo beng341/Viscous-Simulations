@@ -180,7 +180,7 @@ def save_network_to_file(path, network):
             network_string += f"{e2} {e1}\n"
 
     # get file name for network
-    network_name = f"{network.name}-{len(network.nodes)}-{int(time.time()*10000)}.edges.txt"
+    network_name = f"{network.name}-{len(network.nodes)}-{int(time.time()*10000)}.edges"
 
     network_name = os.path.join(path, network_name)
     network_name = os.path.abspath(network_name)
