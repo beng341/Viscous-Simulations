@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 import networkx as nx
 import os
 import time
@@ -71,9 +73,12 @@ def make_sampled_networks():
     :return:
     """
 
-    network_name = "email-Eu-core"
-    input_network_path = "data/Medium-Networks/facebook1/3437.edges"
-    output_path = "data/sampled"
+    NUM_SAMPLES = 100
+    NODES =100
+
+    network_name = "athletes-100-nodes"
+    input_network_path = "/home/nimrod/Liquid-Simulations/Liquid-Simulations/data/Larger-Networks/gemsec_facebook_dataset/athletes_edge.edges"
+    output_path = "data/sampled/athletes-tiny"
     edges = read_network_file(input_network_path)
     dg = nx.DiGraph()
     dg.add_edges_from(edges)
@@ -87,11 +92,9 @@ def make_sampled_networks():
     graph_to_sample = validate_network(graph_to_sample)
 
     print(f"# nodes in largest component: {len(dg.nodes)}")
+    num_nodes = min(NODES, len(dg.nodes))
 
-    num_samples = 10
-    num_nodes = min(20, len(dg.nodes))
-    sampled_networks = sample_network(graph_to_sample, num_nodes=num_nodes, num_samples=num_samples)
-
+    sampled_networks = sample_network(graph_to_sample, num_nodes=num_nodes, num_samples=NUM_SAMPLES)
     # now we have undirected sampled networks
     # convert those to directed networks using the original digraph
     # sampled_digraphs = [dg.subgraph(list(sample.nodes)) for sample in sampled_networks]
