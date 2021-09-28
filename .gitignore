@@ -6,3 +6,6 @@
 
 # ignore contents of results folder
 results/*
+
+# ignore cached cython items
+utils/__pycache__/*
