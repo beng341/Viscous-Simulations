@@ -58,7 +58,6 @@ class Experiment:
 
         for i in range(self.trials):
             el = Election(self.num_voters, num_samples=self.num_samples)
-            print(f"Starting trial #{i}")
             trial_results = []
 
             el.set_network(self.network_type, self.network_args)
@@ -274,8 +273,9 @@ def run_batch_experiments(experiments):
     Run a list of experiments. Compute result metrics on the entire list of experiments as a whole.
     :return:
     """
-    for ex in experiments:
+    for idx, ex in enumerate(experiments):
         run_single_experiment(ex)
+        print(f"Finished experiment {idx} of {len(experiments)}")
 
 
 def run_single_experiment(experiment):
@@ -286,9 +286,8 @@ def run_single_experiment(experiment):
     """
     iteration = 0
     start_time = time.time()
+    print(f"Starting experiment with {experiment.trials} trials")
     for results in experiment.run(verbose=False):
-        print(f"Trial {iteration} results: {results}")
-        print()
         iteration += 1
     experiment.cpu_time = int(1000*(time.time() - start_time))
 

@@ -69,13 +69,10 @@ class Election:
 
                 scale = args[0]
                 competencies = np.random.exponential(scale=scale, size=self.n).tolist()
-                print(np.mean(competencies))
                 for i in range(len(competencies)):
                     while competencies[i] > 1:
                         competencies[i] = np.random.exponential(scale)
                 self.competencies = competencies
-                print(np.mean(competencies))
-                print(competencies)
 
         self.competencies_is_set = True
 

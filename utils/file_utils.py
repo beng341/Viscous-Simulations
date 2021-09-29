@@ -123,12 +123,13 @@ def save_experiments(configparser, df):
     if not os.path.exists(path):
         os.makedirs(path, exist_ok=True)
 
-    print(f"Saving results {df.name} to path")
 
     # make folder to contain the result csv and generating config file
     path = os.path.join(os.getcwd(), f"{out_folder}/{ex_name}")
     if not os.path.exists(path):
         os.mkdir(path)
+
+    print(f"Saving results {df.name} to {path}")
 
     df.to_csv(path + f"/{df.name}.csv", index=False, header=False )
 
