@@ -302,22 +302,53 @@ if __name__ == "__main__":
 
     param_dict, configparser = config.parse_config_file(config_path)
 
-    all_experiment_params = config.all_experiment_params_from_config_data(param_dict)
-    all_experiments = experiments_from_config_params(all_experiment_params)
-    # all_experiments = [init_from_config_file(param_dict) for param_dict in all_experiment_params]
 
-    for ex in all_experiments:
 
-        if isinstance(ex, list):
-            run_batch_experiments(ex)
-        elif isinstance(ex, Experiment):
-            run_single_experiment(ex)
+    # somewhere around here a check could be added to see if the network type is folder_all
+    # then break it down into many experiments with "custom" network_type and save them as a normal experiment
+    # (maybe add something to ensure different filenames)
+    # terrible design (imo) but simple and okay for our specific purposes
+    all_folder_params = []
+    all_configparsers = []
+    if param_dict["election"]["network_type"] == "folder_all":
 
-        # iteration = 0
-        # for results in ex.run(verbose=False):
-        #     print(f"Trial {iteration} results: {results}")
-        #     print()
-        #     iteration += 1
+        folder_path = param_dict["election"]["network_path"]
+        if not os.path.isabs(folder_path):
+            folder_path = os.path.abspath(folder_path)
+        paths = fu.file_paths_in_folder(folder_path=folder_path, extension=".edges")
 
-    df = fu.dataframe_from_experiments(all_experiments, param_dict)
-    fu.save_experiments(configparser, df)
+        batch_experiments = []
+        for path in paths:
+            # make new param dict
+            new_folder_experiment_param_dict = copy.deepcopy(param_dict)
+            new_folder_experiment_param_dict["election"]["network_type"] = "custom"
+            new_folder_experiment_param_dict["election"]["network_path"] = os.path.join(folder_path, path)
+
+            # make new configparser
+            new_configparser = fu.deep_copy(configparser)
+            new_configparser.set("election", "network_type", "custom")
+            new_configparser.set("election", "network_path", os.path.join(folder_path, path))
+
+            all_folder_params.append(new_folder_experiment_param_dict)
+            all_configparsers.append(new_configparser)
+    else:
+        all_folder_params.append(param_dict)
+
+    # run and save separate results file for each network pointed at
+    for idx, param_dict in enumerate(all_folder_params):
+
+        all_experiment_params = config.all_experiment_params_from_config_data(param_dict)
+        all_experiments = experiments_from_config_params(all_experiment_params)
+        # all_experiments = [init_from_config_file(param_dict) for param_dict in all_experiment_params]
+
+        for ex in all_experiments:
+
+            if isinstance(ex, list):
+                run_batch_experiments(ex)
+            elif isinstance(ex, Experiment):
+                run_single_experiment(ex)
+
+        df = fu.dataframe_from_experiments(all_experiments, param_dict)
+        fu.save_experiments(all_configparsers[idx], df, save_df_csv=True, save_config_parser=True)
+
+    fu.save_configparser(configparser, df)

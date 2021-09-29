@@ -4,6 +4,8 @@ import os
 import Experiment
 from datetime import datetime
 import ast
+import configparser
+import pickle
 
 
 def file_paths_in_folder(folder_path, extension=".txt"):
@@ -96,7 +98,7 @@ def dataframe_from_experiments(experiments, config_data):
     ex_name = config_data["experiment"]["experiment_name"]
     changed_params = [name_tuple[1] for name_tuple in param_names]
     param_part = "-".join(changed_params)
-    unique_part = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+    unique_part = datetime.now().strftime("%Y-%m-%d_%H-%M-%S-%f")
     filename = f"experiment-{unique_part}-{param_part}-name={ex_name}"
 
     all_rows = param_value_rows + result_rows + [[ex_name]]
@@ -106,7 +108,7 @@ def dataframe_from_experiments(experiments, config_data):
     return df
 
 
-def save_experiments(configparser, df):
+def save_experiments(configparser, df, save_df_csv=True, save_config_parser=True):
     """
     Given a named dataframe containing the formatted results of an experiment, save it and the config data that created
     it to file in the same folder, within the results folder.
@@ -131,9 +133,39 @@ def save_experiments(configparser, df):
 
     print(f"Saving results {df.name} to {path}")
 
-    df.to_csv(path + f"/{df.name}.csv", index=False, header=False )
+    if save_df_csv:
+        df.to_csv(path + f"/{df.name}.csv", index=False, header=False )
+
+    if save_config_parser:
+        with open(path + f"/config-{ex_name}.txt", 'w') as f:
+            configparser.write(f)
+
+
+def save_configparser(configparser, df):
+    """
+    Given a named dataframe containing the formatted results of an experiment, save the configparser used to generate
+    the data to the parent folder of where save_experiments() above would save the experiment results.
+    Create folders that don't exist.
+    :param configparser:
+    :param df:
+    :return:
+    """
+    ex_name = df.name
+
+    # make results directory if it does not exist
+    out_folder = ast.literal_eval(configparser.get("output", "output_path", fallback="results"))
+    path = os.path.join(os.getcwd(), f"{out_folder}")
+    if not os.path.exists(path):
+        os.makedirs(path, exist_ok=True)
+
+    print(f"Saving configparser to {path}")
 
     with open(path + f"/config-{ex_name}.txt", 'w') as f:
         configparser.write(f)
 
 
+def deep_copy(config:configparser.ConfigParser)->configparser.ConfigParser:
+    """deep copy config"""
+    rep = pickle.dumps(config)
+    new_config = pickle.loads(rep)
+    return new_config
