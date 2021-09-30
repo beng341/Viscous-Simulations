@@ -327,7 +327,7 @@ if __name__ == "__main__":
             # make new configparser
             new_configparser = fu.deep_copy(configparser)
             new_configparser.set("election", "network_type", "custom")
-            new_configparser.set("election", "network_path", os.path.join(folder_path, path))
+            new_configparser.set("election", "network_path", f"'{os.path.join(folder_path, path)}'")
 
             all_folder_params.append(new_folder_experiment_param_dict)
             all_configparsers.append(new_configparser)

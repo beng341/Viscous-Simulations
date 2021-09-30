@@ -2,6 +2,9 @@ import matplotlib.pyplot as plt
 import pandas as pd
 import ast
 import itertools
+import utils.file_utils as fu
+import os
+import configparser
 
 def load_results_dataframe(path):
     """
@@ -11,6 +14,57 @@ def load_results_dataframe(path):
     """
     df = pd.read_csv(path, index_col=0, header=None)
     return df
+
+
+def separate_dfs_for_unique_col_values(df, row_indices_to_filter):
+    """
+
+    :param df:
+    :param row_indices_to_filter:
+    :return:
+    """
+    filter_rows = [list(set(df.iloc[row_idx].tolist())) for row_idx in row_indices_to_filter]
+    filter_rows = [sorted(filtered_row) for filtered_row in filter_rows]
+    filter_rows.sort()  # sort so we have a predictable order (assuming we know the values in the row)
+
+    # get each combination of the unique values in the rows we are filtering on
+    row_values_to_match = list(itertools.product(*filter_rows))
+
+    filtered_dfs = []
+    for idx, filter_values in enumerate(row_values_to_match):
+
+        matching_column_indices = []
+
+        for col_idx in range(0, len(df.columns)):
+            selection = df.iloc[row_indices_to_filter, col_idx].tolist()
+            if set(selection) == set(filter_values):
+                matching_column_indices.append(col_idx)
+
+        filtered_df = df.iloc[:, matching_column_indices]
+        filtered_dfs.append(filtered_df)
+
+    return filtered_dfs
+
+
+def filter_df_to_match_values(df, row_indices_to_filter_on, row_values_to_match):
+    """
+    Filter dataframe by removing columns unless all indicated rows in a column match the indicated values
+    :param df:
+    :param row_indices_to_filter_on: List of row indices
+    :param row_values_to_match: List with one value per row index containing a value the column must have in that row to be kept
+    :return:
+    """
+    # filtered_dfs = []
+
+    matching_column_indices = []
+    for col_idx in range(0, len(df.columns)):
+        selection = df.iloc[row_indices_to_filter_on, col_idx].tolist()
+        if selection == row_values_to_match:
+            matching_column_indices.append(col_idx)
+
+    filtered_df = df.iloc[:, matching_column_indices]
+    # filtered_dfs.append(filtered_df)
+    return filtered_df
 
 
 def plot_from_multiple_experiment_variables(df, row_indices_to_filter, row_indices_to_add, row_labels, x_range_row, use_std=True, show_plot=False):
@@ -32,23 +86,26 @@ def plot_from_multiple_experiment_variables(df, row_indices_to_filter, row_indic
     # single_set = set(single_elem)
     print("In middle of updating this code, don't expect it to work right now.")
 
-    filter_rows = [list(set(df.iloc[row_idx].tolist())) for row_idx in row_indices_to_filter]
-    filter_rows = [sorted(filtered_row) for filtered_row in filter_rows]
-    filter_rows.sort()  # sort so we have a predictable order (assuming we know the values in the row)
+    # filter_rows = [list(set(df.iloc[row_idx].tolist())) for row_idx in row_indices_to_filter]
+    # filter_rows = [sorted(filtered_row) for filtered_row in filter_rows]
+    # filter_rows.sort()  # sort so we have a predictable order (assuming we know the values in the row)
+    #
+    # # get each combination of the unique values in the rows we are filtering on
+    # row_values_to_match = list(itertools.product(*filter_rows))
+    #
+    # for idx, filter_values in enumerate(row_values_to_match):
+    #
+    #     matching_column_indices = []
+    #
+    #     for col_idx in range(0, len(df.columns)):
+    #         selection = df.iloc[row_indices_to_filter, col_idx]
+    #         if selection == filter_values:
+    #             matching_column_indices.append(col_idx)
+    #
+    #     filtered_df = df.iloc[:, matching_column_indices]
+    filtered_dfs = separate_dfs_for_unique_col_values(df, row_indices_to_filter)
 
-    # get each combination of the unique values in the rows we are filtering on
-    row_values_to_match = list(itertools.product(*filter_rows))
-
-    for idx, filter_values in enumerate(row_values_to_match):
-
-        matching_column_indices = []
-
-        for col_idx in range(0, len(df.columns)):
-            selection = df.iloc[row_indices_to_filter, col_idx]
-            if selection == filter_values:
-                matching_column_indices.append(col_idx)
-
-        filtered_df = df.iloc[:, matching_column_indices]
+    for idx, filtered_df in enumerate(filtered_dfs):
 
         plot_rows(filtered_df, row_indices=row_indices_to_add, row_labels=[row_labels[idx]], x_range_row=x_range_row, use_std=use_std)
 
@@ -159,7 +216,7 @@ def make_liquid_sortition_plot():
 
 def make_liquid_plot_many_dist_parameters():
     """
-
+    Plot just LD with many different parameters, mostly as a way to test the more general plotting code.
     :return:
     """
 
@@ -218,9 +275,133 @@ def make_liquid_plot_many_dist_parameters():
 
     plt.show()
 
+
+def __prepare_network_plotting_data(network_statistics_path, results_folder, row_indices_to_filter_on, row_values_to_match):
+    # network_statistics_path = "data/sampled/athletes-tiny-copy/athletes-100-nodes-sampled_network_statistics.csv"
+    network_statistics_df = pd.read_csv(network_statistics_path, index_col=0)
+
+    # results_folder = "results/test_folder_all"
+    result_paths = fu.file_paths_in_folder(results_folder, extension=".csv", recursive=True)
+
+    # load configparsers for each result so we can identify which network it used
+    config_paths = fu.file_paths_in_folder(results_folder, extension=".txt", recursive=True)
+    cparsers = [configparser.ConfigParser() for _ in config_paths]
+    [cparsers[i].read(config_paths[i]) for i in range(len(config_paths))]
+
+    print(cparsers[0].sections())
+
+    network_names = [ast.literal_eval(cp.get("election", "network_path")) for cp in cparsers]
+
+    # filter out the config file in the base experiment directory
+    # super hardcoded and very badly done
+    if ast.literal_eval(cparsers[0].get("election", "network_type")) == "folder_all":
+        cparsers = cparsers[1:]
+        network_names = network_names[1:]
+    print(cparsers[0].get("election", "network_type"))
+    network_indices = [int(name.split("-")[-3]) for name in network_names]
+
+    result_dfs = [load_results_dataframe(r_path) for r_path in result_paths]
+
+    all_filtered_dfs = [filter_df_to_match_values(df, row_indices_to_filter_on, row_values_to_match) for df in
+                        result_dfs]
+
+    # sort all_filtered_dfs to be in order by network_indices
+    l = sorted([(all_filtered_dfs[idx], network_indices[idx]) for idx in range(len(network_indices))],
+               key=lambda x: x[1])
+    all_filtered_dfs = [l[idx][0] for idx in range(len(l))]
+
+    # sort network statistics to ensure same ordering as filtered dfs
+    network_statistics_df.sort_index(ascending=True, inplace=True)
+
+    return network_statistics_df, all_filtered_dfs
+
+
+def plot_network_properties_and_accuracy(network_statistics_df, all_filtered_dfs, network_statistic, series_labels):
+    """
+    Plot the desired network metric against
+    :return:
+    """
+
+    # network_statistics_path = "data/sampled/athletes-tiny-copy/athletes-100-nodes-sampled_network_statistics.csv"
+    # network_statistics_df = pd.read_csv(network_statistics_path, index_col=0)
+    #
+    # results_folder = "results/test_folder_all"
+    # result_paths = fu.file_paths_in_folder(results_folder, extension=".csv", recursive=True)
+    #
+    # # load configparsers for each result so we can identify which network it used
+    # config_paths = fu.file_paths_in_folder(results_folder, extension=".txt", recursive=True)
+    # cparsers = [configparser.ConfigParser() for _ in config_paths]
+    # [cparsers[i].read(config_paths[i]) for i in range(len(config_paths))]
+    #
+    # print(cparsers[0].sections())
+    #
+    # network_names = [ast.literal_eval(cp.get("election", "network_path")) for cp in cparsers]
+    #
+    # # filter out the config file in the base experiment directory
+    # # super hardcoded and very badly done
+    # if ast.literal_eval(cparsers[0].get("election", "network_type")) == "folder_all":
+    #     cparsers = cparsers[1:]
+    #     network_names = network_names[1:]
+    # print(cparsers[0].get("election", "network_type"))
+    # network_indices = [int(name.split("-")[-3]) for name in network_names]
+    #
+    # result_dfs = [load_results_dataframe(r_path) for r_path in result_paths]
+    #
+    # all_filtered_dfs = [filter_df_to_match_values(df, row_indices_to_filter_on, row_values_to_match) for df in result_dfs]
+    #
+    # # sort all_filtered_dfs to be in order by network_indices
+    # l = sorted([(all_filtered_dfs[idx], network_indices[idx]) for idx in range(len(network_indices))], key=lambda x: x[1])
+    # all_filtered_dfs = [l[idx][0] for idx in range(len(l))]
+    #
+    # # sort network statistics to ensure same ordering as filtered dfs
+    # network_statistics_df.sort_index(ascending=True, inplace=True)
+
+
+    #########
+    # now we have network_statistics_df and all_filtered_dfs sorted and ready to pull data from for plotting
+    #########
+
+    # choose a network statistic for the x-axis
+    x_vals = network_statistics_df[network_statistic]
+    x_vals = x_vals.tolist()
+
+    # choose a value to use for series which determines what dfs to get data from
+    data_row = 2
+    y_vals = [[float(df.iloc[data_row, i]) for df in all_filtered_dfs] for i in range(len(all_filtered_dfs[0].columns))]
+
+    for idx, series in enumerate(y_vals):
+        plt.plot(x_vals, y_vals[idx], marker=".", linestyle="None", label=series_labels[idx])
+
+    plt.ylim((0, 1))
+
+    plt.xlabel(network_statistic)
+    plt.ylabel("group accuracy")
+
+    plt.legend()
+    plt.tight_layout()
+    plt.show()
+
+    print(network_statistics_df)
+    # print(result_paths)
+
+
 if __name__ == "__main__":
 
-    make_liquid_plot_many_dist_parameters()
+    filter_indices = [0]
+    filter_values = ["max"]
+    labels = ["0.10 guru chance", "0.90 guru chance"]
+    network_statistic = "neighbour_degree"
+
+    network_statistics_df, all_filtered_dfs = __prepare_network_plotting_data(network_statistics_path="data/sampled/athletes/tiny/athletes-100-nodes-sampled_network_statistics.csv",
+                                                                              results_folder="results/test_folder_all",
+                                                                              row_indices_to_filter_on=[0],
+                                                                              row_values_to_match=["max"])
+
+    plot_network_properties_and_accuracy(network_statistics_df,
+                                         all_filtered_dfs,
+                                         network_statistic=network_statistic,
+                                         series_labels=labels)
+    # make_liquid_plot_many_dist_parameters()
     exit()
 
     path = "paper_results/liquid_vs_sortition/experiment-2021-09-21_15-54-11-delegation_mech-guru_chance-name=liquid_participation_chance/experiment-2021-09-21_15-54-11-delegation_mech-guru_chance-name=liquid_participation_chance.csv"

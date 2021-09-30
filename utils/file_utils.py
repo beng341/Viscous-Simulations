@@ -8,13 +8,17 @@ import configparser
 import pickle
 
 
-def file_paths_in_folder(folder_path, extension=".txt"):
+def file_paths_in_folder(folder_path, extension=".txt", recursive=False):
     """
     Return a list of paths, one for each file in a given folder.
     :param folder_path:
     :return:
     """
-    file_paths = [f for f in os.listdir(folder_path) if os.path.isfile(os.path.join(folder_path, f)) if f.endswith(extension)]
+    if not recursive:
+        file_paths = [f for f in os.listdir(folder_path) if os.path.isfile(os.path.join(folder_path, f)) if f.endswith(extension)]
+    else:
+        file_paths = [os.path.join(dp, f) for dp, dn, filenames in os.walk(folder_path) for f in filenames if os.path.splitext(f)[1] == extension]
+
     return file_paths
 
 

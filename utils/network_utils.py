@@ -73,12 +73,12 @@ def make_sampled_networks():
     :return:
     """
 
-    NUM_SAMPLES = 100
-    NODES =100
+    NUM_SAMPLES = 5
+    NODES =10
 
     network_name = "athletes-100-nodes"
-    input_network_path = "/home/nimrod/Liquid-Simulations/Liquid-Simulations/data/Larger-Networks/gemsec_facebook_dataset/athletes_edge.edges"
-    output_path = "data/sampled/athletes-tiny"
+    input_network_path = "data/Larger-Networks/gemsec_facebook_dataset/athletes_edge.edges"
+    output_path = "data/sampled/athletes-tiny-copy"
     edges = read_network_file(input_network_path)
     dg = nx.DiGraph()
     dg.add_edges_from(edges)
@@ -128,7 +128,7 @@ def save_network_statistics(networks, data_labels, path, network_name):
 
     df = pd.DataFrame(data=all_results, columns=data_labels)
     df.name = network_name
-    df.to_csv(path + f"/{df.name}-sampled_network_statistics.csv", index=False, header=False)
+    df.to_csv(path + f"/{df.name}-sampled_network_statistics.csv", index=False, header=True)
 
 
 def calculate_network_statistics(g):
