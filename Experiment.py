@@ -333,6 +333,7 @@ if __name__ == "__main__":
             all_configparsers.append(new_configparser)
     else:
         all_folder_params.append(param_dict)
+        all_configparsers.append(configparser)
 
     # run and save separate results file for each network pointed at
     for idx, param_dict in enumerate(all_folder_params):

@@ -24,6 +24,10 @@ def generate_single_network(network_type, num_nodes, args=()):
         args = (num_nodes,) + args
         network = nx.erdos_renyi_graph(*args)
         network.name = "ER"
+    elif network_type == "BA":
+        args = (num_nodes,) + args
+        network = nx.barabasi_albert_graph(*args)
+        network.name = "BA"
 
     return network
 
