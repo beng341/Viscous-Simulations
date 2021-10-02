@@ -234,7 +234,7 @@ def make_liquid_plot_many_dist_parameters():
     :return:
     """
 
-    use_std = False
+    use_std = True
     # 1. add liquid democracy results to the plot
     # facebook network
     # path = "/Users/ben/PycharmProjects/Liquid-Simulations/paper_results/liquid_vs_sortition/experiment-2021-09-21_17-30-57-delegation_mech-guru_chance-name=liquid_participation_chance/experiment-2021-09-21_17-30-57-delegation_mech-guru_chance-name=liquid_participation_chance.csv"
