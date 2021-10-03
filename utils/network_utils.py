@@ -110,12 +110,12 @@ def make_sampled_networks():
 
         save_network_to_file(path=output_path, network=sample)
 
-    data_labels = ["network name", "neighbour_degree", "connectivity", "radius"]
+    # data_labels = ["network name", "neighbour_degree", "connectivity", "radius"]
 
-    save_network_statistics(sampled_networks, data_labels, output_path, network_name)
+    save_network_statistics(sampled_networks, output_path, network_name)
 
 
-def save_network_statistics(networks, data_labels, path, network_name):
+def save_network_statistics(networks, path, network_name):
     """
     Given
     :param networks:
@@ -123,14 +123,18 @@ def save_network_statistics(networks, data_labels, path, network_name):
     :return:
     """
 
+    column_labels = ["network_name"]
+
     all_results = []
     for idx, network in enumerate(networks):
         print(f"Computing stats for network {idx}")
-        stats = calculate_network_statistics(network)
+        stats, labels = calculate_network_statistics(network)
         stats.insert(0, f"network-{idx}")
         all_results.append(stats)
 
-    df = pd.DataFrame(data=all_results, columns=data_labels)
+    column_labels += labels
+
+    df = pd.DataFrame(data=all_results, columns=column_labels)
     df.name = network_name
     df.to_csv(path + f"/{df.name}-sampled_network_statistics.csv", index=False, header=True)
 
@@ -144,11 +148,26 @@ def calculate_network_statistics(g):
     neighbour_degrees = nx.average_neighbor_degree(g)
     neighbour_degrees = np.mean([item for key, item in neighbour_degrees.items()])
 
+    mean_degree = np.mean([g.degree(n) for n in g.nodes])
+
     connectivity = nx.average_node_connectivity(g)
+
+    cluster_coeff = np.mean([co for node, co in nx.clustering(g).items()]) 
 
     radius = nx.radius(g)
 
-    return [neighbour_degrees, connectivity, radius]
+    diameter = nx.diameter(g)
+
+    names = [
+        "mean neighbour degree",
+        "mean degree",
+        "connectivity",
+        "clustering coefficient",
+        "radius",
+        "diameter"
+    ]
+
+    return [neighbour_degrees, mean_degree, connectivity, cluster_coeff, radius, diameter], names
 
 
 def validate_network(network):
