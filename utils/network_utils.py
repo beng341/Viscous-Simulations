@@ -152,7 +152,7 @@ def calculate_network_statistics(g):
 
     connectivity = nx.average_node_connectivity(g)
 
-    cluster_coeff = np.mean([co for node, co in nx.clustering(g).items()]) 
+    cluster_coeff = np.mean([co for node, co in nx.clustering(g).items()])
 
     radius = nx.radius(g)
 
