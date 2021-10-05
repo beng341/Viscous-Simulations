@@ -86,36 +86,6 @@ def  plot_from_multiple_experiment_variables(df, row_indices_to_filter, series_i
     :param df:
     :return:
     """
-    # Filter on the specified rows so we get a df for each set of columns corresponding to each unique set of values
-    # in the rows. Then each df should correspond to one or more rows in a final graph
-    # row_indices_to_filter = [0, 1]
-
-    # r0 = df.iloc[0].unique()
-    # r1 = df.iloc[1].tolist()
-    #
-    # r0 = set(r0)
-    #
-    # single_elem = [r0[0], r0[1]]
-    # single_set = set(single_elem)
-    print("In middle of updating this code, don't expect it to work right now.")
-
-    # filter_rows = [list(set(df.iloc[row_idx].tolist())) for row_idx in row_indices_to_filter]
-    # filter_rows = [sorted(filtered_row) for filtered_row in filter_rows]
-    # filter_rows.sort()  # sort so we have a predictable order (assuming we know the values in the row)
-    #
-    # # get each combination of the unique values in the rows we are filtering on
-    # row_values_to_match = list(itertools.product(*filter_rows))
-    #
-    # for idx, filter_values in enumerate(row_values_to_match):
-    #
-    #     matching_column_indices = []
-    #
-    #     for col_idx in range(0, len(df.columns)):
-    #         selection = df.iloc[row_indices_to_filter, col_idx]
-    #         if selection == filter_values:
-    #             matching_column_indices.append(col_idx)
-    #
-    #     filtered_df = df.iloc[:, matching_column_indices]
     filtered_dfs = separate_dfs_for_unique_col_values(df, row_indices_to_filter, col_values_to_include=col_values_to_include)
 
     for idx, filtered_df in enumerate(filtered_dfs):
@@ -302,7 +272,7 @@ def plot_competency_dist_results():
     """
 
     # Load data
-    path = "results/sampled_dist_on_3437/experiment-2021-10-04_14-16-40-453657-competencies_args-sortition_amount-sortition_method-name=sampled-sortition-gaussian/experiment-2021-10-04_14-16-40-453657-competencies_args-sortition_amount-sortition_method-name=sampled-sortition-gaussian.csv"
+    path = "paper_results/competency_distributions/experiment-2021-10-05_17-05-50-916632-competencies_args-delegation_mech-guru_chance-name=sampled-liquid-gaussian/experiment-2021-10-05_17-05-50-916632-competencies_args-delegation_mech-guru_chance-name=sampled-liquid-gaussian.csv"
     df = load_results_dataframe(path)
 
     # Used to label the data series in the legend. Series should be sorted in ascending order so these values should
@@ -322,16 +292,16 @@ def plot_competency_dist_results():
     # Set to None to include all values (e.g. "random", "random_better", "max"), or filter to only the matching values
     # To filter: Map the row index to filter on to a list of acceptable values for that row. Only columns matching those
     # values will be included.
-    col_values_to_include = {2: ["random"]}
+    col_values_to_include = {1: ["random_better"]}
 
     # List of rows, each set of unique values in a column at these rows will be grouped together to form a data series
     # e.g. you could put the index of competencies_args and delegation_mech rows in here to get one series for
     # each delegation mechanism/competency distribution pair. Then a series might be "uniform mean 0.7 with max dels"
-    rows_to_group_by = [0, 2]
+    rows_to_group_by = [0, 1]
 
     # The single row containing the values to use on the x axis. In this method this should correspond to either the
     # guru_chance or sortition_amount rows.
-    x_range_row = 1
+    x_range_row = 2
 
     # The row(s) containing the actual y values we want in the plot. Usually only a single value here but if the same
     # file has liquid accuracy and sortition accuracy you can plot them both by including both row indices.
@@ -366,10 +336,15 @@ def plot_competency_dist_results():
 
     plt.grid(visible=True, axis="y")
 
-    plt.title("Group accuracy as voter competency changes; So with random voters")
+    plt.title("Group accuracy as voter competency changes; LD with max delegation")
     plt.tight_layout()
 
+    folder = "paper_results/competency_distributions"
+    filename = "random_better-gaussian.png"
+
     plt.show()
+
+    # plt.savefig(os.path.join(folder, filename), bbox_inches="tight")
 
 
 def __prepare_network_plotting_data(network_statistics_path, results_folder, row_indices_to_filter_on, row_values_to_match):
