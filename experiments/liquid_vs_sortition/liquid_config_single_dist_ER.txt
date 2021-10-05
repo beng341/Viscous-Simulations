@@ -4,7 +4,7 @@
 [experiment]
 experiment_name = "liquid_participation_chance"
 trials = 10
-num_voters = 100
+num_voters = 1000
 calculate_direct_prob = False
 calculate_liquid_prob = True
 calculate_sortition_prob = False

@@ -4,7 +4,7 @@
 [experiment]
 experiment_name = "liquid_participation_chance"
 trials = 10
-num_voters = 100
+num_voters = 1000
 calculate_direct_prob = False
 calculate_liquid_prob = False
 calculate_sortition_prob = True
@@ -19,8 +19,8 @@ num_gurus = False
 cpu_time_ms = True
 
 [election]
-network_type = "ER"
-network_args = (0.4, )
+network_type = "BA"
+network_args = (174, )
 network_path = "data/generated/"
 competencies_dist = "gaussian"
 competencies_args = (0, 1, 0.5, 0.1)
