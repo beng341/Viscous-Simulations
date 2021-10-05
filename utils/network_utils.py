@@ -73,12 +73,12 @@ def make_sampled_networks():
     :return:
     """
 
-    NUM_SAMPLES = 5
-    NODES =10
+    NUM_SAMPLES = 1000
+    NODES = 300
 
-    network_name = "athletes-100-nodes"
+    network_name = "athletes-300-nodes"
     input_network_path = "data/Larger-Networks/gemsec_facebook_dataset/athletes_edge.edges"
-    output_path = "data/sampled/athletes-tiny-copy"
+    output_path = "data/sampled/athletes/300-spartans-1000-fights"
     edges = read_network_file(input_network_path)
     dg = nx.DiGraph()
     dg.add_edges_from(edges)
