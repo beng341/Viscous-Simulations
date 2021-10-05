@@ -32,25 +32,64 @@ def generate_single_network(network_type, num_nodes, args=()):
     return network
 
 
-def generate_many_networks(network_type, all_n, all_args, networks_per_param_set):
+def generate_many_networks(save_statistics=True):
     """
     Generate the specified number of networks for each list of parameters given. Give one num_nodes value for each args
     set.
     :param network_type:
     :param all_n:
     :param all_args:
-    :param networks_per_param_set:
+    :param networks_per_param_pair:
     :return:
     """
+
+    num_networks = 100
+    num_nodes = 500
+    networks_per_param_pair = 1
+    all_n = [num_nodes for _ in range(num_networks)]
+
+
+    # ################
+    # # use to generate ER networks
+    # ################
+    # subfolder = "generated_ER"
+    # network_type = "ER"
+    # min_edge_p = 0.2
+    # max_edge_p = 0.8
+    # value_range = np.linspace(start=min_edge_p, stop=max_edge_p, num=num_networks).tolist()
+    # all_args = [tuple([value_range[i]]) for i in range(len(value_range))]
+
+    ################
+    # use to generate BA networks
+    ################
+    subfolder = "generated_BA"
+    network_type = "BA"
+    min_edges = 10
+    max_edges = 50
+    value_range = np.linspace(start=min_edges, stop=min(max_edges, num_nodes-1), num=num_networks).tolist()
+    all_args = [tuple([int(round(value_range[i]))]) for i in range(len(value_range))]
+
+
+    output_path = f"data/generated/{subfolder}"
+
+
     networks = []
     for i in range(len(all_n)):
         n = all_n[i]
         args = all_args[i]
 
-        for _ in range(networks_per_param_set):
+        for _ in range(networks_per_param_pair):
             networks.append(generate_single_network(network_type=network_type,
                                                     num_nodes=n,
                                                     args=args))
+
+            network = validate_network(networks[-1])
+            network.name = f"generated-{network_type}"
+
+            save_network_to_file(path=output_path, network=network)
+
+    if save_statistics:
+        save_network_statistics(networks, path=output_path, network_name=f"generated-{network_type}")
 
     return networks
 
@@ -134,6 +173,10 @@ def save_network_statistics(networks, path, network_name):
 
     column_labels += labels
 
+    path = os.path.join(os.getcwd(), f"{path}")
+    if not os.path.exists(path):
+        os.makedirs(path, exist_ok=True)
+
     df = pd.DataFrame(data=all_results, columns=column_labels)
     df.name = network_name
     df.to_csv(path + f"/{df.name}-sampled_network_statistics.csv", index=False, header=True)
@@ -154,9 +197,15 @@ def calculate_network_statistics(g):
 
     cluster_coeff = np.mean([co for node, co in nx.clustering(g).items()])
 
-    radius = nx.radius(g)
+    try:
+        radius = nx.radius(g)
+    except nx.NetworkXError:
+        radius = "-1"
 
-    diameter = nx.diameter(g)
+    try:
+        diameter = nx.diameter(g)
+    except nx.NetworkXError:
+        diameter = "-1"
 
     names = [
         "mean neighbour degree",
@@ -240,19 +289,5 @@ def read_network_file(filename):
 
 if __name__ == "__main__":
 
-    make_sampled_networks()
-
-    # all_n = [20, 50]
-    # all_args = [(0.1, ), (0.1, )]
-    # repetitions = 3
-    #
-    # networks = generate_many_networks(network_type="ER",
-    #                                   all_n=all_n,
-    #                                   all_args=all_args,
-    #                                   networks_per_param_set=repetitions)
-    #
-    # for network in networks:
-    #     filename = f"{network.name}-{len(network.nodes)}"
-    #
-    #     save_network_to_file(path="data/generated", network=network)
-    # print(networks)
+    generate_many_networks()
+    exit()

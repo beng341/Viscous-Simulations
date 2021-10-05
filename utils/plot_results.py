@@ -80,7 +80,7 @@ def filter_df_to_match_values(df, row_indices_to_filter_on, row_values_to_match)
     return filtered_df
 
 
-def plot_from_multiple_experiment_variables(df, row_indices_to_filter, series_indices_to_add, row_labels, x_range_row, col_values_to_include=None, use_std=True, show_plot=False):
+def  plot_from_multiple_experiment_variables(df, row_indices_to_filter, series_indices_to_add, row_labels, x_range_row, col_values_to_include=None, use_std=True, show_plot=False):
     """
 
     :param df:
@@ -173,36 +173,28 @@ def make_liquid_sortition_plot():
 
     use_std = False
     # 1. add liquid democracy results to the plot
-    # facebook network
-    # path = "/Users/ben/PycharmProjects/Liquid-Simulations/paper_results/liquid_vs_sortition/experiment-2021-09-21_17-30-57-delegation_mech-guru_chance-name=liquid_participation_chance/experiment-2021-09-21_17-30-57-delegation_mech-guru_chance-name=liquid_participation_chance.csv"
-    # ER network
-    path = "/Users/ben/PycharmProjects/Liquid-Simulations/results/sampled_dist_on_3437/experiment-2021-09-29_22-23-41-competencies_args-delegation_mech-guru_chance-name=sampled-liquid-uniform/experiment-2021-09-29_22-23-41-competencies_args-delegation_mech-guru_chance-name=sampled-liquid-uniform.csv"
+    path = "paper_results/liquid_vs_sortition/experiment-2021-09-21_17-30-57-delegation_mech-guru_chance-name=liquid_participation_chance/experiment-2021-09-21_17-30-57-delegation_mech-guru_chance-name=liquid_participation_chance.csv"
     df = load_results_dataframe(path)
     row_labels = ["max",
                   "random (liquid)",
                   "random_better"]
 
     plot_from_multiple_experiment_variables(df,
-                                            row_indices_to_filter=0,
+                                            row_indices_to_filter=[0],
                                             series_indices_to_add=[2],
                                             row_labels=row_labels,
                                             x_range_row=1,
                                             show_plot=False,
                                             use_std=use_std)
 
-    plt.show()
-
     # 2. Add sortition results to the plot
-    # facebook network
-    # path = "/Users/ben/PycharmProjects/Liquid-Simulations/paper_results/liquid_vs_sortition/experiment-2021-09-21_17-29-28-sortition_amount-sortition_method-name=liquid_participation_chance/experiment-2021-09-21_17-29-28-sortition_amount-sortition_method-name=liquid_participation_chance.csv"
-    # ER network
-    path = "paper_results/liquid_vs_sortition/experiment-2021-09-21_15-55-42-sortition_amount-sortition_method-name=liquid_participation_chance/experiment-2021-09-21_15-55-42-sortition_amount-sortition_method-name=liquid_participation_chance.csv"
+    path = "/Users/ben/PycharmProjects/Liquid-Simulations/paper_results/liquid_vs_sortition/experiment-2021-09-21_17-29-28-sortition_amount-sortition_method-name=liquid_participation_chance/experiment-2021-09-21_17-29-28-sortition_amount-sortition_method-name=liquid_participation_chance.csv"
     df = load_results_dataframe(path)
     row_labels = ["most accurate",
                   "random (sortition)"]
 
     plot_from_multiple_experiment_variables(df,
-                                            row_indices_to_filter=1,
+                                            row_indices_to_filter=[1],
                                             series_indices_to_add=[2],
                                             row_labels=row_labels,
                                             x_range_row=0,
@@ -234,13 +226,13 @@ def make_liquid_plot_many_dist_parameters():
     :return:
     """
 
-    use_std = True
+    use_std = False
     # 1. add liquid democracy results to the plot
     # facebook network
     # path = "/Users/ben/PycharmProjects/Liquid-Simulations/paper_results/liquid_vs_sortition/experiment-2021-09-21_17-30-57-delegation_mech-guru_chance-name=liquid_participation_chance/experiment-2021-09-21_17-30-57-delegation_mech-guru_chance-name=liquid_participation_chance.csv"
     # ER network
     # path = "/Users/ben/PycharmProjects/Liquid-Simulations/results/sampled_dist_on_3437/experiment-2021-09-29_22-23-41-competencies_args-delegation_mech-guru_chance-name=sampled-liquid-uniform/experiment-2021-09-29_22-23-41-competencies_args-delegation_mech-guru_chance-name=sampled-liquid-uniform.csv"
-    path = "/Users/ben/PycharmProjects/Liquid-Simulations/results/sampled_dist_on_3437/experiment-2021-09-29_22-25-59-competencies_args-delegation_mech-guru_chance-name=sampled-liquid-exponential/experiment-2021-09-29_22-25-59-competencies_args-delegation_mech-guru_chance-name=sampled-liquid-exponential.csv"
+    path = "results/sampled_dist_on_3437/experiment-2021-10-04_14-21-05-467048-competencies_args-sortition_amount-sortition_method-name=sampled-sortition-exponential/experiment-2021-10-04_14-21-05-467048-competencies_args-sortition_amount-sortition_method-name=sampled-sortition-exponential.csv"
     df = load_results_dataframe(path)
     # row_labels = ["max",
     #               "random (liquid)",
@@ -252,13 +244,13 @@ def make_liquid_plot_many_dist_parameters():
                   "exponential, mean = 0.50",
                   "exponential, mean = 0.60",
                   "exponential, mean = 0.70",]
-    col_values_to_include = {1: ["random_better"]}
+    col_values_to_include = {2: ["most accurate"]}
 
     plot_from_multiple_experiment_variables(df,
-                                            row_indices_to_filter=[0,1],
+                                            row_indices_to_filter=[0,2],
                                             series_indices_to_add=[3],
                                             row_labels=row_labels,
-                                            x_range_row=2,
+                                            x_range_row=1,
                                             col_values_to_include=col_values_to_include,
                                             show_plot=False,
                                             use_std=use_std)
@@ -296,7 +288,85 @@ def make_liquid_plot_many_dist_parameters():
 
     plt.grid(visible=True, axis="y")
 
-    plt.title("Group accuracy as voter competency changes; LD with random_better delegation")
+    plt.title("Group accuracy as voter competency changes; SO with most accurate voters")
+    plt.tight_layout()
+
+    plt.show()
+
+
+def plot_competency_dist_results():
+    """
+    Make a plot comparing results of one or more voting methods across several parameters of a competency distribution.
+    Meant to be used with data in paper_results/competency_distribution folder.
+    :return:
+    """
+
+    # Load data
+    path = "results/sampled_dist_on_3437/experiment-2021-10-04_14-16-40-453657-competencies_args-sortition_amount-sortition_method-name=sampled-sortition-gaussian/experiment-2021-10-04_14-16-40-453657-competencies_args-sortition_amount-sortition_method-name=sampled-sortition-gaussian.csv"
+    df = load_results_dataframe(path)
+
+    # Used to label the data series in the legend. Series should be sorted in ascending order so these values should
+    # correspond to that same order.
+    row_labels = ["gaussian, mean = 0.10",
+                  "gaussian, mean = 0.20",
+                  "gaussian, mean = 0.30",
+                  "gaussian, mean = 0.40",
+                  "gaussian, mean = 0.50",
+                  "gaussian, mean = 0.60",
+                  "gaussian, mean = 0.70"]
+
+    # Whether or not to include bars showing standard deviation. Generally the std plots are much noisier and less
+    # appealing to look at but it is good to use at times.
+    use_std = False
+
+    # Set to None to include all values (e.g. "random", "random_better", "max"), or filter to only the matching values
+    # To filter: Map the row index to filter on to a list of acceptable values for that row. Only columns matching those
+    # values will be included.
+    col_values_to_include = {2: ["random"]}
+
+    # List of rows, each set of unique values in a column at these rows will be grouped together to form a data series
+    # e.g. you could put the index of competencies_args and delegation_mech rows in here to get one series for
+    # each delegation mechanism/competency distribution pair. Then a series might be "uniform mean 0.7 with max dels"
+    rows_to_group_by = [0, 2]
+
+    # The single row containing the values to use on the x axis. In this method this should correspond to either the
+    # guru_chance or sortition_amount rows.
+    x_range_row = 1
+
+    # The row(s) containing the actual y values we want in the plot. Usually only a single value here but if the same
+    # file has liquid accuracy and sortition accuracy you can plot them both by including both row indices.
+    y_val_rows = [3]
+
+    # Add the data specified above to the plot but do not yet show it.
+    plot_from_multiple_experiment_variables(df,
+                                            row_indices_to_filter=rows_to_group_by,
+                                            series_indices_to_add=y_val_rows,
+                                            row_labels=row_labels,
+                                            x_range_row=x_range_row,
+                                            col_values_to_include=col_values_to_include,
+                                            show_plot=False,
+                                            use_std=use_std)
+
+
+    # The above process to call plot_from_multiple_experiment_variables can be repeated to add data from a second
+    # file to the same plot.
+
+
+    # Add axis labels, set the correct range, etc.
+
+    y_axis_label = "group accuracy"       # probably just depends on the experiment
+    x_axis_label = "fraction of voters participating directly"
+    y_range = (0, 1)
+
+    plt.ylim(y_range)
+    plt.legend(loc="lower right")
+
+    plt.xlabel(x_axis_label)
+    plt.ylabel(y_axis_label)
+
+    plt.grid(visible=True, axis="y")
+
+    plt.title("Group accuracy as voter competency changes; So with random voters")
     plt.tight_layout()
 
     plt.show()
@@ -427,7 +497,7 @@ if __name__ == "__main__":
     #                                      all_filtered_dfs,
     #                                      network_statistic=network_statistic,
     #                                      series_labels=labels)
-    make_liquid_plot_many_dist_parameters()
+    plot_competency_dist_results()
     exit()
 
     path = "paper_results/liquid_vs_sortition/experiment-2021-09-21_15-54-11-delegation_mech-guru_chance-name=liquid_participation_chance/experiment-2021-09-21_15-54-11-delegation_mech-guru_chance-name=liquid_participation_chance.csv"
