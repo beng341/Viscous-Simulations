@@ -8,6 +8,8 @@ from utils import network_utils as nu
 import math
 
 
+
+
 class Election:
 
     def __init__(self, n, num_samples=1000):
@@ -250,3 +252,23 @@ class Election:
             raise ValueError(f"Passed {sortition_method} as sortition_method which is not a supported value.")
 
         return self.prob_correct_approximate(voter_competencies, weights)
+
+
+
+# if __name__ == "__main__":
+#     e = Election(n=15, num_samples=1000)
+#     e.set_network(network_type="complete")
+#     e.set_competencies(dist="gaussian", args=[0, 1, 0.5, 0.3])
+#     e.set_delegations(guru_chance=0.8, mechanism="random_better")
+#
+#     for num_samples in [100, 1000, 10000]:
+#         p_direct_exact = e.prob_direct_exact()
+#         p_direct_mc = e.prob_correct_approximate(e.competencies)
+#
+#         print(p_direct_exact)
+#         print(p_direct_mc)
+#         print("---__------------")
+#
+#
+#
+#     # p_liquid = e.prob_liquid()
