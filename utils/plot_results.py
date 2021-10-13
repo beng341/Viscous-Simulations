@@ -5,6 +5,7 @@ import itertools
 import utils.file_utils as fu
 import os
 import configparser
+import numpy as np
 
 def load_results_dataframe(path):
     """
@@ -59,7 +60,7 @@ def separate_dfs_for_unique_col_values(df, row_indices_to_filter, col_values_to_
     return filtered_dfs
 
 
-def filter_df_to_match_values(df, row_indices_to_filter_on, row_values_to_match):
+def filter_df_to_match_values(df, row_values_to_match, row_indices_to_filter_on):
     """
     Filter dataframe by removing columns unless all indicated rows in a column match the indicated values
     :param df:
@@ -70,10 +71,19 @@ def filter_df_to_match_values(df, row_indices_to_filter_on, row_values_to_match)
     # filtered_dfs = []
 
     matching_column_indices = []
+    # row_indices_to_filter_on = list(indexed_row_values_to_match.keys())
+    # row_values_to_match = [indexed_row_values_to_match[row] for row in row_indices_to_filter_on]
+
+    # TODO: indexed_row_values_to_match gives lists of values, how should we handle that? Probably at a higher level...
+
     for col_idx in range(0, len(df.columns)):
         selection = df.iloc[row_indices_to_filter_on, col_idx].tolist()
         if selection == row_values_to_match:
             matching_column_indices.append(col_idx)
+
+    print(f"selection: {selection}")
+    print(f"len(matching_columns) = {len(matching_column_indices)})")
+    print("---------------------------------------------------------------------------")
 
     filtered_df = df.iloc[:, matching_column_indices]
     # filtered_dfs.append(filtered_df)
@@ -199,7 +209,7 @@ def make_liquid_sortition_plot():
     if use_std:
         filename = "Facebook_Network-with_errors.png"
     else:
-        filename = "Facebook_Network-with_errors.png"
+        filename = "Facebook_Network.png"
 
     # plt.show()
 
@@ -363,47 +373,135 @@ def plot_competency_dist_results():
     plt.savefig(os.path.join(folder, filename), bbox_inches="tight")
 
 
-def __prepare_network_plotting_data(network_statistics_path, results_folder, row_indices_to_filter_on, row_values_to_match):
-    # network_statistics_path = "data/sampled/athletes-tiny-copy/athletes-100-nodes-sampled_network_statistics.csv"
+def __prepare_network_plotting_data(network_statistics_path, results_folder, filename_substrings_by_series, series_filter_dict, row_indices_to_filter_on):
+
     network_statistics_df = pd.read_csv(network_statistics_path, index_col=0)
 
-    # results_folder = "results/test_folder_all"
-    result_paths = fu.file_paths_in_folder(results_folder, extension=".csv", recursive=True)
+    df_network_idx_pairs = dict()
 
-    # load configparsers for each result so we can identify which network it used
-    config_paths = fu.file_paths_in_folder(results_folder, extension=".txt", recursive=True)
-    cparsers = [configparser.ConfigParser() for _ in config_paths]
-    [cparsers[i].read(config_paths[i]) for i in range(len(config_paths))]
+    # for simplicity of coding treat each series separately; load data and repeat all processing for each series
+    for series_label, filename_substrings in filename_substrings_by_series.items():
 
-    print(cparsers[0].sections())
+        # load all results files in specified folder
+        result_paths = fu.file_paths_in_folder(results_folder, extension=".csv", must_contain=filename_substrings, recursive=True)
 
-    network_names = [ast.literal_eval(cp.get("election", "network_path")) for cp in cparsers]
+        # load configparsers for each result so we can identify which network it used
+        config_paths = fu.file_paths_in_folder(results_folder, extension=".txt", must_contain=filename_substrings, recursive=True)
+        cparsers = [configparser.ConfigParser() for _ in config_paths]
+        [cparsers[i].read(config_paths[i]) for i in range(len(config_paths))]
 
-    # filter out the config file in the base experiment directory
-    # super hardcoded and very badly done
-    if ast.literal_eval(cparsers[0].get("election", "network_type")) == "folder_all":
-        cparsers = cparsers[1:]
-        network_names = network_names[1:]
-    print(cparsers[0].get("election", "network_type"))
-    network_indices = [int(name.split("-")[-3]) for name in network_names]
+        print(cparsers[0].sections())
 
-    result_dfs = [load_results_dataframe(r_path) for r_path in result_paths]
+        network_names = [ast.literal_eval(cp.get("election", "network_path")) for cp in cparsers]
 
-    all_filtered_dfs = [filter_df_to_match_values(df, row_indices_to_filter_on, row_values_to_match) for df in
-                        result_dfs]
+        # filter out any config files in the base experiment directory
+        # these are the ones corresponding to folder_all config files, rather than the ones in subfolders
+        bad_cp_indices = []
+        for cp_idx in range(len(cparsers)):
+            try:
+                if ast.literal_eval(cparsers[cp_idx].get("election", "network_type")) == "folder_all":
+                    bad_cp_indices.append(cp_idx)
+            except ValueError:
+                continue
+        for bad_idx in sorted(bad_cp_indices, reverse=True):
+            cparsers.pop(bad_idx)
+            network_names.pop(bad_idx)
 
-    # sort all_filtered_dfs to be in order by network_indices
-    l = sorted([(all_filtered_dfs[idx], network_indices[idx]) for idx in range(len(network_indices))],
-               key=lambda x: x[1])
-    all_filtered_dfs = [l[idx][0] for idx in range(len(l))]
+        # if multiple files are referring to the same networks, we need to ignore duplicates and get the unique index
+        # number of each network
+        # get list with those indices in order corresponding to the existing list of network indices
+        unique_network_indices = dict()
+        for net_name in network_names:
+            if net_name not in unique_network_indices:
+                unique_network_indices[net_name] = len(unique_network_indices)
+        unique_network_indices = [unique_network_indices[net_name] for net_name in network_names]
 
-    # sort network statistics to ensure same ordering as filtered dfs
-    network_statistics_df.sort_index(ascending=True, inplace=True)
+        # for testing with less waiting just load a subset of results
+        # result_paths = result_paths[:40]
 
-    return network_statistics_df, all_filtered_dfs
+        result_dfs = [load_results_dataframe(r_path) for r_path in result_paths]
+
+        # make sure that we only keep the columns containing the data specified in each
+        all_filtered_dfs = [filter_df_to_match_values(df, series_filter_dict[series_label], row_indices_to_filter_on)
+                                   for df in result_dfs]
+
+        # sort all_filtered_dfs to be in order by their unique network index
+        l = sorted([(all_filtered_dfs[idx], unique_network_indices[idx]) for idx in range(len(all_filtered_dfs))],
+                   key=lambda x: x[1])
+
+        # filter out empty dataframes and keep pairs to return
+        df_network_idx_pairs[series_label] = [(df, idx) for df, idx in l if not df.empty]
+
+    return network_statistics_df, df_network_idx_pairs
 
 
-def plot_network_properties_and_accuracy(network_statistics_df, all_filtered_dfs, network_statistic, series_labels):
+def plot_network_properties_with_accuracy():
+    """
+
+    :return:
+    """
+    network_statistics_path = "data/generated/generated_small_BA/generated-BA-sampled_network_statistics.csv"
+    results_folder = "paper_results/generated_small_set_copy/BA"
+    # results_folder = "paper_results/generated_small_set"
+
+    # should have one value to correspond with each entry in row_indices_to_filter_on
+    row_indices_to_filter_on = [0, 1, 2]
+    series_filter_dict = {"gaussian-better": ["(0, 1, 0.6, 0.1)", "random_better", "0.2"],
+                          "gaussian-max": ["(0, 1, 0.6, 0.1)", "max", "0.2"]}
+
+    # The files being used for each series must have *all* of the strings here in their path+filename
+    # Should have one entry corresponding to each series in the dict above, even if just an empty list
+    # Mostly used to filer for distribution and liquid/sortition
+    filename_substrings = {"gaussian-better": ["gaussian", "liquid"],
+                           "gaussian-max": ["gaussian", "liquid"]}
+
+    # get network index and dataframe pairs as a dict, a different list of pairs for each series.
+    network_stats_df, df_network_idx_pairs = __prepare_network_plotting_data(network_statistics_path, results_folder, filename_substrings, series_filter_dict, row_indices_to_filter_on)
+
+    # remove from this list if you don't want to save images for each statistic
+    all_statistics = [
+        "mean neighbour degree",
+        "mean degree",
+        "connectivity",
+        "clustering coefficient",
+        "radius",
+        "diameter"
+    ]
+
+    title = "BA 50, Gaussian 0.6, random_better+max, active=0.8"
+
+    for network_statistic in all_statistics:
+
+        print(f"About to plot {network_statistic}")
+
+        plot_network_properties_and_accuracy(network_stats_df,
+                                             df_network_idx_pairs,
+                                             network_statistic)
+
+
+    # If desired, could repeat the above process before saving the figure in order to add series from, e.g. a different
+    # network type
+
+    plt.ylim((0, 1))
+
+    plt.xlabel(network_statistic)
+    plt.ylabel("group accuracy")
+
+    plt.title(title)
+    plt.legend()
+    plt.tight_layout()
+
+    # plt.show()
+
+    folder = "paper_results/network_statistics"
+
+    # plt.show()
+
+    plt.savefig(os.path.join(folder, f"{plot_title}-{network_statistic}.png"), bbox_inches="tight")
+    plt.clf()
+
+
+def plot_network_properties_and_accuracy(network_statistics_df, df_network_idx_pairs, network_statistic):
     """
     Plot the desired network metric against
     :return:
@@ -449,32 +547,28 @@ def plot_network_properties_and_accuracy(network_statistics_df, all_filtered_dfs
     #########
 
     # choose a network statistic for the x-axis
+
     x_vals = network_statistics_df[network_statistic]
     x_vals = x_vals.tolist()
 
     # choose a value to use for series which determines what dfs to get data from
-    data_row = 2
-    y_vals = [[float(df.iloc[data_row, i]) for df in all_filtered_dfs] for i in range(len(all_filtered_dfs[0].columns))]
+    data_row = 3
 
-    for idx, series in enumerate(y_vals):
-        plt.plot(x_vals, y_vals[idx], marker=".", linestyle="None", label=series_labels[idx])
+    for series, pairs in df_network_idx_pairs.items():
+        pairs = [(x_vals[net_idx], float(df.iloc[data_row, 0])) for df, net_idx in pairs]
 
-    plt.ylim((0, 1))
+        pairs = np.array(pairs)
+        x_s = pairs[:, 0]
+        y_s = pairs[:, 1]
 
-    plt.xlabel(network_statistic)
-    plt.ylabel("group accuracy")
-
-    plt.legend()
-    plt.tight_layout()
-    plt.show()
-
-    print(network_statistics_df)
-    # print(result_paths)
+        plt.plot(x_s, y_s, marker=".", linestyle="None", label=series)
 
 
 if __name__ == "__main__":
 
     # make_liquid_sortition_plot()
 
-    plot_competency_dist_results()
+    # plot_competency_dist_results()
+
+    plot_network_properties_with_accuracy()
     exit()

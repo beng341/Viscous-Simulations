@@ -32,6 +32,16 @@ def generate_single_network(network_type, num_nodes, args=()):
     return network
 
 
+def rename_networks_custom():
+    """
+    I didn't add the indices to generated networks at first so I will load them, sort by timestamp, and add the index
+    before saving them again.
+    :return:
+    """
+    folder = ""
+    pass
+
+
 def generate_many_networks(save_statistics=True):
     """
     Generate the specified number of networks for each list of parameters given. Give one num_nodes value for each args
@@ -45,7 +55,6 @@ def generate_many_networks(save_statistics=True):
 
     num_networks = 100
     num_nodes = 500
-    networks_per_param_pair = 1
     all_n = [num_nodes for _ in range(num_networks)]
 
 
@@ -78,15 +87,14 @@ def generate_many_networks(save_statistics=True):
         n = all_n[i]
         args = all_args[i]
 
-        for _ in range(networks_per_param_pair):
-            networks.append(generate_single_network(network_type=network_type,
-                                                    num_nodes=n,
-                                                    args=args))
+        networks.append(generate_single_network(network_type=network_type,
+                                                num_nodes=n,
+                                                args=args))
 
-            network = validate_network(networks[-1])
-            network.name = f"generated-{network_type}"
+        network = validate_network(networks[-1])
+        network.name = f"{i}-generated-{network_type}"
 
-            save_network_to_file(path=output_path, network=network)
+        save_network_to_file(path=output_path, network=network)
 
     if save_statistics:
         save_network_statistics(networks, path=output_path, network_name=f"generated-{network_type}")
@@ -145,7 +153,7 @@ def make_sampled_networks():
     # for sample in sampled_digraphs:
     for idx, sample in enumerate(sampled_networks):
         sample = validate_network(sample)
-        sample.name = f"sampled-{network_name}-{idx}"
+        sample.name = f"{idx}-sampled-{network_name}"
 
         save_network_to_file(path=output_path, network=sample)
 
