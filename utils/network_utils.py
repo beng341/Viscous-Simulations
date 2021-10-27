@@ -297,5 +297,12 @@ def read_network_file(filename):
 
 if __name__ == "__main__":
 
-    generate_many_networks()
+    # make a complete network
+    num_nodes = 100
+    path = f"data/Unit-tests"
+    network = generate_single_network(network_type="complete",
+                                      num_nodes=100)
+    save_network_to_file(path=path, network=network)
+
+    # generate_many_networks()
     exit()

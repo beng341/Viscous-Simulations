@@ -294,6 +294,15 @@ def run_single_experiment(experiment):
 
 if __name__ == "__main__":
 
+    monitor_memory = True
+    if monitor_memory:
+        import utils.MemoryMonitorThread as mm
+        sleep_interval = 10     # seconds to wait between printing out memory usage
+        monitor = mm.MemoryMonitorThread(sleep_interval=sleep_interval)
+        monitor.start()
+
+
+
     config_path = os.getcwd() + "/election_config.ini"
 
     s = sys.argv
