@@ -73,8 +73,7 @@ class forest:
             neighbors.append(delegator)
 
         new_delegate = random.choice(neighbors)
-        self.add_delegation(delegator, new_delegate)
-        return new_delegate
+        return self.add_delegation(delegator, new_delegate), new_delegate
 
     def get_gurus(self):
         """
@@ -256,3 +255,16 @@ class forest:
                 new_accuracies[w] = child_accuracies[w] * (1 - curr_acc)
 
         return new_accuracies
+
+
+def delegation_forest_from_delegations(delegations):
+    """
+    Construct a delegation forest from the given list of delegations
+    :param delegations: List where value at index i indicates where voter i delegates
+    :return:
+    """
+    f = forest(n=len(delegations))
+    for delegator, recipient in enumerate(delegations):
+        f.add_delegation(delegator, recipient)
+
+    return f

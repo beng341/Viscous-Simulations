@@ -1,4 +1,5 @@
 from delegationForest import forest
+import delegationForest
 import numpy as np
 from scipy.optimize import basinhopping
 import random
@@ -6,11 +7,13 @@ from scipy.spatial.distance import cityblock
 
 class ForestAnnealing:
 
-    def __init__(self, f, election, metric="group accuracy", guru_changes=False):
+    def __init__(self, f, election, iters, metric="group accuracy", guru_changes=True, verbose=False):
         self.forest = f
         self.election = election
+        self.num_iterations = iters
         self.score_metric = metric
         self.allow_guru_changes = guru_changes
+        self.verbose = verbose
 
     class StepFunc:
         """
@@ -18,7 +21,7 @@ class ForestAnnealing:
         This is called whenever the basinhopping algorithm takes a new step, should randomly change a number of
         delegations proportional to step_size
         """
-        def __init__(self, annealer, stepsize=20):
+        def __init__(self, annealer, stepsize=5):
             self.annealer = annealer
             self.stepsize = stepsize
 
@@ -29,32 +32,35 @@ class ForestAnnealing:
             :return:
             """
 
+            if self.annealer.verbose:
+                print(f"starting step of size {round(self.stepsize)} with state {self.annealer.forest.get_delegation_list()}")
+
             # for each "step" unit:
-            # select random delegator (assume that is possible)
-            # find random neighbour of that delegator
+            # select random voter
+            # find random neighbour of that voter
             # delegate to them
-            start_gurus = self.annealer.forest.get_gurus()
-            real_stepsize = int(self.stepsize)
+            real_stepsize = round(self.stepsize)
             for _ in range(real_stepsize):
-                # TODO: should get all voters if allowing changes in gurus
-                delegators = self.annealer.forest.get_delegators()
-                if len(delegators) == 0:
-                    # TODO: should do something more sophisticated if there are no delegators
-                    continue
+                delegations = self.annealer.forest.get_delegation_list()
 
-                d = random.choice(delegators)
-                new_delegate = self.annealer.forest.make_random_delegation(d,
-                                                            voter_network=self.annealer.election.network,
-                                                            allow_guru_changes=self.annealer.allow_guru_changes)
+                d = random.choice(delegations)
 
-            end_gurus = self.annealer.forest.get_gurus()
-            if start_gurus != end_gurus:
-                print("not optimized away")
+                # continue trying for a delegation until a possible one is found
+                success = False
+                delegation_attempts = 0
+                max_delegation_attempts = 10
+                while not success and delegation_attempts < max_delegation_attempts:
+                    success, new_delegate = self.annealer.forest.make_random_delegation(d,
+                                                                                        voter_network=self.annealer.election.network,
+                                                                                        allow_guru_changes=self.annealer.allow_guru_changes)
+                    delegation_attempts += 1
 
             if len(self.annealer.forest.get_delegators()) == 0:
-                print("everyone delegates")
+                print("everyone is a guru")
 
-            return self.annealer.forest.get_gurus()
+            # print(f"ending step with {self.annealer.forest.get_delegation_list()}")
+
+            return self.annealer.forest.get_delegation_list()
 
     def score_delegations(self):
         """
@@ -70,7 +76,7 @@ class ForestAnnealing:
         def group_accuracy(x):
             """
             Optimize directly for overall group accuracy.
-            :param x:
+            :param x: Current state. Should be a list of where each voter delegates
             :return:
             """
             return 1-self.forest.accuracy_of_forest(self.election.competencies)
@@ -103,35 +109,65 @@ class ForestAnnealing:
 
         return score_func
 
-
-
     def callback_func(self):
 
         # for testing purposes only right now, called for any new minima found
         def print_callback(x, f, accepted):
-            print(f"# gurus: {len(self.forest.get_gurus())}")
-            # print(f"{x} at minimum {f} accepted {accepted}")
+            # print(f"# gurus: {len(self.forest.get_gurus())}")
+            print(f"{x} with accuracy {1-f} accepted {accepted}")
+            # print(f"current dels: {self.forest.get_delegation_list()} with accuracy {self.forest.accuracy_of_forest(self.election.competencies)}")
+            pass
 
         return print_callback
 
-    def run_annealing(self, niter=100):
+    def run_annealing(self):
 
         take_step = self.StepFunc(self)
-        x0 = self.forest.get_gurus()
-        ret = basinhopping(self.score_delegations(), x0=x0, niter=niter, take_step=take_step,
-                           disp=True, callback=self.callback_func())
-        print(f"Global min: x = {ret.x} found in {ret.nit} iterations")
+        x0 = self.forest.get_delegation_list()
+        ret = basinhopping(self.score_delegations(), x0=x0, niter=self.num_iterations, take_step=take_step)
+        print(f"Global min: x = {ret.x} at f(x) = {1-ret.fun} found in {ret.nit} iterations")
 
 
 if __name__ == "__main__":
-    f = forest(n=10)
+    num_voters = 6
+    f = forest(n=num_voters)
     import networkx as nx
-    k = nx.complete_graph(10)
-    fa = ForestAnnealing(f, k)
+    from Election import Election
+    k = nx.complete_graph(num_voters)
+    # competencies = [random.uniform(0.2, 0.7) for _ in range(num_voters)]
+    competencies = [0.1, 0.1, 0.1, 0.9, 0.9, 0.9]   # 0.20439 without delegations, 0.972 with best delegations
+    # competencies = [0.9, 0.9, 0.9]
+    # competencies = [0.9, 0.9]
+
+    no_delegations = [i for i in range(num_voters)]
+
+    test_forest = delegationForest.delegation_forest_from_delegations(no_delegations)
+    print(f"initial accuracy {test_forest.accuracy_of_forest(competencies)}")
+
+    # exit()
+
+
+    el = Election(num_voters, num_samples=1000)
+    trial_results = []
+
+    el.set_network(nx.complete_graph(num_voters))
+    el.set_competencies(competencies)
+    # el.set_delegations(self.guru_chance, self.delegation_mech, self.delegation_args)
+
+    fa = ForestAnnealing(f, el, verbose=True)
 
     take_step = fa.StepFunc(fa)
-    ret = basinhopping(fa.score_delegations(), x0=10000, niter=1000, take_step=take_step, callback=fa.callback_func())
-    print(f"Global min: x = {ret.x} found in {ret.nit} iterations")
+    x0 = f.get_delegation_list()
+    ret = basinhopping(fa.score_delegations(), x0=x0, niter=1000, take_step=take_step, callback=fa.callback_func())
+
+    # from math import cos
+    #
+    # func = lambda x: x**2
+    #
+    # ret = basinhopping(func, x0=[1.], niter=1000, callback=fa.callback_func())
+    print(f"Global min: x = {ret.x} at f(x) = {1-ret.fun} found in {ret.nit} iterations")
+    # print(f"Final delegations: {fa.forest.get_delegation_list()}")
+    # print(f"Final accuracy: {fa.forest.accuracy_of_forest(el.competencies)}")
 
 
 

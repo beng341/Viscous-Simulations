@@ -84,6 +84,7 @@ class Experiment:
             if self.use_annealing:
                 fa = ForestAnnealing(f=el.delegations,
                                      election=el,
+                                     iters=self.config_data["annealing"]["iterations"],
                                      metric=self.config_data["annealing"]["score_metric"],
                                      guru_changes=self.config_data["annealing"]["allow_guru_changes"])
                 fa.run_annealing()
@@ -362,3 +363,7 @@ if __name__ == "__main__":
         fu.save_experiments(all_configparsers[idx], df, save_df_csv=True, save_config_parser=True)
 
     fu.save_configparser(configparser, df)
+
+    if monitor_memory:
+        monitor.stopped = True
+        monitor.join()

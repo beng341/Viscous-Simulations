@@ -122,6 +122,7 @@ def _annealing_config(config):
     """
     results = dict()
     results["use_annealing"] = ast.literal_eval(config.get("annealing", "use_annealing", fallback="False"))
+    results["iterations"] = ast.literal_eval(config.get("annealing", "annealing_iterations", fallback="1000"))
     results["score_metric"] = ast.literal_eval(config.get("annealing", "score_metric", fallback="group accuracy"))
     results["allow_guru_changes"] = ast.literal_eval(config.get("annealing", "allow_guru_changes", fallback="False"))
     return results

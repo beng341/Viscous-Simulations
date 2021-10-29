@@ -16,6 +16,3 @@ class MemoryMonitorThread(Thread):
             print(f"psutil memory usage: {psusage}")
 
             sleep(self.sleep_interval)
-
-# monitor = MemoryMonitorThread()
-# monitor.start()
