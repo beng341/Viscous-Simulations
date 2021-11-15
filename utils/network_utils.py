@@ -162,6 +162,29 @@ def make_sampled_networks():
     save_network_statistics(sampled_networks, output_path, network_name)
 
 
+def save_statistics_of_existing_networks():
+    """
+    Save the network statistics of networks in a given folder. Save the file to the existing folder.
+    :return:
+    """
+    # load all existing networks from some folder
+    folder_name = ""
+    network_name = ""
+
+    import utils.file_utils as fu
+    network_paths = fu.file_paths_in_folder(folder_name, extension=".edges")
+
+    graphs = []
+    for network_path in network_paths:
+        edges = read_network_file(network_path)
+        dg = nx.DiGraph()
+        dg.add_edges_from(edges)
+        graphs.append(dg)
+
+    save_network_statistics(graphs, folder_name, network_name=network_name)
+
+
+
 def save_network_statistics(networks, path, network_name):
     """
     Given
