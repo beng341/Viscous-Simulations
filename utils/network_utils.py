@@ -168,8 +168,7 @@ def save_statistics_of_existing_networks():
     :return:
     """
     # load all existing networks from some folder
-    folder_name = ""
-    network_name = ""
+    folder_name = "data/Unit-tests"
 
     import utils.file_utils as fu
     network_paths = fu.file_paths_in_folder(folder_name, extension=".edges")
@@ -319,13 +318,15 @@ def read_network_file(filename):
 
 
 if __name__ == "__main__":
+    
+    save_statistics_of_existing_networks()
 
-    # make a complete network
-    num_nodes = 100
-    path = f"data/Unit-tests"
-    network = generate_single_network(network_type="complete",
-                                      num_nodes=100)
-    save_network_to_file(path=path, network=network)
-
-    # generate_many_networks()
-    exit()
+    # # make a complete network
+    # num_nodes = 100
+    # path = f"data/Unit-tests"
+    # network = generate_single_network(network_type="complete",
+    #                                   num_nodes=100)
+    # save_network_to_file(path=path, network=network)
+    #
+    # # generate_many_networks()
+    # exit()

@@ -73,7 +73,9 @@ class Election:
                 competencies = np.random.exponential(scale=scale, size=self.n).tolist()
                 for i in range(len(competencies)):
                     while competencies[i] > 1:
-                        competencies[i] = np.random.exponential(scale)
+                        competencies[i] = 1
+                        # could resample if over 1 but instead just truncate it to 1 to align with the distribution
+                        # competencies[i] = np.random.exponential(scale)
                 self.competencies = competencies
 
         self.competencies_is_set = True
