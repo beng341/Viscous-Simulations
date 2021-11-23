@@ -108,8 +108,14 @@ def _sortition_config(config):
     :param config:
     :return:
     """
+    # Previously used "sortition_amount" rather than "sortition_args". Hopefully this will allow graceful fallback
+    # when using a config file that still uses "sortition_amount"
+    legacy_value = "not found"
+
     results = dict()
-    results["sortition_amount"] = ast.literal_eval(config.get("sortition", "sortition_amount", fallback="0.1"))
+    results["sortition_args"] = ast.literal_eval(config.get("sortition", "sortition_args", fallback=legacy_value))
+    if results["sortition_args"] == legacy_value:
+        results["sortition_args"] = ast.literal_eval(config.get("sortition", "sortition_amount", fallback="0.1"))
     results["sortition_method"] = ast.literal_eval(config.get("sortition", "sortition_method", fallback="random"))
     return results
 

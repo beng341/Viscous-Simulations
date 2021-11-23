@@ -1,0 +1,51 @@
+# several values are able to be their own type or a list of their own types
+# if a list, such values will lead to multiple experiments being created and run
+# one experiment is run for each combination of provided parameters.
+# 
+# NOTE: Values that are collections already should be encoded as tuples
+# 
+# String values must be enclosed in quotation marks
+
+[experiment]
+experiment_name = "ER-exponential_sortition"
+trials = 10
+num_voters = [100, 500, 1000]
+calculate_direct_prob = False
+calculate_liquid_prob = False
+calculate_sortition_prob = True
+
+[output]
+output_path = "paper_results/sortition-continuous"
+direct_acc = False
+liquid_acc = False
+annealing_acc = False
+sortition_acc = True
+num_gurus = True
+cpu_time_ms = True
+
+[election]
+network_type = "ER"
+network_args = (0.1, )
+network_path = "data/Unit-tests/complete-1000-16350773143939.edges"
+competencies_dist = "exponential"
+competencies_args = (0.5, )
+
+[liquid]
+delegation_mech = "random_better"
+delegation_args = ()
+guru_chance = 0.8
+
+[direct]
+num_samples = 1000
+
+[sortition]
+# first argument is amount of voters, second argument is level of sortition (iff continuous)
+sortition_args = [(0.10, 0.10), (0.10, 0.20), (0.10, 0.30), (0.10, 0.40), (0.10, 0.50), (0.10, 0.60), (0.10, 0.70), (0.10, 0.80), (0.10, 0.90)]
+sortition_method = "continuous"
+
+[annealing]
+use_annealing = False
+annealing_iterations = 100
+score_metric = "group accuracy"
+allow_guru_changes = True
+

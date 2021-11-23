@@ -172,9 +172,9 @@ def make_liquid_sortition_plot():
 
     # 2. Add sortition results to the plot
     # Facebook Network
-    path = "paper_results/liquid_vs_sortition/experiment-2021-09-21_17-29-28-sortition_amount-sortition_method-name=liquid_participation_chance/experiment-2021-09-21_17-29-28-sortition_amount-sortition_method-name=liquid_participation_chance.csv"
+    path = "paper_results/liquid_vs_sortition/experiment-2021-09-21_17-29-28-sortition_args-sortition_method-name=liquid_participation_chance/experiment-2021-09-21_17-29-28-sortition_args-sortition_method-name=liquid_participation_chance.csv"
     # ER Network
-    # path = "paper_results/liquid_vs_sortition/experiment-2021-09-21_15-55-42-sortition_amount-sortition_method-name=liquid_participation_chance/experiment-2021-09-21_15-55-42-sortition_amount-sortition_method-name=liquid_participation_chance.csv"
+    # path = "paper_results/liquid_vs_sortition/experiment-2021-09-21_15-55-42-sortition_args-sortition_method-name=liquid_participation_chance/experiment-2021-09-21_15-55-42-sortition_args-sortition_method-name=liquid_participation_chance.csv"
     df = load_results_dataframe(path)
     row_labels = ["most accurate",
                   "random (sortition)"]
@@ -228,7 +228,7 @@ def make_liquid_plot_many_dist_parameters():
     # path = "/Users/ben/PycharmProjects/Liquid-Simulations/paper_results/liquid_vs_sortition/experiment-2021-09-21_17-30-57-delegation_mech-guru_chance-name=liquid_participation_chance/experiment-2021-09-21_17-30-57-delegation_mech-guru_chance-name=liquid_participation_chance.csv"
     # ER network
     # path = "/Users/ben/PycharmProjects/Liquid-Simulations/results/sampled_dist_on_3437/experiment-2021-09-29_22-23-41-competencies_args-delegation_mech-guru_chance-name=sampled-liquid-uniform/experiment-2021-09-29_22-23-41-competencies_args-delegation_mech-guru_chance-name=sampled-liquid-uniform.csv"
-    path = "results/sampled_dist_on_3437/experiment-2021-10-04_14-21-05-467048-competencies_args-sortition_amount-sortition_method-name=sampled-sortition-exponential/experiment-2021-10-04_14-21-05-467048-competencies_args-sortition_amount-sortition_method-name=sampled-sortition-exponential.csv"
+    path = "results/sampled_dist_on_3437/experiment-2021-10-04_14-21-05-467048-competencies_args-sortition_args-sortition_method-name=sampled-sortition-exponential/experiment-2021-10-04_14-21-05-467048-competencies_args-sortition_args-sortition_method-name=sampled-sortition-exponential.csv"
     df = load_results_dataframe(path)
     # row_labels = ["max",
     #               "random (liquid)",
@@ -254,9 +254,9 @@ def make_liquid_plot_many_dist_parameters():
 
     # # 2. Add sortition results to the plot
     # # facebook network
-    # # path = "/Users/ben/PycharmProjects/Liquid-Simulations/paper_results/liquid_vs_sortition/experiment-2021-09-21_17-29-28-sortition_amount-sortition_method-name=liquid_participation_chance/experiment-2021-09-21_17-29-28-sortition_amount-sortition_method-name=liquid_participation_chance.csv"
+    # # path = "/Users/ben/PycharmProjects/Liquid-Simulations/paper_results/liquid_vs_sortition/experiment-2021-09-21_17-29-28-sortition_args-sortition_method-name=liquid_participation_chance/experiment-2021-09-21_17-29-28-sortition_args-sortition_method-name=liquid_participation_chance.csv"
     # # ER network
-    # path = "paper_results/liquid_vs_sortition/experiment-2021-09-21_15-55-42-sortition_amount-sortition_method-name=liquid_participation_chance/experiment-2021-09-21_15-55-42-sortition_amount-sortition_method-name=liquid_participation_chance.csv"
+    # path = "paper_results/liquid_vs_sortition/experiment-2021-09-21_15-55-42-sortition_args-sortition_method-name=liquid_participation_chance/experiment-2021-09-21_15-55-42-sortition_args-sortition_method-name=liquid_participation_chance.csv"
     # df = load_results_dataframe(path)
     # row_labels = ["most accurate",
     #               "random (sortition)"]
@@ -298,7 +298,7 @@ def plot_competency_dist_results():
     """
 
     # Load data
-    path = "paper_results/competency_distributions/experiment-2021-10-04_14-18-14-309668-competencies_args-sortition_amount-sortition_method-name=sampled-sortition-uniform/experiment-2021-10-04_14-18-14-309668-competencies_args-sortition_amount-sortition_method-name=sampled-sortition-uniform.csv"
+    path = "paper_results/competency_distributions/experiment-2021-10-04_14-18-14-309668-competencies_args-sortition_args-sortition_method-name=sampled-sortition-uniform/experiment-2021-10-04_14-18-14-309668-competencies_args-sortition_args-sortition_method-name=sampled-sortition-uniform.csv"
     df = load_results_dataframe(path)
 
     # Used to label the data series in the legend. Series should be sorted in ascending order so these values should
@@ -326,7 +326,7 @@ def plot_competency_dist_results():
     rows_to_group_by = [0, 2]
 
     # The single row containing the values to use on the x axis. In this method this should correspond to either the
-    # guru_chance or sortition_amount rows.
+    # guru_chance or sortition_args rows.
     x_range_row = 1
 
     # The row(s) containing the actual y values we want in the plot. Usually only a single value here but if the same
@@ -417,7 +417,8 @@ def __prepare_network_plotting_data(network_statistics_path, results_folder, fil
         unique_network_indices = [unique_network_indices[net_name] for net_name in network_names]
 
         # for testing with less waiting just load a subset of results
-        # result_paths = result_paths[:40]
+        print(f"There are a total of {len(result_paths)} relevant experiments.")
+        result_paths = result_paths[:10]
 
         result_dfs = [load_results_dataframe(r_path) for r_path in result_paths]
 
@@ -440,14 +441,15 @@ def plot_network_properties_with_accuracy():
 
     :return:
     """
-    network_statistics_path = "data/generated/generated_small_BA/generated-BA-sampled_network_statistics.csv"
-    results_folder = "paper_results/generated_small_set_copy/BA"
-    # results_folder = "paper_results/generated_small_set"
+    # network_statistics_path = "data/generated/generated_small_BA/generated-BA-sampled_network_statistics.csv"
+    network_statistics_path = "data/sampled/athletes/300-spartans-1000-fights/athletes-300-nodes-sampled_network_statistics.csv"
+    # results_folder = "paper_results/generated_small_set_copy/BA"
+    results_folder = "paper_results/spartans_results"
 
     # should have one value to correspond with each entry in row_indices_to_filter_on
     row_indices_to_filter_on = [0, 1, 2]
-    series_filter_dict = {"gaussian-better": ["(0, 1, 0.6, 0.1)", "random_better", "0.2"],
-                          "gaussian-max": ["(0, 1, 0.6, 0.1)", "max", "0.2"]}
+    series_filter_dict = {"gaussian-better": ["(0, 1, 0.4, 0.1)", "random_better", "0.05"],
+                          "gaussian-max": ["(0, 1, 0.4, 0.1)", "max", "0.05"]}
 
     # The files being used for each series must have *all* of the strings here in their path+filename
     # Should have one entry corresponding to each series in the dict above, even if just an empty list
@@ -468,7 +470,7 @@ def plot_network_properties_with_accuracy():
         "diameter"
     ]
 
-    title = "BA 50, Gaussian 0.6, random_better+max, active=0.8"
+    title = "300 Spartans, Gaussian 0.4, random_better+max, guru_chance=0.05"
 
     for network_statistic in all_statistics:
 
@@ -479,26 +481,27 @@ def plot_network_properties_with_accuracy():
                                              network_statistic)
 
 
-    # If desired, could repeat the above process before saving the figure in order to add series from, e.g. a different
-    # network type
+        # If desired, could repeat the above process before saving the figure in order to add series from, e.g. a different
+        # network type
 
-    plt.ylim((0, 1))
+        plt.ylim((0, 1))
 
-    plt.xlabel(network_statistic)
-    plt.ylabel("group accuracy")
+        plt.xlabel(network_statistic)
+        plt.ylabel("group accuracy")
 
-    plt.title(title)
-    plt.legend()
-    plt.tight_layout()
+        plt.title(title)
+        plt.legend()
+        plt.tight_layout()
 
-    # plt.show()
+        # plt.show()
 
-    folder = "paper_results/network_statistics"
+        folder = "paper_results/network_statistics"
 
-    # plt.show()
+        # plt.show()
 
-    plt.savefig(os.path.join(folder, f"{plot_title}-{network_statistic}.png"), bbox_inches="tight")
-    plt.clf()
+        plot_title = "300_spartans"
+        plt.savefig(os.path.join(folder, f"{plot_title}-{network_statistic}.png"), bbox_inches="tight")
+        plt.clf()
 
 
 def plot_network_properties_and_accuracy(network_statistics_df, df_network_idx_pairs, network_statistic):
@@ -554,14 +557,23 @@ def plot_network_properties_and_accuracy(network_statistics_df, df_network_idx_p
     # choose a value to use for series which determines what dfs to get data from
     data_row = 3
 
+    all_x_s = []
+    all_y_s = []
+
     for series, pairs in df_network_idx_pairs.items():
         pairs = [(x_vals[net_idx], float(df.iloc[data_row, 0])) for df, net_idx in pairs]
+        # TODO: Check where net_idx in pairs gets assigned. Is it definitely corresponding to the correct list?
+
 
         pairs = np.array(pairs)
         x_s = pairs[:, 0]
+        all_x_s.append(x_s)
         y_s = pairs[:, 1]
+        all_y_s.append(y_s)
 
         plt.plot(x_s, y_s, marker=".", linestyle="None", label=series)
+
+    return all_x_s, all_y_s
 
 
 if __name__ == "__main__":

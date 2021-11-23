@@ -216,12 +216,19 @@ class Election:
         success_chance = num_correct/self.num_samples
         return success_chance
 
-    def prob_sortition(self, sortition_amount, sortition_method):
+    def prob_sortition(self, sortition_args, sortition_method):
         """
         Calculate the probability that voters chosen by some sortition mechanism will select the correct outcome
         :return:
         """
         assert self.network_is_set and self.competencies_is_set
+
+        if type(sortition_args) is tuple:
+            sortition_amount = sortition_args[0]
+        elif type(sortition_args) is int or type(sortition_args) is float:
+            sortition_amount = sortition_args
+        else:
+            raise ValueError("Must pass valid sortition arguments")
 
         if 0 < sortition_amount < 1:
             num_voters = int(sortition_amount * self.n)
@@ -248,6 +255,36 @@ class Election:
             voter_competencies = all_competencies[0:num_voters]
             weights = [math.log2(p / (1 - p)) for p in voter_competencies]
             weights = [float(i) / sum(weights) for i in weights]
+        elif sortition_method == "continuous":
+
+            q = sortition_args[1]
+
+            # 1. sort voters by competency
+            all_competencies = sorted(self.competencies, reverse=True)
+
+
+            # 2. From most to least competent, swap idx with a random index greater than idx with probability q
+            # for i in range(len(all_competencies)):
+            # since we are only swapping with voters less accurate (further in list) we can stop after giving first
+            # num_voter voters a chance to swap with someone less competent
+            for i in range(num_voters):
+
+                # print(f"At voter {i}")
+
+                # so there is a q% chance of swapping with a less accurate voter
+                # so higher q means approaching a uniformly random set of voters
+                if random.random() < q:
+                    j = random.randint(i+1, len(all_competencies)-1)
+
+                    swap_value = all_competencies[i]
+                    all_competencies[i] = all_competencies[j]
+                    all_competencies[j] = swap_value
+
+                    # print(f"swapped {i} and {j} and this is a good spot for a breakpoint")
+
+            # 3. take first num_voters from resulting list
+            voter_competencies = all_competencies[0:num_voters]
+
         else:
             raise ValueError(f"Passed {sortition_method} as sortition_method which is not a supported value.")
 

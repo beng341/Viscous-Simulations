@@ -29,7 +29,7 @@ class Experiment:
         self.delegation_args = None
         self.guru_chance = None
 
-        self.sortition_amount = None
+        self.sortition_args = None
         self.sortition_method = None
 
         self.trials = 0
@@ -93,7 +93,7 @@ class Experiment:
                 trial_results.append(-1)
 
             if self.calculate_sortition_prob:
-                trial_results.append(el.prob_sortition(sortition_amount=self.sortition_amount, sortition_method=self.sortition_method))
+                trial_results.append(el.prob_sortition(sortition_args=self.sortition_args, sortition_method=self.sortition_method))
             else:
                 trial_results.append(-1)
 
@@ -223,7 +223,7 @@ def single_experiment_from_config(param_dict):
     ex.delegation_args = param_dict["liquid"]["delegation_args"]
     ex.guru_chance = param_dict["liquid"]["guru_chance"]
 
-    ex.sortition_amount = param_dict["sortition"]["sortition_amount"]
+    ex.sortition_args = param_dict["sortition"]["sortition_args"]
     ex.sortition_method = param_dict["sortition"]["sortition_method"]
 
     ex.trials = param_dict["experiment"]["trials"]
