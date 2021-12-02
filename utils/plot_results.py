@@ -410,15 +410,24 @@ def __prepare_network_plotting_data(network_statistics_path, results_folder, fil
         # if multiple files are referring to the same networks, we need to ignore duplicates and get the unique index
         # number of each network
         # get list with those indices in order corresponding to the existing list of network indices
-        unique_network_indices = dict()
+
+        # we want a list wherein idx i contains the index of the network being used in experiment i
+        # we can only reliably get that from parsing out the actual network path
+        # ASSUME: that the network filename begins with the index of the network in the network statistics file
+        # unique_network_indices = dict()
+        unique_network_indices = []
         for net_name in network_names:
-            if net_name not in unique_network_indices:
-                unique_network_indices[net_name] = len(unique_network_indices)
-        unique_network_indices = [unique_network_indices[net_name] for net_name in network_names]
+            # if net_name not in unique_network_indices:
+            #     unique_network_indices[net_name] = len(unique_network_indices)
+
+            # assumes a path/filename such as: '/Users/ben/PycharmProjects/Liquid-Simulations/data/Unit-tests/ER-range_of_connectivity/43-generated-ER-100-16383087999836.edges'
+            net_idx = int(net_name.split("/")[-1].split("-")[0])
+            unique_network_indices.append(net_idx)
+        # unique_network_indices = [unique_network_indices[net_name] for net_name in network_names]
 
         # for testing with less waiting just load a subset of results
         print(f"There are a total of {len(result_paths)} relevant experiments.")
-        result_paths = result_paths[:10]
+        # result_paths = result_paths[:10]
 
         result_dfs = [load_results_dataframe(r_path) for r_path in result_paths]
 
@@ -442,20 +451,28 @@ def plot_network_properties_with_accuracy():
     :return:
     """
     # network_statistics_path = "data/generated/generated_small_BA/generated-BA-sampled_network_statistics.csv"
-    network_statistics_path = "data/sampled/athletes/300-spartans-1000-fights/athletes-300-nodes-sampled_network_statistics.csv"
+    # network_statistics_path = "data/sampled/athletes/300-spartans-1000-fights/athletes-300-nodes-sampled_network_statistics.csv"
+    network_statistics_path = "data/Unit-tests/ER-100_networks/generated-ER-sampled_network_statistics.csv"
     # results_folder = "paper_results/generated_small_set_copy/BA"
-    results_folder = "paper_results/spartans_results"
+    # results_folder = "paper_results/spartans_results"
+    results_folder = "results/Unit-Tests/ER-100_networks"
 
     # should have one value to correspond with each entry in row_indices_to_filter_on
-    row_indices_to_filter_on = [0, 1, 2]
-    series_filter_dict = {"gaussian-better": ["(0, 1, 0.4, 0.1)", "random_better", "0.05"],
-                          "gaussian-max": ["(0, 1, 0.4, 0.1)", "max", "0.05"]}
+    # the key in this dict is just a name for the filter, not corresponding to anything in the data
+    # row_indices_to_filter_on = [0, 1, 2]
+    # series_filter_dict = {"gaussian-better": ["(0, 1, 0.4, 0.1)", "random_better", "0.05"],
+    #                       "gaussian-max": ["(0, 1, 0.4, 0.1)", "max", "0.05"]}
+    row_indices_to_filter_on = [0]
+    series_filter_dict = {"gaussian-better-0.1": [0.1],
+                          "gaussian-better-0.5": [0.5],
+                          "gaussian-better-0.9": [0.9]}
 
     # The files being used for each series must have *all* of the strings here in their path+filename
     # Should have one entry corresponding to each series in the dict above, even if just an empty list
     # Mostly used to filer for distribution and liquid/sortition
-    filename_substrings = {"gaussian-better": ["gaussian", "liquid"],
-                           "gaussian-max": ["gaussian", "liquid"]}
+    filename_substrings = {"gaussian-better-0.1": ["gaussian", "Test"],
+                           "gaussian-better-0.5": ["gaussian", "Test"],
+                           "gaussian-better-0.9": ["gaussian", "Test"]}
 
     # get network index and dataframe pairs as a dict, a different list of pairs for each series.
     network_stats_df, df_network_idx_pairs = __prepare_network_plotting_data(network_statistics_path, results_folder, filename_substrings, series_filter_dict, row_indices_to_filter_on)
@@ -470,7 +487,9 @@ def plot_network_properties_with_accuracy():
         "diameter"
     ]
 
-    title = "300 Spartans, Gaussian 0.4, random_better+max, guru_chance=0.05"
+    # title = "300 Spartans, Gaussian 0.4, random_better+max, guru_chance=0.05"
+    title = "100 voters, Gaussian(0.5, 0.2), varying guru chance and network attachment"
+    data_row = 1
 
     for network_statistic in all_statistics:
 
@@ -478,7 +497,8 @@ def plot_network_properties_with_accuracy():
 
         plot_network_properties_and_accuracy(network_stats_df,
                                              df_network_idx_pairs,
-                                             network_statistic)
+                                             network_statistic,
+                                             data_row)
 
 
         # If desired, could repeat the above process before saving the figure in order to add series from, e.g. a different
@@ -495,18 +515,23 @@ def plot_network_properties_with_accuracy():
 
         # plt.show()
 
-        folder = "paper_results/network_statistics"
+        folder = "paper_results/network_statistics/ER-100"
 
         # plt.show()
 
-        plot_title = "300_spartans"
+        plot_title = "Unit-Tests-gaussian"
+
+        if not os.path.exists(folder):
+            os.makedirs(folder, exist_ok=True)
+
         plt.savefig(os.path.join(folder, f"{plot_title}-{network_statistic}.png"), bbox_inches="tight")
         plt.clf()
 
 
-def plot_network_properties_and_accuracy(network_statistics_df, df_network_idx_pairs, network_statistic):
+def plot_network_properties_and_accuracy(network_statistics_df, df_network_idx_pairs, network_statistic, data_row):
     """
     Plot the desired network metric against
+    :param data_row: The row in DataFrames in df_network_idx_pairs where the value to be plotted exists.
     :return:
     """
 
@@ -553,9 +578,6 @@ def plot_network_properties_and_accuracy(network_statistics_df, df_network_idx_p
 
     x_vals = network_statistics_df[network_statistic]
     x_vals = x_vals.tolist()
-
-    # choose a value to use for series which determines what dfs to get data from
-    data_row = 3
 
     all_x_s = []
     all_y_s = []

@@ -53,33 +53,33 @@ def generate_many_networks(save_statistics=True):
     :return:
     """
 
-    num_networks = 100
-    num_nodes = 500
+    num_networks = 4
+    num_nodes = 100
     all_n = [num_nodes for _ in range(num_networks)]
 
 
-    # ################
-    # # use to generate ER networks
-    # ################
-    # subfolder = "generated_ER"
-    # network_type = "ER"
-    # min_edge_p = 0.2
-    # max_edge_p = 0.8
-    # value_range = np.linspace(start=min_edge_p, stop=max_edge_p, num=num_networks).tolist()
-    # all_args = [tuple([value_range[i]]) for i in range(len(value_range))]
-
     ################
-    # use to generate BA networks
+    # use to generate ER networks
     ################
-    subfolder = "generated_BA"
-    network_type = "BA"
-    min_edges = 10
-    max_edges = 50
-    value_range = np.linspace(start=min_edges, stop=min(max_edges, num_nodes-1), num=num_networks).tolist()
-    all_args = [tuple([int(round(value_range[i]))]) for i in range(len(value_range))]
+    subfolder = "ER-4_networks"
+    network_type = "ER"
+    min_edge_p = 0.01
+    max_edge_p = 0.99
+    value_range = np.linspace(start=min_edge_p, stop=max_edge_p, num=num_networks).tolist()
+    all_args = [tuple([value_range[i]]) for i in range(len(value_range))]
+
+    # ################
+    # # use to generate BA networks
+    # ################
+    # subfolder = "generated_BA"
+    # network_type = "BA"
+    # min_edges = 10
+    # max_edges = 50
+    # value_range = np.linspace(start=min_edges, stop=min(max_edges, num_nodes-1), num=num_networks).tolist()
+    # all_args = [tuple([int(round(value_range[i]))]) for i in range(len(value_range))]
 
 
-    output_path = f"data/generated/{subfolder}"
+    output_path = f"data/Unit-tests/{subfolder}"
 
 
     networks = []
@@ -175,13 +175,12 @@ def save_statistics_of_existing_networks():
 
     graphs = []
     for network_path in network_paths:
-        edges = read_network_file(network_path)
+        edges = read_network_file(f"{folder_name}/{network_path}")
         dg = nx.DiGraph()
         dg.add_edges_from(edges)
         graphs.append(dg)
 
-    save_network_statistics(graphs, folder_name, network_name=network_name)
-
+    save_network_statistics(graphs, folder_name, network_name=network_path)
 
 
 def save_network_statistics(networks, path, network_name):
@@ -318,8 +317,9 @@ def read_network_file(filename):
 
 
 if __name__ == "__main__":
-    
-    save_statistics_of_existing_networks()
+
+    # save_statistics_of_existing_networks()
+    generate_many_networks()
 
     # # make a complete network
     # num_nodes = 100
