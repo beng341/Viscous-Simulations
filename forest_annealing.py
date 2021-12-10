@@ -15,6 +15,9 @@ class ForestAnnealing:
         self.allow_guru_changes = guru_changes
         self.verbose = verbose
 
+        self.previous_delegation = None
+        self.result_accuracy = None
+
     class StepFunc:
         """
         For stepsize to be adjusted automatically, we must create a callable object with the stepsize attribute.
@@ -36,7 +39,6 @@ class ForestAnnealing:
                 print(f"starting step of size {round(self.stepsize)} with state {self.annealer.forest.get_delegation_list()}")
 
 
-            step_method = "random"
             # for each "step" unit:
             # select random voter
             # find random neighbour of that voter
@@ -45,28 +47,32 @@ class ForestAnnealing:
             real_stepsize = 1
             for _ in range(real_stepsize):
 
-                if step_method == "random":
-                    delegations = self.annealer.forest.get_delegation_list()
+                delegations = self.annealer.forest.get_delegation_list()
 
-                    d = random.choice(delegations)
+                d = random.choice(delegations)
 
-                    # continue trying for a delegation until a possible one is found
-                    success = False
-                    delegation_attempts = 0
-                    max_delegation_attempts = 10
-                    while not success and delegation_attempts < max_delegation_attempts:
-                        success, new_delegate = self.annealer.forest.make_random_delegation(d,
-                                                                                            voter_network=self.annealer.election.network,
-                                                                                            allow_guru_changes=self.annealer.allow_guru_changes)
-                        delegation_attempts += 1
+                # save where d is currently delegating in case we need to undo a new delegation
+                last_good_delegation = (d, delegations[d])
 
-                if step_method == "biased":
-                    print("TODO")
+                # continue trying for a delegation until a possible one is found
+                success = False
+                delegation_attempts = 0
+                max_delegation_attempts = 1
+                while not success and delegation_attempts < max_delegation_attempts:
+                    success, new_delegate = self.annealer.forest.make_random_delegation(d,
+                                                                                        voter_network=self.annealer.election.network,
+                                                                                        allow_guru_changes=self.annealer.allow_guru_changes)
+                    delegation_attempts += 1
 
-            if len(self.annealer.forest.get_delegators()) == 0:
-                print("everyone is a guru")
+                    if success:
+                        # save previous state so this delegation can be rolled back if not accepted
+                        self.annealer.previous_delegation = last_good_delegation
 
-            # print(f"ending step with {self.annealer.forest.get_delegation_list()}")
+                    if self.annealer.verbose:
+                        print(f"{d} just delegated to {new_delegate} - {success}")
+
+            if self.annealer.verbose:
+                print(f"Ending step with state {self.annealer.forest.get_delegation_list()}")
 
             return self.annealer.forest.get_delegation_list()
 
@@ -124,6 +130,13 @@ class ForestAnnealing:
             # print(f"# gurus: {len(self.forest.get_gurus())}")
             if self.verbose:
                 print(f"{x} with accuracy {1-f} accepted {accepted}")
+
+            # if not accepted we need to roll back the most recent change since that does not seem to be happening
+            if not accepted:
+                # need to store previous state before doing any delegation
+                delegation = self.previous_delegation
+                self.forest.add_delegation(delegation[0], delegation[1])
+
             # print(f"current dels: {self.forest.get_delegation_list()} with accuracy {self.forest.accuracy_of_forest(self.election.competencies)}")
 
         return print_callback
@@ -132,8 +145,10 @@ class ForestAnnealing:
 
         take_step = self.StepFunc(self)
         x0 = self.forest.get_delegation_list()
-        ret = basinhopping(self.score_delegations(), x0=x0, niter=self.num_iterations, take_step=take_step)
+        ret = basinhopping(self.score_delegations(), x0=x0, niter=self.num_iterations, take_step=take_step, callback=self.callback_func())
+        self.result_accuracy = 1 - ret.fun
         print(f"Global min: x = {ret.x} at f(x) = {1-ret.fun} found in {ret.nit} iterations")
+
 
 
 if __name__ == "__main__":
@@ -153,7 +168,6 @@ if __name__ == "__main__":
     print(f"initial accuracy {test_forest.accuracy_of_forest(competencies)}")
 
     # exit()
-
 
     el = Election(num_voters, num_samples=1000)
     trial_results = []

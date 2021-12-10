@@ -146,7 +146,7 @@ def plot_rows(df, series_indices, row_labels, x_range_row, use_std=True):
 
 def make_liquid_sortition_plot():
     """
-    Load in the relevant result files and make a plot comparing accuracy from liquid democracy with accuracy from
+    Load in the relevant result_accuracy files and make a plot comparing accuracy from liquid democracy with accuracy from
     sortition with the same fraction of voters working directly in each case
     :return:
     """
@@ -385,7 +385,7 @@ def __prepare_network_plotting_data(network_statistics_path, results_folder, fil
         # load all results files in specified folder
         result_paths = fu.file_paths_in_folder(results_folder, extension=".csv", must_contain=filename_substrings, recursive=True)
 
-        # load configparsers for each result so we can identify which network it used
+        # load configparsers for each result_accuracy so we can identify which network it used
         config_paths = fu.file_paths_in_folder(results_folder, extension=".txt", must_contain=filename_substrings, recursive=True)
         cparsers = [configparser.ConfigParser() for _ in config_paths]
         [cparsers[i].read(config_paths[i]) for i in range(len(config_paths))]
@@ -541,7 +541,7 @@ def plot_network_properties_and_accuracy(network_statistics_df, df_network_idx_p
     # results_folder = "results/test_folder_all"
     # result_paths = fu.file_paths_in_folder(results_folder, extension=".csv", recursive=True)
     #
-    # # load configparsers for each result so we can identify which network it used
+    # # load configparsers for each result_accuracy so we can identify which network it used
     # config_paths = fu.file_paths_in_folder(results_folder, extension=".txt", recursive=True)
     # cparsers = [configparser.ConfigParser() for _ in config_paths]
     # [cparsers[i].read(config_paths[i]) for i in range(len(config_paths))]
@@ -598,11 +598,55 @@ def plot_network_properties_and_accuracy(network_statistics_df, df_network_idx_p
     return all_x_s, all_y_s
 
 
+def __plot_distribution():
+    """
+    Plot some points from a distribution just to see what it looks like and compare against another
+    :return:
+    """
+
+    from scipy.stats import truncexpon
+    from scipy.stats import expon
+    fig, axs = plt.subplots(1, 2)
+
+    b = 1
+    loc = 0
+    scale = 0.5
+    r_trunc = truncexpon.rvs(b, loc=loc, scale=scale, size=1000)
+    stats = truncexpon.stats(b, loc=loc, scale=scale)
+    print("Truncated stats")
+    print(stats)
+    print(np.mean(r_trunc))
+
+    axs[0].hist(r_trunc, density=False)
+    axs[0].set_title("Truncated Exponential")
+
+
+    r_full = expon.rvs(loc=0, scale=0.5, size=1000).tolist()
+    for i in range(len(r_full)):
+        while r_full[i] > 1:
+            r_full[i] = 1
+            # could resample if over 1 but instead just truncate it to 1 to align with the distribution
+            # competencies[i] = np.random.exponential(scale)
+
+    # r_full = expon.rvs(loc=0, scale=0.5, size=1000)
+    # stats = expon.stats(loc=0, scale=0.5)
+    print("\n\nFull stats")
+    # print(stats)
+    print(np.mean(r_full))
+    print(np.std(r_full))
+    axs[1].hist(r_full, density=False)
+    axs[1].set_title("Exponential")
+
+    # plt.legend(loc="best")
+    plt.show()
+
+
 if __name__ == "__main__":
 
     # make_liquid_sortition_plot()
 
     # plot_competency_dist_results()
+    __plot_distribution()
 
-    plot_network_properties_with_accuracy()
+    # plot_network_properties_with_accuracy()
     exit()

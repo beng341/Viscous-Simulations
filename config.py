@@ -74,6 +74,7 @@ def _election_config(config):
     results["network_path"] = ast.literal_eval(config.get("election", "network_path", fallback="None"))
     results["competencies_dist"] = ast.literal_eval(config.get("election", "competencies_dist", fallback="uniform"))
     results["competencies_args"] = ast.literal_eval(config.get("election", "competencies_args", fallback="[0.5, 1]"))
+    results["direct_participation_chance"] = ast.literal_eval(config.get("election", "direct_participation_chance", fallback="None"))
 
     return results
 
@@ -110,12 +111,11 @@ def _sortition_config(config):
     """
     # Previously used "sortition_amount" rather than "sortition_args". Hopefully this will allow graceful fallback
     # when using a config file that still uses "sortition_amount"
-    legacy_value = "not found"
+    legacy_value = "123456"
 
     results = dict()
-    results["sortition_args"] = ast.literal_eval(config.get("sortition", "sortition_args", fallback=legacy_value))
-    if results["sortition_args"] == legacy_value:
-        results["sortition_args"] = ast.literal_eval(config.get("sortition", "sortition_amount", fallback="0.1"))
+    results["sortition_args"] = ast.literal_eval(config.get("sortition", "sortition_args", fallback="(0.1, )"))
+    results["sortition_amount"] = ast.literal_eval(config.get("sortition", "sortition_amount", fallback="0.1"))
     results["sortition_method"] = ast.literal_eval(config.get("sortition", "sortition_method", fallback="random"))
     return results
 
@@ -143,7 +143,7 @@ def all_experiment_params_from_config_data(config_data):
     """
 
     # each element of param_dict should be a dict corresponding to the values in a single section of the config file
-    # first "flatten" that dict, then get all combinations of values, then "unflatten" each result dict
+    # first "flatten" that dict, then get all combinations of values, then "unflatten" each result_accuracy dict
 
     # identify all the parameters that are lists and will therefore lead to multiple experiments
     multi_value_params, single_value_params = _flatten_multiparam_dict(config_data)

@@ -30,6 +30,7 @@ class Experiment:
         self.guru_chance = None
 
         self.sortition_args = None
+        self.sortition_amount = None
         self.sortition_method = None
 
         self.trials = 0
@@ -71,29 +72,35 @@ class Experiment:
                 print(f"guru accuracies: {el.delegations.get_guru_accuracies(el.competencies).values()}")
                 print(f"all accuracies: {el.competencies}")
 
-            # add a result value for each method of calculating accuracy
+            # add a result_accuracy value for each method of calculating accuracy
             if self.calculate_direct_prob:
+                print("Beginning direct democracy")
                 trial_results.append(el.prob_direct())
             else:
                 trial_results.append(-1)
             if self.calculate_liquid_prob:
+                print("Beginning liquid democracy")
                 trial_results.append(el.prob_liquid())
             else:
                 trial_results.append(-1)
 
             if self.use_annealing:
+                print("Beginning annealing")
                 fa = ForestAnnealing(f=el.delegations,
                                      election=el,
                                      iters=self.config_data["annealing"]["iterations"],
                                      metric=self.config_data["annealing"]["score_metric"],
                                      guru_changes=self.config_data["annealing"]["allow_guru_changes"])
                 fa.run_annealing()
-                trial_results.append(el.prob_liquid())
+                trial_results.append(fa.result_accuracy)
             else:
                 trial_results.append(-1)
 
             if self.calculate_sortition_prob:
-                trial_results.append(el.prob_sortition(sortition_args=self.sortition_args, sortition_method=self.sortition_method))
+                print("Beginning sortition")
+                trial_results.append(el.prob_sortition(sortition_args=self.sortition_args,
+                                                       sortition_amount=self.sortition_amount,
+                                                       sortition_method=self.sortition_method))
             else:
                 trial_results.append(-1)
 
@@ -221,10 +228,19 @@ def single_experiment_from_config(param_dict):
 
     ex.delegation_mech = param_dict["liquid"]["delegation_mech"]
     ex.delegation_args = param_dict["liquid"]["delegation_args"]
-    ex.guru_chance = param_dict["liquid"]["guru_chance"]
+    # ex.guru_chance = param_dict["liquid"]["guru_chance"] #TODO: Override with [election] option for here and sortition
+    if param_dict["election"]["direct_participation_chance"] is not None:
+        ex.guru_chance = param_dict["election"]["direct_participation_chance"]
+    else:
+        ex.guru_chance = param_dict["liquid"]["guru_chance"]
 
     ex.sortition_args = param_dict["sortition"]["sortition_args"]
     ex.sortition_method = param_dict["sortition"]["sortition_method"]
+    # ex.sortition_amount = param_dict["sortition"]["sortition_amount"]
+    if param_dict["election"]["direct_participation_chance"] is not None:
+        ex.sortition_amount = param_dict["election"]["direct_participation_chance"]
+    else:
+        ex.sortition_amount = param_dict["sortition"]["sortition_amount"]
 
     ex.trials = param_dict["experiment"]["trials"]
     ex.num_voters = param_dict["experiment"]["num_voters"]  # will be overwritten if custom network is provided
@@ -271,7 +287,7 @@ def single_experiment_from_config(param_dict):
 
 def run_batch_experiments(experiments):
     """
-    Run a list of experiments. Compute result metrics on the entire list of experiments as a whole.
+    Run a list of experiments. Compute result_accuracy metrics on the entire list of experiments as a whole.
     :return:
     """
     for idx, ex in enumerate(experiments):

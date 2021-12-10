@@ -97,7 +97,7 @@ def dataframe_from_experiments(experiments, config_data):
 
                 result_cols.append(col)
 
-    # transpose the result columns to match the form of param_value_rows
+    # transpose the result_accuracy columns to match the form of param_value_rows
     result_rows = list(map(list, zip(*result_cols)))
 
     # from param_names create a good name for the resulting csv
@@ -132,7 +132,7 @@ def save_experiments(configparser, df, save_df_csv=True, save_config_parser=True
         os.makedirs(path, exist_ok=True)
 
 
-    # make folder to contain the result csv and generating config file
+    # make folder to contain the result_accuracy csv and generating config file
     path = os.path.join(os.getcwd(), f"{out_folder}/{ex_name}")
     if not os.path.exists(path):
         os.mkdir(path)

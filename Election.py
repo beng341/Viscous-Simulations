@@ -218,19 +218,19 @@ class Election:
         success_chance = num_correct/self.num_samples
         return success_chance
 
-    def prob_sortition(self, sortition_args, sortition_method):
+    def prob_sortition(self, sortition_args, sortition_amount, sortition_method):
         """
         Calculate the probability that voters chosen by some sortition mechanism will select the correct outcome
         :return:
         """
         assert self.network_is_set and self.competencies_is_set
 
-        if type(sortition_args) is tuple:
-            sortition_amount = sortition_args[0]
-        elif type(sortition_args) is int or type(sortition_args) is float:
-            sortition_amount = sortition_args
-        else:
-            raise ValueError("Must pass valid sortition arguments")
+        # if type(sortition_args) is tuple:
+        #     sortition_amount = sortition_args[0]
+        # elif type(sortition_args) is int or type(sortition_args) is float:
+        #     sortition_amount = sortition_args
+        # else:
+        #     raise ValueError("Must pass valid sortition arguments")
 
         if 0 < sortition_amount < 1:
             num_voters = int(sortition_amount * self.n)
@@ -259,7 +259,7 @@ class Election:
             weights = [float(i) / sum(weights) for i in weights]
         elif sortition_method == "continuous":
 
-            q = sortition_args[1]
+            q = sortition_args[0]
 
             # 1. sort voters by competency
             all_competencies = sorted(self.competencies, reverse=True)

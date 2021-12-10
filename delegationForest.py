@@ -61,7 +61,7 @@ class forest:
     def make_random_delegation(self, delegator, voter_network, allow_guru_changes=False):
         """
         Have the given node make a random delegation. Based on the parameter, this may be a delegation to itself which
-        causes the node to become (or remain) a guru. No guarantee that the result will be different than the
+        causes the node to become (or remain) a guru. No guarantee that the result_accuracy will be different than the
         current delegation.
         :param delegator: index of the voter changing their delegation
         :param voter_network: The network the voters exist upon
@@ -77,7 +77,7 @@ class forest:
 
     def get_gurus(self):
         """
-        Return a list of the node indices that are gurus (have no outgoing edges). The result has no ordering guarantee.
+        Return a list of the node indices that are gurus (have no outgoing edges). The result_accuracy has no ordering guarantee.
         :return:
         """
         sink_nodes = [node for node in self.G.nodes() if self.G.out_degree(node) == 0]
@@ -85,7 +85,7 @@ class forest:
 
     def get_delegators(self):
         """
-        Return a list of the node indices that delegate (have an outgoing edge). The result has no ordering guarantee.
+        Return a list of the node indices that delegate (have an outgoing edge). The result_accuracy has no ordering guarantee.
         :return:
         """
         delegating_nodes = [node for node in self.G.nodes() if self.G.out_degree(node) == 1]
@@ -192,10 +192,10 @@ class forest:
 
     def subtree_accuracy(self, left_accs, right_accs, curr_weight, curr_idx, guru_weights, guru_accuracies):
         """
-        Calculate the chance that this guru, along with the gurus underneath it on the guru tree, will result in exactly
+        Calculate the chance that this guru, along with the gurus underneath it on the guru tree, will result_accuracy in exactly
         i correct votes.
         In left_accs, right_accs, and the returned list, index i is the probability that the guru creating that list
-        will result in exactly i correct votes. Sum for i > n/2 to get the probability of a majority.
+        will result_accuracy in exactly i correct votes. Sum for i > n/2 to get the probability of a majority.
         :param left_accs: list of accuracies of left child; [0] if no left child; None if not yet set
         :param right_accs: list of accuracies of right child or empty list if no right child
         :param curr_weight: weight of the guru currently adding to this
