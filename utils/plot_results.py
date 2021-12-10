@@ -608,9 +608,9 @@ def __plot_distribution():
     from scipy.stats import expon
     fig, axs = plt.subplots(1, 2)
 
-    b = 1
+    b = 3
     loc = 0
-    scale = 0.5
+    scale = 1/3
     r_trunc = truncexpon.rvs(b, loc=loc, scale=scale, size=1000)
     stats = truncexpon.stats(b, loc=loc, scale=scale)
     print("Truncated stats")

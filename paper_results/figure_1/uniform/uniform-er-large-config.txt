@@ -8,7 +8,7 @@ calculate_sortition_prob = True
 
 [output]
 output_path = "paper_results/figure_1/uniform"
-direct_acc = False
+direct_acc = True
 liquid_acc = True
 annealing_acc = True
 sortition_acc = True
