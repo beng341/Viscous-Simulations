@@ -326,6 +326,8 @@ if __name__ == "__main__":
     if len(sys.argv) > 1:
         config_path = f"{os.getcwd()}/{sys.argv[1]}"
 
+    print(f"Starting run using config in: {config_path}")
+
     param_dict, configparser = config.parse_config_file(config_path)
 
 
