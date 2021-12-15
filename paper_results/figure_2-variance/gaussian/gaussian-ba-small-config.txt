@@ -1,0 +1,47 @@
+[experiment]
+experiment_name = "gaussian-BA-small"
+trials = 10
+num_voters = 100
+calculate_direct_prob = True
+calculate_liquid_prob = True
+calculate_sortition_prob = True
+
+[output]
+output_path = "paper_results/figure_2-variance/gaussian"
+direct_acc = True
+liquid_acc = True
+annealing_acc = True
+sortition_acc = True
+num_gurus = True
+cpu_time_ms = True
+competency_variance = True
+
+[election]
+network_type = "BA"
+network_args = (10, )
+network_path = "data/Unit-tests/complete-1000-16350773143939.edges"
+competencies_dist = "gaussian"
+# competencies_args = [(0, 1, 0.5, 0.05), (0, 1, 0.5, 0.1), (0, 1, 0.5, 0.15), (0, 1, 0.5, 0.2), (0, 1, 0.5, 0.25), (0, 1, 0.5, 0.3), (0, 1, 0.5, 0.35), (0, 1, 0.5, 0.4), (0, 1, 0.5, 0.45), (0, 1, 0.5, 0.5)]
+competencies_args = [(0, 1, 0.5, 0.05), (0, 1, 0.5, 0.075), (0, 1, 0.5, 0.1), (0, 1, 0.5, 0.125), (0, 1, 0.5, 0.15), (0, 1, 0.5, 0.175), (0, 1, 0.5, 0.2), (0, 1, 0.5, 0.225), (0, 1, 0.5, 0.25), (0, 1, 0.5, 0.275), (0, 1, 0.5, 0.3), (0, 1, 0.5, 0.325), (0, 1, 0.5, 0.35), (0, 1, 0.5, 0.375), (0, 1, 0.5, 0.4), (0, 1, 0.5, 0.425), (0, 1, 0.5, 0.45), (0, 1, 0.5, 0.475), (0, 1, 0.5, 0.5)]
+direct_participation_chance = 0.9
+
+[liquid]
+delegation_mech = ["random_better", "max"]
+delegation_args = ()
+guru_chance = 0.8
+
+[direct]
+num_samples = 1000
+
+[sortition]
+# sortition args is currently only used with 'continuous' method
+sortition_amount = 0.10
+sortition_args =  (0.10, )
+sortition_method = "most accurate"
+
+[annealing]
+use_annealing = True
+iterations = 1000
+score_metric = "group accuracy"
+allow_guru_changes = True
+

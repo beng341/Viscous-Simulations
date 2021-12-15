@@ -193,6 +193,11 @@ def experiment_results_dict(config_data, experiment):
         all_guru_counts = [[len(el.delegations.get_gurus()) for el in ex.elections] for ex in experiment]
         results["num_gurus"] = np.mean(all_guru_counts)
 
+    if "competency_variance" in config_data["output"] and config_data["output"]["competency_variance"]:
+        all_competency_variances = [[np.var(el.competencies) for el in ex.elections] for ex in experiment]
+        # all_guru_counts = [[len(el.delegations.get_gurus()) for el in ex.elections] for ex in experiment]
+        results["competency_variance"] = np.mean(all_competency_variances)
+
     if "cpu_time_ms" in config_data["output"] and config_data["output"]["cpu_time_ms"]:
         times = [ex.cpu_time for ex in experiment]
         results["cpu_time_ms"] = int(np.mean(times))

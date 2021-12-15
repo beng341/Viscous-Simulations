@@ -57,6 +57,7 @@ def _output_config(config):
     results["sortition_acc"] = ast.literal_eval(config.get("output", "sortition_acc", fallback="False"))
     results["annealing_acc"] = ast.literal_eval(config.get("output", "annealing_acc", fallback="False"))
     results["num_gurus"] = ast.literal_eval(config.get("output", "num_gurus", fallback="False"))
+    results["competency_variance"] = ast.literal_eval(config.get("output", "competency_variance", fallback="False"))
     results["cpu_time_ms"] = ast.literal_eval(config.get("output", "cpu_time_ms", fallback="False"))
     return results
 

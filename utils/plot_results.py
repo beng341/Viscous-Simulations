@@ -608,9 +608,9 @@ def __plot_distribution():
     from scipy.stats import expon
     fig, axs = plt.subplots(1, 2)
 
-    b = 3
+    b = 1
     loc = 0
-    scale = 1/3
+    scale = 1
     r_trunc = truncexpon.rvs(b, loc=loc, scale=scale, size=1000)
     stats = truncexpon.stats(b, loc=loc, scale=scale)
     print("Truncated stats")
@@ -628,8 +628,8 @@ def __plot_distribution():
             # could resample if over 1 but instead just truncate it to 1 to align with the distribution
             # competencies[i] = np.random.exponential(scale)
 
-    # r_full = expon.rvs(loc=0, scale=0.5, size=1000)
-    # stats = expon.stats(loc=0, scale=0.5)
+    # r_full = expon.rvs(loc=0, scale=10, size=1000)
+    # stats = expon.stats(loc=0, scale=10)
     print("\n\nFull stats")
     # print(stats)
     print(np.mean(r_full))
