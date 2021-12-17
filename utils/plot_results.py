@@ -90,7 +90,7 @@ def filter_df_to_match_values(df, row_values_to_match, row_indices_to_filter_on)
     return filtered_df
 
 
-def  plot_from_multiple_experiment_variables(df, row_indices_to_filter, series_indices_to_add, row_labels, x_range_row, col_values_to_include=None, use_std=True, show_plot=False):
+def plot_from_multiple_experiment_variables(df, row_indices_to_filter, series_indices_to_add, row_labels, x_range_row, col_values_to_include=None, use_std=True, show_plot=False):
     """
 
     :param df:
@@ -139,9 +139,9 @@ def plot_rows(df, series_indices, row_labels, x_range_row, use_std=True):
             x_values = range(len(series))
 
         if use_std:
-            plt.errorbar(x_values, series, yerr=std_rows[idx], elinewidth=1, label=row_labels[idx])
+            plt.errorbar(x_values, series, yerr=std_rows[idx], linewidth=1, elinewidth=0.8, label=row_labels[idx])
         else:
-            plt.plot(x_values, series, label=row_labels[idx])
+            plt.plot(x_values, series, label=row_labels[idx], linewidth=1)
 
 
 def make_liquid_sortition_plot():
