@@ -160,13 +160,16 @@ for (x, y), ax in np.ndenumerate(axs):
 
     # First Row
     if x == 0:
-        pass
+        ax.set_ylim((0.5, 1))
+    if x == 1:
+        ax.set_ylim((0.5, 1))
 
     # First Col
     if y == 0:
         y_axis_label = "group accuracy"
         plt.ylabel(y_axis_label)
         plt.yticks(ticks=[0, 0.2, 0.4, 0.6, 0.8, 1], labels=[0, 0.2, 0.4, 0.6, 0.8, 1])
+
 
     # Last Row
     if x == 2:

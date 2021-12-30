@@ -71,6 +71,8 @@ class forest:
         neighbors = list(voter_network.neighbors(delegator))
         if allow_guru_changes:
             neighbors.append(delegator)
+        # if allow_guru_changes and random.random() < 0.3:
+        #     neighbors = [delegator]
 
         new_delegate = random.choice(neighbors)
         return self.add_delegation(delegator, new_delegate), new_delegate
