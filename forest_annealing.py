@@ -201,12 +201,10 @@ class ForestAnnealing:
             num_voters = self.election.n
 
             real_weights = sorted(self.forest.get_guru_weights().values(), reverse=True)  # these sum to num_voters
-            invisi_sum_1 = sum(real_weights)
 
             opt_weights = self.forest.get_guru_accuracies(all_accuracies).values()  # get current guru accuracies
             opt_weights = [np.log(w / (1 - w)) for w in opt_weights]  # optimal weight for each accuracy
             opt_weights = sorted([num_voters * w / np.sum(opt_weights) for w in opt_weights], reverse=True)
-            invisi_sum_2 = sum(opt_weights)
 
             # get difference of two lists
             real_weights = np.array(real_weights)
@@ -262,8 +260,30 @@ def run_annealing_experiment():
     annealing_iterations = 10000
     results_interval = 10
 
+    ##################
+    # Set Competency Distribution
+    ##################
+
+    # competency_dist = "uniform"
+    # competency_args = (0.1, 0.9)
+
     competency_dist = "gaussian"
-    competency_args = (0, 1, 0.5, 0.3)
+    competency_args = (0, 1, 0.5, 0.2)
+
+    ##################
+    # Set Network
+    ##################
+
+    network_type = "complete"
+    network_args = ()
+
+    # network_type = "BA"
+    # network_args = (10, )
+    #
+    # network_type = "ER"
+    # network_args = (0.20202, )   # this matches figure 1 data for 100 voters, change if changing number of voter
+
+
 
     all_annealing_results = []
 
@@ -274,6 +294,7 @@ def run_annealing_experiment():
         el = Election(num_voters, num_samples=1000)
 
         el.set_network(nx.complete_graph(num_voters))
+        el.set_network(network_type=network_type, args=network_args)
         el.set_competencies(competency_dist, competency_args)
         # el.set_delegations(self.guru_chance, self.delegation_mech, self.delegation_args)
 
