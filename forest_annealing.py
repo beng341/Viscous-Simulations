@@ -1,3 +1,5 @@
+#!/usr/bin/env python3
+
 from delegationForest import forest
 import delegationForest
 import numpy as np
@@ -274,11 +276,11 @@ def run_annealing_experiment():
     # Set Network
     ##################
 
-    network_type = "complete"
-    network_args = ()
+    # network_type = "complete"
+    # network_args = ()
 
-    # network_type = "BA"
-    # network_args = (10, )
+    network_type = "BA"
+    network_args = (10, )
     #
     # network_type = "ER"
     # network_args = (0.20202, )   # this matches figure 1 data for 100 voters, change if changing number of voter
