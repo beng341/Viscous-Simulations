@@ -254,7 +254,7 @@ def run_annealing_experiment():
     import networkx as nx
     from Election import Election
 
-    out_file = "annealing_experiment.csv"
+    out_file = "ER_small_annealing_experiment.csv"
 
     num_trials = 50
     num_voters = 100
@@ -279,11 +279,12 @@ def run_annealing_experiment():
     # network_type = "complete"
     # network_args = ()
 
-    network_type = "BA"
-    network_args = (10, )
-    #
-    # network_type = "ER"
-    # network_args = (0.20202, )   # this matches figure 1 data for 100 voters, change if changing number of voter
+    # network_type = "BA"
+    # network_args = (10, )
+    
+    # this matches figure 1 data for 100 voters, change if changing number of voter
+    network_type = "ER"
+    network_args = (0.20202, )   
 
 
 
