@@ -21,7 +21,7 @@ Step size = 10
 - q_i~N(0.5,0.2^2)
 - ER s.t G(n,p) s.t n=100, p=0.001
 
-4) To be added - Uniform under threshold
+4) Uniform under threshold
 - q_i~U(0.1,0.9)
 - ER s.t G(n,p) s.t n=100, p=0.001
 
