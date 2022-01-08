@@ -9,7 +9,7 @@ import utils.plot_results as plt_util
 
 # 0. Set up plot environment
 fig, axs = plt.subplots(nrows=1, ncols=3, figsize=(12, 4))
-
+ax2s = []
 
 
 def draw_single_series(df, use_std=False, row_labels=[], col_values_to_include=dict(), rows_to_group_by=[], x_range_row=0, y_val_rows=[]):
@@ -50,6 +50,7 @@ def add_plot_from_path(ax, path, label):
 
     # Draw first line -- l2 difference from "optimal weight distribution" over time
     ax2 = plt.twinx()
+    ax2s.append(ax2)
     ax2.plot(current_time, best_difference, label="weight difference", color="tab:orange", linewidth=1)
 
 
@@ -74,67 +75,35 @@ add_plot_from_path(axs[2], path, label="Complete Network")
 
 # Apply some transformations to all subplots
 y_range = (0.5, 1)
+y2_range = (0, 3500)
 for idx, ax in enumerate(axs):
     plt.sca(ax)
     ax.set_ylim(y_range)
+    ax.grid(visible=True, axis="y", alpha=0.6)
+
+    # ax.set_xscale('log')
     # ax.set_yscale('log')
     # ax.yaxis.set_minor_formatter(plt.ScalarFormatter())
     # ax.yaxis.set_major_formatter(plt.ScalarFormatter())
-    ax.grid(visible=True, axis="y", alpha=0.6)
-
     # ax.ticklabel_format(useOffset=False, axis="y")
     # ax.ticklabel_format(style='plain', axis="y")
     # ax.set_xticklabels([])
     # ax.set_yticklabels([])
 
+    ax2s[idx].set_ylim(y2_range)
+    if idx < 2:
+        ax2s[idx].set_yticklabels([])
+
     # First Col
     if idx == 0:
-        y_axis_label = "annealing accuracy"
+        y_axis_label = "Annealing Accuracy"
         plt.ylabel(y_axis_label)
-    #
-    # # First Col
-    # if y == 0:
-    #     y_axis_label = "group accuracy"
-    #     plt.ylabel(y_axis_label)
-    #     plt.yticks(ticks=[0, 0.2, 0.4, 0.6, 0.8, 1], labels=[0, 0.2, 0.4, 0.6, 0.8, 1])
-    #
-    # # Last Row
-    # if x == 1:
-    #     x_axis_label = "competency variance"
-    #     plt.xlabel(x_axis_label)
-    #     # plt.xticks(ticks=[0, 0.2, 0.4, 0.6, 0.8, 1], labels=[0, 0.2, 0.4, 0.6, 0.8, 1])
-    #
+
     # Last Col
     if idx == 2:
         ax.yaxis.set_label_position("right")
-        y_axis_label = "optimal l2 difference"
+        y_axis_label = "Optimal L2 Distance"
         plt.ylabel(y_axis_label, labelpad=40)
-
-# # Set row annotations
-# rows = ["Uniform", "Gaussian"]
-#
-# pad = 3
-# for ax, row in zip(axs[:,0], rows):
-#     ax.annotate(row, xy=(0, 0.5), xytext=(-ax.yaxis.labelpad - pad, 0),
-#                 xycoords=ax.yaxis.label, textcoords='offset points',
-#                 size=14, ha='right', va='center', rotation=90)
-
-# # Set 1st row label and ticks
-# plt.sca(axs[0, 0])
-# y_axis_label = "group accuracy"
-# plt.ylabel(y_axis_label)
-# x_axis_label = "direct participation"
-# plt.xlabel(x_axis_label)
-#
-# # Set 2nd row label
-# plt.sca(axs[1, 0])
-# y_axis_label = "group accuracy"
-# plt.ylabel(y_axis_label)
-#
-# # Set 3rd row label
-# plt.sca(axs[2, 0])
-# y_axis_label = "group accuracy"
-# plt.ylabel(y_axis_label)
 
 
 # Set 1st column title
@@ -151,24 +120,15 @@ plt.title("ER Network")
 plt.sca(axs[2])
 plt.title("Complete Network")
 
-# lines, labels = fig.axes[0].get_legend_handles_labels()
-# # fig.legend(lines, labels, loc='center', bbox_to_anchor=(0.5, 0.03), ncol=2)
-# fig.legend(lines, labels)
+
 
 custom_lines = [plt.Line2D([0], [0], color="tab:blue", lw=1),
                 plt.Line2D([0], [0], color="tab:orange", lw=1)]
-labels = ["annealing accuracy", "l2 distance"]
+labels = ["Annealing Accuracy", "L2 Distance"]
 fig.legend(custom_lines, labels, loc='center', bbox_to_anchor=(0.5, 0.04), ncol=2)
 
-# axs[1, 1].legend(loc='upper center', bbox_to_anchor=(0.5, -0.2), fancybox=False, shadow=False, ncol=5)
-
-# fig.legend(loc="lower right")
-# fig.legend(bbox_to_anchor=(0, 1, 1, 0), loc="lower left", mode="expand", ncol=4)
 
 
-# plt.grid(visible=True, axis="y")
-
-# fig.title("Placeholder")
 fig.tight_layout()
 fig.subplots_adjust(bottom=0.15)
 
