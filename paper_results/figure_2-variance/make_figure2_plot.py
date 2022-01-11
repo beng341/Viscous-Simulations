@@ -162,13 +162,13 @@ for (x, y), ax in np.ndenumerate(axs):
 
     # First Col
     if y == 0:
-        y_axis_label = "group accuracy"
+        y_axis_label = "Group Accuracy"
         plt.ylabel(y_axis_label)
         plt.yticks(ticks=[0, 0.2, 0.4, 0.6, 0.8, 1], labels=[0, 0.2, 0.4, 0.6, 0.8, 1])
 
     # Last Row
     if x == 1:
-        x_axis_label = "competency variance"
+        x_axis_label = "Competency Variance"
         plt.xlabel(x_axis_label)
         # plt.xticks(ticks=[0, 0.2, 0.4, 0.6, 0.8, 1], labels=[0, 0.2, 0.4, 0.6, 0.8, 1])
 
