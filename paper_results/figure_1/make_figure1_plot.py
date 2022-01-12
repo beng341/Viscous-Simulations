@@ -8,7 +8,7 @@ import utils.plot_results as plt_util
 
 
 # 0. Set up plot environment
-fig, axs = plt.subplots(nrows=3, ncols=4, figsize=(12, 6))
+fig, axs = plt.subplots(nrows=3, ncols=5, figsize=(12, 6))
 
 
 
@@ -28,9 +28,10 @@ def draw_single_series(df, use_std=False, row_labels=[], col_values_to_include=d
                                                      use_std=use_std)
 
 
-def add_plot_from_path(ax, path):
+def add_plot_from_path(ax, path, annealing_in_data=True):
     """
     Draw (1,1) positioned plot -- the top left one.
+    :param annealing_in_data: True iff the data at the given path is an experiment that was run using annealing.
     :return:
     """
 
@@ -62,46 +63,92 @@ def add_plot_from_path(ax, path):
                        x_range_row=0,
                        y_val_rows=[4])
 
-    draw_single_series(df,
-                       row_labels=["sortition"],
-                       col_values_to_include={1: ["max"]},
-                       rows_to_group_by=[1],
-                       x_range_row=0,
-                       y_val_rows=[8])
+    if annealing_in_data:
+        draw_single_series(df,
+                           row_labels=["sortition"],
+                           col_values_to_include={1: ["max"]},
+                           rows_to_group_by=[1],
+                           x_range_row=0,
+                           y_val_rows=[8])
 
-    draw_single_series(df,
-                       row_labels=["annealing"],
-                       col_values_to_include={1: ["max"]},
-                       rows_to_group_by=[1],
-                       x_range_row=0,
-                       y_val_rows=[6])
+        draw_single_series(df,
+                           row_labels=["annealing"],
+                           col_values_to_include={1: ["max"]},
+                           rows_to_group_by=[1],
+                           x_range_row=0,
+                           y_val_rows=[6])
+    else:
+        draw_single_series(df,
+                           row_labels=["sortition"],
+                           col_values_to_include={1: ["max"]},
+                           rows_to_group_by=[1],
+                           x_range_row=0,
+                           y_val_rows=[6])
 
 
 # Draw (0, 0) plot for uniform small ER
 path = "paper_results/figure_1/uniform/experiment-2021-12-16_00-59-45-329117-direct_participation_chance-delegation_mech-name=uniform-ER-small/experiment-2021-12-16_00-59-45-329117-direct_participation_chance-delegation_mech-name=uniform-ER-small.csv"
 add_plot_from_path(axs[0, 0], path)
 
+# Draw (0, 1) plot for uniform large ER
+path = "paper_results/figure_1/figure_1-without_annealing/uniform/experiment-2022-01-12_08-11-12-527477-direct_participation_chance-delegation_mech-name=uniform-ER-large/experiment-2022-01-12_08-11-12-527477-direct_participation_chance-delegation_mech-name=uniform-ER-large.csv"
+add_plot_from_path(axs[0, 1], path, annealing_in_data=False)
+
 # Draw (0, 2) plot for uniform small BA
 path = "paper_results/figure_1/uniform/experiment-2021-12-16_01-04-58-881074-direct_participation_chance-delegation_mech-name=uniform-BA-small/experiment-2021-12-16_01-04-58-881074-direct_participation_chance-delegation_mech-name=uniform-BA-small.csv"
 add_plot_from_path(axs[0, 2], path)
 
+# Draw (0, 3) plot for uniform large BA
+path = "paper_results/figure_1/figure_1-without_annealing/uniform/experiment-2022-01-12_08-09-52-652619-direct_participation_chance-delegation_mech-name=uniform-BA-large/experiment-2022-01-12_08-09-52-652619-direct_participation_chance-delegation_mech-name=uniform-BA-large.csv"
+add_plot_from_path(axs[0, 3], path, annealing_in_data=False)
+
+# Draw (0, 4) plot for uniform FB network
+path = "paper_results/figure_1/figure_1-without_annealing/uniform/experiment-2022-01-12_08-04-49-034217-direct_participation_chance-delegation_mech-name=uniform-FB-large/experiment-2022-01-12_08-04-49-034217-direct_participation_chance-delegation_mech-name=uniform-FB-large.csv"
+add_plot_from_path(axs[0, 4], path, annealing_in_data=False)
+
+###########
 
 # Draw (1, 0) plot for gaussian small ER
 path = "paper_results/figure_1/gaussian/experiment-2021-12-16_01-13-12-012162-direct_participation_chance-delegation_mech-name=gaussian-ER-small/experiment-2021-12-16_01-13-12-012162-direct_participation_chance-delegation_mech-name=gaussian-ER-small.csv"
 add_plot_from_path(axs[1, 0], path)
 
+# Draw (0, 1) plot for gaussian large ER
+path = "paper_results/figure_1/figure_1-without_annealing/gaussian/experiment-2022-01-12_08-14-46-365461-direct_participation_chance-delegation_mech-name=gaussian-ER-large/experiment-2022-01-12_08-14-46-365461-direct_participation_chance-delegation_mech-name=gaussian-ER-large.csv"
+add_plot_from_path(axs[1, 1], path, annealing_in_data=False)
+
 # Draw (1, 2) plot for gaussian small BA
 path = "paper_results/figure_1/gaussian/experiment-2021-12-16_01-13-00-257900-direct_participation_chance-delegation_mech-name=gaussian-BA-small/experiment-2021-12-16_01-13-00-257900-direct_participation_chance-delegation_mech-name=gaussian-BA-small.csv"
 add_plot_from_path(axs[1, 2], path)
 
+# Draw (0, 3) plot for gaussian large BA
+path = "paper_results/figure_1/figure_1-without_annealing/gaussian/experiment-2022-01-12_08-13-38-347025-direct_participation_chance-delegation_mech-name=gaussian-BA-large/experiment-2022-01-12_08-13-38-347025-direct_participation_chance-delegation_mech-name=gaussian-BA-large.csv"
+add_plot_from_path(axs[1, 3], path, annealing_in_data=False)
+
+# Draw (0, 4) plot for gaussian FB network
+path = "paper_results/figure_1/figure_1-without_annealing/gaussian/experiment-2022-01-12_08-06-08-762384-direct_participation_chance-delegation_mech-name=gaussian-FB-large/experiment-2022-01-12_08-06-08-762384-direct_participation_chance-delegation_mech-name=gaussian-FB-large.csv"
+add_plot_from_path(axs[1, 4], path, annealing_in_data=False)
+
+##########
 
 # Draw (2, 0) plot for exponential small ER
 path = "paper_results/figure_1/exponential/experiment-2021-12-16_01-10-24-878923-direct_participation_chance-delegation_mech-name=exponential-ER-small/experiment-2021-12-16_01-10-24-878923-direct_participation_chance-delegation_mech-name=exponential-ER-small.csv"
 add_plot_from_path(axs[2, 0], path)
 
+# Draw (1, 1) plot for exponential large ER
+path = "paper_results/figure_1/figure_1-without_annealing/exponential/experiment-2022-01-12_08-15-34-693881-direct_participation_chance-delegation_mech-name=exponential-ER-large/experiment-2022-01-12_08-15-34-693881-direct_participation_chance-delegation_mech-name=exponential-ER-large.csv"
+add_plot_from_path(axs[2, 1], path, annealing_in_data=False)
+
 # Draw (2, 2) plot for exponential small BA
 path = "paper_results/figure_1/exponential/experiment-2021-12-16_01-14-40-508153-direct_participation_chance-delegation_mech-name=exponential-BA-small/experiment-2021-12-16_01-14-40-508153-direct_participation_chance-delegation_mech-name=exponential-BA-small.csv"
 add_plot_from_path(axs[2, 2], path)
+
+# Draw (2, 3) plot for exponential large BA
+path = "paper_results/figure_1/figure_1-without_annealing/exponential/experiment-2022-01-12_08-15-21-474345-direct_participation_chance-delegation_mech-name=exponential-BA-large/experiment-2022-01-12_08-15-21-474345-direct_participation_chance-delegation_mech-name=exponential-BA-large.csv"
+add_plot_from_path(axs[2, 3], path, annealing_in_data=False)
+
+# Draw (2, 4) plot for exponential FB network
+path = "paper_results/figure_1/figure_1-without_annealing/exponential/experiment-2022-01-12_08-10-14-859929-direct_participation_chance-delegation_mech-name=exponential-FB-large/experiment-2022-01-12_08-10-14-859929-direct_participation_chance-delegation_mech-name=exponential-FB-large.csv"
+add_plot_from_path(axs[2, 4], path, annealing_in_data=False)
 
 
 # # Used to label the data series in the legend. Series should be sorted in ascending order so these values should
@@ -158,12 +205,6 @@ for (x, y), ax in np.ndenumerate(axs):
     ax.set_xticklabels([])
     ax.set_yticklabels([])
 
-    # First Row
-    if x == 0:
-        ax.set_ylim((0.5, 1))
-    if x == 1:
-        ax.set_ylim((0.5, 1))
-
     # First Col
     if y == 0:
         y_axis_label = "Group Accuracy"
@@ -210,22 +251,27 @@ for ax, row in zip(axs[:,0], rows):
 
 # Set 1st column title
 plt.sca(axs[0, 0])
-plt.title("Small ER")
+plt.title("ER 100 Voters")
 
 
 # Set 2nd column title
 plt.sca(axs[0, 1])
-plt.title("Large ER")
+plt.title("ER 1000 Voters")
 
 
 # Set 3rd column title
 plt.sca(axs[0, 2])
-plt.title("Small BA")
+plt.title("BA 100 Voters")
 
 
 # Set 4th column title
 plt.sca(axs[0, 3])
-plt.title("Large BA")
+plt.title("BA 1000 Voters")
+
+
+# Set 4th column title
+plt.sca(axs[0, 4])
+plt.title("Facebook 534 Voters")
 
 
 

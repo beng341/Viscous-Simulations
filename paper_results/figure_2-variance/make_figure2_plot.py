@@ -8,7 +8,7 @@ import utils.plot_results as plt_util
 
 
 # 0. Set up plot environment
-fig, axs = plt.subplots(nrows=2, ncols=4, figsize=(12, 6))
+fig, axs = plt.subplots(nrows=2, ncols=5, figsize=(12, 6))
 
 
 
@@ -28,9 +28,10 @@ def draw_single_series(df, use_std=False, row_labels=[], col_values_to_include=d
                                                      use_std=use_std)
 
 
-def add_plot_from_path(ax, path):
+def add_plot_from_path(ax, path, annealing_in_data=True):
     """
     Draw (1,1) positioned plot -- the top left one.
+    :param annealing_in_data: True iff the data at the given path is an experiment that was run using annealing.
     :return:
     """
 
@@ -38,59 +39,100 @@ def add_plot_from_path(ax, path):
     # 1.0 Load data for first subplot
     df = plt_util.load_results_dataframe(path)
 
+    # x_range_row should point at the row containing the competency variance
+    x_range_row = 11
+    if not annealing_in_data:
+        x_range_row = 9
+
+    # sort rows by variance so x value is always increasing in plot as it should be
+    df.sort_values(by=df.index[x_range_row], axis=1, inplace=True)
+
     # Draw each individual series
     draw_single_series(df,
                        row_labels=["direct"],
                        col_values_to_include={1: ["max"]},
                        rows_to_group_by=[1],
-                       x_range_row=11,
+                       x_range_row=x_range_row,
                        y_val_rows=[2])
 
     draw_single_series(df,
                        row_labels=["liquid better"],
                        col_values_to_include={1: ["random_better"]},
                        rows_to_group_by=[1],
-                       x_range_row=11,
+                       x_range_row=x_range_row,
                        y_val_rows=[4])
 
     draw_single_series(df,
                        row_labels=["liquid best"],
                        col_values_to_include={1: ["max"]},
                        rows_to_group_by=[1],
-                       x_range_row=11,
+                       x_range_row=x_range_row,
                        y_val_rows=[4])
 
-    draw_single_series(df,
-                       row_labels=["sortition"],
-                       col_values_to_include={1: ["max"]},
-                       rows_to_group_by=[1],
-                       x_range_row=11,
-                       y_val_rows=[8])
 
-    draw_single_series(df,
-                       row_labels=["annealing"],
-                       col_values_to_include={1: ["max"]},
-                       rows_to_group_by=[1],
-                       x_range_row=11,
-                       y_val_rows=[6])
+    if annealing_in_data:
+        draw_single_series(df,
+                           row_labels=["sortition"],
+                           col_values_to_include={1: ["max"]},
+                           rows_to_group_by=[1],
+                           x_range_row=x_range_row,
+                           y_val_rows=[8])
+
+        draw_single_series(df,
+                           row_labels=["annealing"],
+                           col_values_to_include={1: ["max"]},
+                           rows_to_group_by=[1],
+                           x_range_row=x_range_row,
+                           y_val_rows=[6])
+    else:
+        draw_single_series(df,
+                           row_labels=["sortition"],
+                           col_values_to_include={1: ["max"]},
+                           rows_to_group_by=[1],
+                           x_range_row=x_range_row,
+                           y_val_rows=[6])
 
 
 # Draw (0, 0) plot for uniform small ER
 path = "paper_results/figure_2-variance/uniform/experiment-2021-12-16_01-34-23-727500-competencies_args-delegation_mech-name=uniform-ER-small/experiment-2021-12-16_01-34-23-727500-competencies_args-delegation_mech-name=uniform-ER-small.csv"
 add_plot_from_path(axs[0, 0], path)
 
+# Draw (0, 1) plot for uniform large ER
+path = "paper_results/figure_2-variance/figure_2-without_annealing/uniform/experiment-2022-01-12_08-14-10-073683-competencies_args-delegation_mech-name=uniform-ER-large/experiment-2022-01-12_08-14-10-073683-competencies_args-delegation_mech-name=uniform-ER-large.csv"
+add_plot_from_path(axs[0, 1], path, annealing_in_data=False)
+
 # Draw (0, 2) plot for uniform small BA
 path = "paper_results/figure_2-variance/uniform/experiment-2021-12-16_01-43-49-181312-competencies_args-delegation_mech-name=uniform-BA-small/experiment-2021-12-16_01-43-49-181312-competencies_args-delegation_mech-name=uniform-BA-small.csv"
 add_plot_from_path(axs[0, 2], path)
+
+# Draw (0, 3) plot for uniform large BA
+path = "paper_results/figure_2-variance/figure_2-without_annealing/uniform/experiment-2022-01-12_08-13-14-225457-competencies_args-delegation_mech-name=uniform-BA-large/experiment-2022-01-12_08-13-14-225457-competencies_args-delegation_mech-name=uniform-BA-large.csv"
+add_plot_from_path(axs[0, 3], path, annealing_in_data=False)
+
+# Draw (0, 4) plot for uniform Facebook network
+path = "paper_results/figure_2-variance/figure_2-without_annealing/uniform/experiment-2022-01-12_08-11-47-098770-competencies_args-delegation_mech-name=uniform-FB-large/experiment-2022-01-12_08-11-47-098770-competencies_args-delegation_mech-name=uniform-FB-large.csv"
+add_plot_from_path(axs[0, 4], path, annealing_in_data=False)
 
 
 # Draw (1, 0) plot for gaussian small ER
 path = "paper_results/figure_2-variance/gaussian/experiment-2021-12-16_01-04-52-435897-competencies_args-delegation_mech-name=gaussian-ER-small/experiment-2021-12-16_01-04-52-435897-competencies_args-delegation_mech-name=gaussian-ER-small.csv"
 add_plot_from_path(axs[1, 0], path)
 
+# Draw (1, 1) plot for gaussian large ER
+path = "paper_results/figure_2-variance/figure_2-without_annealing/gaussian/experiment-2022-01-12_08-16-50-499719-competencies_args-delegation_mech-name=gaussian-ER-large/experiment-2022-01-12_08-16-50-499719-competencies_args-delegation_mech-name=gaussian-ER-large.csv"
+add_plot_from_path(axs[1, 1], path, annealing_in_data=False)
+
 # Draw (1, 2) plot for gaussian small BA
 path = "paper_results/figure_2-variance/gaussian/experiment-2021-12-16_01-06-34-823604-competencies_args-delegation_mech-name=gaussian-BA-small/experiment-2021-12-16_01-06-34-823604-competencies_args-delegation_mech-name=gaussian-BA-small.csv"
 add_plot_from_path(axs[1, 2], path)
+
+# Draw (1, 3) plot for gaussian large BA
+path = "paper_results/figure_2-variance/figure_2-without_annealing/gaussian/experiment-2022-01-12_08-17-51-588631-competencies_args-delegation_mech-name=gaussian-BA-large/experiment-2022-01-12_08-17-51-588631-competencies_args-delegation_mech-name=gaussian-BA-large.csv"
+add_plot_from_path(axs[1, 3], path, annealing_in_data=False)
+
+# Draw (1, 4) plot for gaussian Facebook network
+path = "paper_results/figure_2-variance/figure_2-without_annealing/gaussian/experiment-2022-01-12_08-12-57-361669-competencies_args-delegation_mech-name=gaussian-FB-large/experiment-2022-01-12_08-12-57-361669-competencies_args-delegation_mech-name=gaussian-FB-large.csv"
+add_plot_from_path(axs[1, 4], path, annealing_in_data=False)
 
 
 # # Draw (2, 0) plot for exponential small ER
@@ -205,22 +247,27 @@ for ax, row in zip(axs[:,0], rows):
 
 # Set 1st column title
 plt.sca(axs[0, 0])
-plt.title("Small ER")
+plt.title("ER 100 Voters")
 
 
 # Set 2nd column title
 plt.sca(axs[0, 1])
-plt.title("Large ER")
+plt.title("ER 1000 Voters")
 
 
 # Set 3rd column title
 plt.sca(axs[0, 2])
-plt.title("Small BA")
+plt.title("BA 100 Voters")
 
 
 # Set 4th column title
 plt.sca(axs[0, 3])
-plt.title("Large BA")
+plt.title("BA 1000 Voters")
+
+
+# Set 5th column title
+plt.sca(axs[0, 4])
+plt.title("Facebook 534 Voters")
 
 
 
