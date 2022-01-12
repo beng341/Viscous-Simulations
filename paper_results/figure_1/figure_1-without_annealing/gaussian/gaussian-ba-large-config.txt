@@ -1,5 +1,5 @@
 [experiment]
-experiment_name = "gaussian-ER-large"
+experiment_name = "gaussian-BA-large"
 trials = 10
 num_voters = 1000
 calculate_direct_prob = True
