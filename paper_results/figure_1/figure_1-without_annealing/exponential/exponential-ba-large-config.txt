@@ -1,0 +1,46 @@
+[experiment]
+experiment_name = "exponential-BA-large"
+trials = 10
+num_voters = 1000
+calculate_direct_prob = True
+calculate_liquid_prob = True
+calculate_sortition_prob = True
+
+[output]
+output_path = "paper_results/figure_1/figure_1-without_annealing/exponential"
+direct_acc = True
+liquid_acc = True
+annealing_acc = False
+sortition_acc = True
+num_gurus = True
+cpu_time_ms = True
+
+[election]
+network_type = "BA"
+network_args = (10, )
+network_path = "data/Unit-tests/complete-1000-16350773143939.edges"
+competencies_dist = "exponential"
+competencies_args = (0.5, )
+direct_participation_chance = [0.1, 0.14, 0.18, 0.22, 0.26, 0.3, 0.34, 0.38, 0.42, 0.46, 0.5, 0.54, 0.58, 0.62, 0.66, 0.7, 0.74, 0.78, 0.82, 0.86, 0.9]
+# direct_participation_chance = [0.1, 0.12, 0.14, 0.16, 0.18, 0.2, 0.22, 0.24, 0.26, 0.28, 0.3, 0.32, 0.34, 0.36, 0.38, 0.4, 0.42, 0.44, 0.46, 0.48, 0.5, 0.52, 0.54, 0.56, 0.58, 0.6, 0.62, 0.64, 0.66, 0.68, 0.7, 0.72, 0.74, 0.76, 0.78, 0.8, 0.82, 0.84, 0.86, 0.88, 0.9]
+
+[liquid]
+delegation_mech = ["random_better", "max"]
+delegation_args = ()
+guru_chance = 0.8
+
+[direct]
+num_samples = 1000
+
+[sortition]
+# sortition args is currently only used with 'continuous' method
+sortition_amount = 0.10
+sortition_args =  (0.10, )
+sortition_method = "most accurate"
+
+[annealing]
+use_annealing = False
+iterations = 1000
+score_metric = "group accuracy"
+allow_guru_changes = True
+
