@@ -57,7 +57,7 @@ def add_plot_from_path(ax, path, annealing_in_data=True):
                        y_val_rows=[4])
 
     draw_single_series(df,
-                       row_labels=["liquid best"],
+                       row_labels=["liquid max"],
                        col_values_to_include={1: ["max"]},
                        rows_to_group_by=[1],
                        x_range_row=0,
@@ -72,11 +72,18 @@ def add_plot_from_path(ax, path, annealing_in_data=True):
                            y_val_rows=[8])
 
         draw_single_series(df,
-                           row_labels=["annealing"],
+                           row_labels=["annealing (max)"],
                            col_values_to_include={1: ["max"]},
                            rows_to_group_by=[1],
                            x_range_row=0,
                            y_val_rows=[6])
+
+        # draw_single_series(df,
+        #                    row_labels=["annealing (better)"],
+        #                    col_values_to_include={1: ["random_better"]},
+        #                    rows_to_group_by=[1],
+        #                    x_range_row=0,
+        #                    y_val_rows=[6])
     else:
         draw_single_series(df,
                            row_labels=["sortition"],
@@ -214,7 +221,7 @@ for (x, y), ax in np.ndenumerate(axs):
 
     # Last Row
     if x == 2:
-        x_axis_label = "Direct Participation"
+        x_axis_label = "Active Participation"
         plt.xlabel(x_axis_label)
         plt.xticks(ticks=[0, 0.2, 0.4, 0.6, 0.8, 1], labels=[0, 0.2, 0.4, 0.6, 0.8, 1])
 

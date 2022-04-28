@@ -63,7 +63,8 @@ class Experiment:
 
             el.set_network(self.network_type, self.network_args)
             el.set_competencies(self.competencies_dist, self.competencies_args)
-            el.set_delegations(self.guru_chance, self.delegation_mech, self.delegation_args)
+            if self.calculate_liquid_prob:
+                el.set_delegations(self.guru_chance, self.delegation_mech, self.delegation_args)
 
             if verbose:
                 print(f"num voters: {el.n}")

@@ -46,9 +46,14 @@ def separate_dfs_for_unique_col_values(df, row_indices_to_filter, col_values_to_
 
                 if col_values_to_include is not None:
                     # filter only to values that are wanted (e.g. only include random_better delegations)
+
+                    add_col_idx = True  # Add only if all specific values match the data
                     for row_idx, good_row_vals in col_values_to_include.items():
-                        if df.iloc[row_idx, col_idx] in good_row_vals:
-                            matching_column_indices.append(col_idx)
+                        if df.iloc[row_idx, col_idx] not in good_row_vals:
+                            add_col_idx = False
+
+                    if add_col_idx:
+                        matching_column_indices.append(col_idx)
                 else:
                     # include all values in matching columns
                     matching_column_indices.append(col_idx)
@@ -120,7 +125,7 @@ def plot_rows(df, series_indices, row_labels, x_range_row, use_std=True):
     # should get all values in first row (not column with the label) and convert to the correct type (int, tuple, etc)
     # these values are used for setting the x coordinates, will need to be done manually for each different experiment
     first_row = df.iloc[x_range_row].tolist()
-    first_row = [ast.literal_eval(item) for item in first_row]
+    first_row = [ast.literal_eval(item) if type(item) is str else item for item in first_row]
 
     x_values = first_row
 

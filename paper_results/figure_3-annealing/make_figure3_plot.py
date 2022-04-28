@@ -8,24 +8,8 @@ import utils.plot_results as plt_util
 
 
 # 0. Set up plot environment
-fig, axs = plt.subplots(nrows=1, ncols=3, figsize=(12, 4))
+fig, axs = plt.subplots(nrows=1, ncols=3, figsize=(12, 3))
 ax2s = []
-
-
-def draw_single_series(df, use_std=False, row_labels=[], col_values_to_include=dict(), rows_to_group_by=[], x_range_row=0, y_val_rows=[]):
-    """
-
-    :return:
-    """
-
-    plt_util.plot_from_multiple_experiment_variables(df,
-                                                     row_indices_to_filter=rows_to_group_by,
-                                                     series_indices_to_add=y_val_rows,
-                                                     row_labels=row_labels,
-                                                     x_range_row=x_range_row,
-                                                     col_values_to_include=col_values_to_include,
-                                                     show_plot=False,
-                                                     use_std=use_std)
 
 
 def add_plot_from_path(ax, path, label):
@@ -81,7 +65,7 @@ for idx, ax in enumerate(axs):
     ax.set_ylim(y_range)
     ax.grid(visible=True, axis="y", alpha=0.6)
 
-    # ax.set_xscale('log')
+    ax.set_xscale('log')
     # ax.set_yscale('log')
     # ax.yaxis.set_minor_formatter(plt.ScalarFormatter())
     # ax.yaxis.set_major_formatter(plt.ScalarFormatter())
@@ -89,6 +73,8 @@ for idx, ax in enumerate(axs):
     # ax.ticklabel_format(style='plain', axis="y")
     # ax.set_xticklabels([])
     # ax.set_yticklabels([])
+    x_axis_label = "Annealing Steps"
+    plt.xlabel(x_axis_label)
 
     ax2s[idx].set_ylim(y2_range)
     if idx < 2:
@@ -125,11 +111,11 @@ plt.title("Complete Network")
 custom_lines = [plt.Line2D([0], [0], color="tab:blue", lw=1),
                 plt.Line2D([0], [0], color="tab:orange", lw=1)]
 labels = ["Annealing Accuracy", "L2 Distance"]
-fig.legend(custom_lines, labels, loc='center', bbox_to_anchor=(0.5, 0.04), ncol=2)
+fig.legend(custom_lines, labels, loc='center', bbox_to_anchor=(0.5, 0.05), ncol=2)
 
 
 
 fig.tight_layout()
-fig.subplots_adjust(bottom=0.15)
+fig.subplots_adjust(bottom=0.26)
 
 plt.show()

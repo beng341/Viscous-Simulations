@@ -8,7 +8,7 @@ import utils.plot_results as plt_util
 
 
 # 0. Set up plot environment
-fig, axs = plt.subplots(nrows=2, ncols=5, figsize=(12, 6))
+fig, axs = plt.subplots(nrows=2, ncols=5, figsize=(12, 4))
 
 
 
@@ -63,7 +63,7 @@ def add_plot_from_path(ax, path, annealing_in_data=True):
                        y_val_rows=[4])
 
     draw_single_series(df,
-                       row_labels=["liquid best"],
+                       row_labels=["liquid max"],
                        col_values_to_include={1: ["max"]},
                        rows_to_group_by=[1],
                        x_range_row=x_range_row,
@@ -79,7 +79,7 @@ def add_plot_from_path(ax, path, annealing_in_data=True):
                            y_val_rows=[8])
 
         draw_single_series(df,
-                           row_labels=["annealing"],
+                           row_labels=["annealing (max)"],
                            col_values_to_include={1: ["max"]},
                            rows_to_group_by=[1],
                            x_range_row=x_range_row,
@@ -272,7 +272,7 @@ plt.title("Facebook 534 Voters")
 
 
 lines, labels = fig.axes[0].get_legend_handles_labels()
-fig.legend(lines, labels, loc='center', bbox_to_anchor=(0.5, 0.03), ncol=5)
+fig.legend(lines, labels, loc='center', bbox_to_anchor=(0.5, 0.04), ncol=5)
 
 # axs[1, 1].legend(loc='upper center', bbox_to_anchor=(0.5, -0.2), fancybox=False, shadow=False, ncol=5)
 
@@ -284,6 +284,6 @@ fig.legend(lines, labels, loc='center', bbox_to_anchor=(0.5, 0.03), ncol=5)
 
 # fig.title("Placeholder")
 fig.tight_layout()
-fig.subplots_adjust(bottom=0.15)
+fig.subplots_adjust(bottom=0.20)
 
 plt.show()
