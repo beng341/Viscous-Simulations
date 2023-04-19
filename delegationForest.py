@@ -14,21 +14,22 @@ class forest:
     """
 
     # The constructors for this class
-    def __init__(self, n):
+    def __init__(self, n, viscosity=1.0):
         # create empty graph with n nodes, add edges between them as we add delegations
         self.G = nx.DiGraph()
         self.G.add_nodes_from(list(range(n)))
         self.guru_tree = None   # arbitrary constructed tree in which all nodes are gurus
 
+        self.viscosity = viscosity  # viscous factor used to weight gurus
+
     def add_delegation(self, i, j):
         """
         Add a delegation from voter i to voter j.
-        #TODO: This method could check for cycles and not add an edge that is not allowed
         :param i:
         :param j:
         :return: True or False depending on whether the delegation was made successfully
         """
-        if self.get_guru_of_voter(j) == i:
+        if self.get_guru_of_voter(j) == i and i != j:
             # i cannot delegate to someone who has i as a guru, would cause a cycle
             return False
 
@@ -101,14 +102,41 @@ class forest:
         """
         sinks = self.get_gurus()
 
+        paths = []
         for sink in sinks:
-            paths = []
             for vote_path in nx.all_simple_paths(self.G, voter, sink):
+                # find any path from voter to the sink (a guru)
+                # only one such path should exist so if this path has non-zero length we can stop
                 paths.append(vote_path)
             if len(paths) > 0:
                 break
 
-        return paths
+        if not paths:   # is True if paths is [] (empty list)
+            return voter
+        else:
+            return paths[0][-1]
+
+    def get_path_from_voter_to_guru(self, voter, guru):
+        """
+        Return a list containing all the nodes on the path between the given voter and guru. Return empty list if the
+        given voter does not have that guru. Return [guru] if voter is its own guru so that it gets a weight
+        contribution of 1 from itself.
+        :param voter:
+        :param guru:
+        :return:
+        """
+
+        if voter == guru:
+            return [guru]
+
+        path = []
+        for vote_path in nx.all_simple_paths(self.G, voter, guru):
+            # find any path from voter to their guru
+            # only one such path should exist so if this path has non-zero length we can stop
+            path = vote_path
+            break
+
+        return path
 
     def get_guru_weights(self):
         """
@@ -121,10 +149,16 @@ class forest:
         weights = dict()
 
         U = self.G.to_undirected()
-        for node in self.get_gurus():
-            w = nx.node_connected_component(U, node)
-            weights[node] = len(w)
-            # weights.append(len(w))
+        for guru in self.get_gurus():
+            w = nx.node_connected_component(U, guru)
+            weight = 0
+            for delegator in w:
+                path = self.get_path_from_voter_to_guru(delegator, guru)
+                path_length = len(path)-1   # want lower bound at 0 rather than 1
+                weight_addition = self.viscosity**path_length
+                weight += weight_addition
+            weights[guru] = weight
+            # weights[guru] = len(w)
 
         return weights
 
@@ -198,6 +232,8 @@ class forest:
         i correct votes.
         In left_accs, right_accs, and the returned list, index i is the probability that the guru creating that list
         will result_accuracy in exactly i correct votes. Sum for i > n/2 to get the probability of a majority.
+        NOTE: After adding viscosity, this only works in some instances. Specifically, all weights must be ints. When
+        viscosity != 1, Monte Carlo estimation should be used for accuracy calculation/estimation.
         :param left_accs: list of accuracies of left child; [0] if no left child; None if not yet set
         :param right_accs: list of accuracies of right child or empty list if no right child
         :param curr_weight: weight of the guru currently adding to this

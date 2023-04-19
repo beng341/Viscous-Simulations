@@ -58,7 +58,7 @@ class Experiment:
         """
 
         for i in range(self.trials):
-            el = Election(self.num_voters, num_samples=self.num_samples)
+            el = Election(self.num_voters, viscosity=self.config_data["liquid"]["viscosity"], num_samples=self.num_samples)
             trial_results = []
 
             el.set_network(self.network_type, self.network_args)
@@ -75,12 +75,12 @@ class Experiment:
 
             # add a result_accuracy value for each method of calculating accuracy
             if self.calculate_direct_prob:
-                print("Beginning direct democracy")
+                # print("Beginning direct democracy")
                 trial_results.append(el.prob_direct())
             else:
                 trial_results.append(-1)
             if self.calculate_liquid_prob:
-                print("Beginning liquid democracy")
+                # print("Beginning liquid democracy")
                 trial_results.append(el.prob_liquid())
             else:
                 trial_results.append(-1)
@@ -297,6 +297,7 @@ def run_batch_experiments(experiments):
     :return:
     """
     for idx, ex in enumerate(experiments):
+        print(f"Starting experiment {idx+1} of {len(experiments)}")
         run_single_experiment(ex)
         print(f"Finished experiment {idx} of {len(experiments)}")
 
@@ -317,7 +318,7 @@ def run_single_experiment(experiment):
 
 if __name__ == "__main__":
 
-    monitor_memory = True
+    monitor_memory = False
     if monitor_memory:
         import utils.MemoryMonitorThread as mm
         sleep_interval = 10     # seconds to wait between printing out memory usage
@@ -326,7 +327,8 @@ if __name__ == "__main__":
 
 
 
-    config_path = os.getcwd() + "/election_config.ini"
+    # config_path = os.getcwd() + "/config_examples/er_config.txt"
+    config_path = os.getcwd() + "/experiments/viscosity/viscous_experiment.txt"
 
     s = sys.argv
     if len(sys.argv) > 1:
@@ -376,7 +378,8 @@ if __name__ == "__main__":
         all_experiments = experiments_from_config_params(all_experiment_params)
         # all_experiments = [init_from_config_file(param_dict) for param_dict in all_experiment_params]
 
-        for ex in all_experiments:
+        for inner_idx, ex in enumerate(all_experiments):
+            print(f"Starting experiment {inner_idx+1} of {len(all_experiments)}")
 
             if isinstance(ex, list):
                 run_batch_experiments(ex)

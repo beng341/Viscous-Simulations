@@ -494,6 +494,7 @@ def plot_network_properties_with_accuracy():
 
     # title = "300 Spartans, Gaussian 0.4, random_better+max, guru_chance=0.05"
     title = "100 voters, Gaussian(0.5, 0.2), varying guru chance and network attachment"
+    title = "ER 100 Voters - Liquid Better"
     data_row = 1
 
     for network_statistic in all_statistics:
@@ -511,18 +512,25 @@ def plot_network_properties_with_accuracy():
 
         plt.ylim((0, 1))
 
-        plt.xlabel(network_statistic)
-        plt.ylabel("group accuracy")
+        plt.xlabel(network_statistic.title())
+        plt.ylabel("Group Accuracy")
+        plt.grid(visible=True, axis="y", alpha=0.6)
 
         plt.title(title)
         plt.legend()
         plt.tight_layout()
 
+
+        ax = plt.gca()
+        lines, labels = ax.get_legend_handles_labels()
+
+        print(labels)
+        labels = ["10% Active Participation", "50% Active Participation", "90% Active Participation", ]
+        plt.legend(lines, labels)
+
         # plt.show()
 
         folder = "paper_results/network_statistics/ER-100"
-
-        # plt.show()
 
         plot_title = "Unit-Tests-gaussian"
 
@@ -651,7 +659,7 @@ if __name__ == "__main__":
     # make_liquid_sortition_plot()
 
     # plot_competency_dist_results()
-    __plot_distribution()
+    # __plot_distribution()
 
-    # plot_network_properties_with_accuracy()
+    plot_network_properties_with_accuracy()
     exit()

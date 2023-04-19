@@ -12,14 +12,15 @@ import math
 
 class Election:
 
-    def __init__(self, n, num_samples=1000):
+    def __init__(self, n, viscosity=1.0, num_samples=1000):
 
         self.n = n
         self.network = nx.Graph()
         self.network_is_set = False
         self.competencies = []
         self.competencies_is_set = False
-        self.delegations = forest(n)
+        self.delegations = forest(n, viscosity=viscosity)
+        self.viscosity = viscosity
         self.delegations_is_set = False
         self.guru_chance = 1
         self.sortition_amount = 1
@@ -159,7 +160,17 @@ class Election:
         """
         assert self.network_is_set and self.competencies_is_set and self.delegations_is_set
 
-        return self.delegations.accuracy_of_forest(self.competencies)
+        if isinstance(self.viscosity, float):
+            delegations = self.delegations.get_delegation_list()
+            gurus = self.delegations.get_gurus()
+            weights = self.delegations.get_guru_weights()
+            comps = [self.competencies[w_idx] for w_idx in weights.keys()]
+            weights = [weights[w_idx] for w_idx in weights.keys()]
+            # TODO: transform into correct format
+            # remove non-gurus to speed up computation?
+            return self.prob_correct_approximate(comps, weights=weights)
+        elif isinstance(self.viscosity, int):
+            return self.delegations.accuracy_of_forest(self.competencies)
 
     def prob_direct(self):
         """

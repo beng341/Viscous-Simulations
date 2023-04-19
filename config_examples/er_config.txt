@@ -7,8 +7,9 @@
 # String values must be enclosed in quotation marks
 
 [experiment]
+experiment_name = "er_experiment"
 trials = 2
-num_voters = [100, 1000]
+num_voters = 1000
 calculate_direct_prob = True
 calculate_liquid_prob = True
 calculate_sortition_prob = False
@@ -26,12 +27,19 @@ competencies_args = (0.3, 0.6)
 [liquid]
 delegation_mech = "max"
 delegation_args = ()
-delegation_chance = 0.8
+guru_chance = 0.2
+viscosity = 0.9
 
 [direct]
 num_samples = 10000
 
 [sortition]
-sortition_chance = 0.1
+sortition_args = (0.5,)
+sortition_amount = 0.25
+sortition_method = "continuous"
 
 [annealing]
+use_annealing = False
+iterations = 10
+score_metric = "group accuracy"
+allow_guru_changes = False

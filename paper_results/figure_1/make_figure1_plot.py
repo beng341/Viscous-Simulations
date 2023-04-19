@@ -280,8 +280,6 @@ plt.title("BA 1000 Voters")
 plt.sca(axs[0, 4])
 plt.title("Facebook 534 Voters")
 
-
-
 lines, labels = fig.axes[0].get_legend_handles_labels()
 fig.legend(lines, labels, loc='center', bbox_to_anchor=(0.5, 0.03), ncol=5)
 
@@ -289,7 +287,6 @@ fig.legend(lines, labels, loc='center', bbox_to_anchor=(0.5, 0.03), ncol=5)
 
 # fig.legend(loc="lower right")
 # fig.legend(bbox_to_anchor=(0, 1, 1, 0), loc="lower left", mode="expand", ncol=4)
-
 
 # plt.grid(visible=True, axis="y")
 

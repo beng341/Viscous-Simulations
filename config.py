@@ -90,6 +90,7 @@ def _liquid_config(config):
     results["delegation_mech"] = ast.literal_eval(config.get("liquid", "delegation_mech", fallback="random"))
     results["delegation_args"] = ast.literal_eval(config.get("liquid", "delegation_args", fallback="[]"))
     results["guru_chance"] = ast.literal_eval(config.get("liquid", "guru_chance", fallback="0.5"))
+    results["viscosity"] = ast.literal_eval(config.get("liquid", "viscosity", fallback="1"))
     return results
 
 
