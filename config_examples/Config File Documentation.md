@@ -12,6 +12,16 @@ The config file has several sections, including:
 
 In each of these sections there are a number of parameters in the form ``parameter = value``. Each simulation is controlled by the values for each parameter. This document will list all possible parameters (as of time of writing) and the values that go in each parameter.
 
+#### Running an Experiment
+
+There are two ways to use a config file.
+First, you can run Experiment.py from terminal and include the config file location as an argument.
+e.g.
+
+python Experiment.py "experiments/viscosity/viscous_experiment-er-exponential.txt"
+
+Second, you can modify around line 330 of Experiment.py to point at the config file. If doing that, do not include any arguments when running the code.
+
 #### Experiment
 Intended to hold parameters relating to the running of experiments that are more general than a single experiment or not directly related to a single election type.
 **trials**: The number of trials to perform with each set of other parameters. Anything randomly generated will be regenerated for each trial. Results are averaged over all trials.
