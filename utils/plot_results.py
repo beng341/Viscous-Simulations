@@ -49,6 +49,7 @@ def separate_dfs_for_unique_col_values(df, row_indices_to_filter, col_values_to_
 
                     add_col_idx = True  # Add only if all specific values match the data
                     for row_idx, good_row_vals in col_values_to_include.items():
+                        tmp = df.iloc[row_idx, col_idx]
                         if df.iloc[row_idx, col_idx] not in good_row_vals:
                             add_col_idx = False
 
@@ -138,15 +139,15 @@ def plot_rows(df, series_indices, row_labels, x_range_row, use_std=True):
     if use_std:
         std_rows = [df.iloc[idx+1].astype(float).tolist() for idx in series_indices]
 
-    for idx, series in enumerate(series):
+    for idx, s in enumerate(series):
 
         if x_values is None:
-            x_values = range(len(series))
+            x_values = range(len(s))
 
         if use_std:
-            plt.errorbar(x_values, series, yerr=std_rows[idx], linewidth=1, elinewidth=0.8, label=row_labels[idx])
+            plt.errorbar(x_values, s, yerr=std_rows[idx], linewidth=1, elinewidth=0.8, label=row_labels[idx])
         else:
-            plt.plot(x_values, series, label=row_labels[idx], linewidth=1)
+            plt.plot(x_values, s, label=row_labels[idx], linewidth=1)
 
 
 def make_liquid_sortition_plot():

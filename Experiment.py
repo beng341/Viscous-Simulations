@@ -325,10 +325,10 @@ if __name__ == "__main__":
         monitor = mm.MemoryMonitorThread(sleep_interval=sleep_interval)
         monitor.start()
 
-
-
     # config_path = os.getcwd() + "/config_examples/er_config.txt"
-    config_path = os.getcwd() + "/experiments/viscosity/viscous_experiment.txt"
+    # config_path = os.getcwd() + "/experiments/viscosity/viscous_experiment-er-gaussian.txt"
+    # config_path = os.getcwd() + "/experiments/viscosity/viscous_experiment-er-uniform.txt"
+    config_path = os.getcwd() + "/experiments/viscosity/viscous_experiment-er-exponential.txt"
 
     s = sys.argv
     if len(sys.argv) > 1:

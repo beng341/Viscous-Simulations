@@ -1,0 +1,44 @@
+[experiment]
+experiment_name = "viscous_experiment"
+trials = 2
+num_voters = 100
+calculate_direct_prob = True
+calculate_liquid_prob = True
+calculate_sortition_prob = False
+
+[output]
+output_path = "viscosity/results"
+direct_acc = True
+liquid_acc = True
+annealing_acc = False
+sortition_acc = False
+num_gurus = True
+cpu_time_ms = True
+
+[election]
+network_type = "ER"
+network_args = [(0.2, ), (0.4, )]
+network_path = "data/email-Eu-core.txt"
+competencies_dist = "uniform"
+competencies_args = (0.3, 0.6)
+
+[liquid]
+delegation_mech = "max"
+delegation_args = ()
+guru_chance = 0.2
+viscosity = [0.2, 0.4, 0.6, 0.8, 1.0]
+
+[direct]
+num_samples = 10000
+
+[sortition]
+sortition_args = (0.5,)
+sortition_amount = 0.25
+sortition_method = "continuous"
+
+[annealing]
+use_annealing = False
+iterations = 10
+score_metric = "group accuracy"
+allow_guru_changes = False
+

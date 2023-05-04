@@ -1,0 +1,54 @@
+# several values are able to be their own type or a list of their own types
+# if a list, such values will lead to multiple experiments being created and run
+# one experiment is run for each combination of provided parameters.
+# 
+# NOTE: Values that are collections already should be encoded as tuples
+# 
+# String values must be enclosed in quotation marks
+
+[experiment]
+experiment_name = "viscous_experiment-ER-uniform"
+trials = 50
+num_voters = 500
+calculate_direct_prob = True
+calculate_liquid_prob = True
+calculate_sortition_prob = False
+
+[output]
+output_path = "experiments/viscosity/results"
+direct_acc = True
+liquid_acc = True
+annealing_acc = False
+sortition_acc = False
+num_gurus = True
+cpu_time_ms = True
+
+[election]
+# ER takes n and p as args but n is defined with num_voters
+# so only give p as an arg, n is added in the code.
+# But it must still be given as a tuple, rather than a single value.
+network_type = "ER"
+network_args = (0.2, )
+network_path = "data/email-Eu-core.txt"
+competencies_dist = "uniform"
+competencies_args = [(0.4, 0.6), (0.1, 0.9)]
+
+[liquid]
+delegation_mech = "random_better"
+delegation_args = ()
+guru_chance = 0.4
+viscosity = [1, 0.9, 0.8, 0.7, 0.6, 0.5, 0.4, 0.3, 0.2, 0.1]
+
+[direct]
+num_samples = 10000
+
+[sortition]
+sortition_args = (0.5,)
+sortition_amount = 0.25
+sortition_method = "continuous"
+
+[annealing]
+use_annealing = False
+iterations = 10
+score_metric = "group accuracy"
+allow_guru_changes = False

@@ -119,38 +119,74 @@ class Election:
                     continue
 
                 if mechanism == "random":
-                    # find random neighbour to delegate to, or try all and find they all lead to a cycle
-
-                    neighbours = list(self.network.neighbors(i))
-                    random.shuffle(neighbours)
-                    for j in neighbours:
-                        if self.delegations.add_delegation(i, j):
-                            break
+                    # find random neighbour to delegate to, or try all neighbours and find they all lead to a cycle
+                    self._delegate_random(i)
 
                 if mechanism == "max":
                     # delegate to most accurate neighbour that won't cause a cycle, including yourself as an option
-
-                    neighbour_acc_pairs = [(self.competencies[n], n) for n in list(self.network.neighbors(i))]
-                    neighbour_acc_pairs.append((self.competencies[i], i))
-                    neighbour_acc_pairs.sort(key=lambda x: x[0], reverse=True)   # sort from most to least accurate
-
-                    for (c, j) in neighbour_acc_pairs:
-                        if self.delegations.add_delegation(i, j):
-                            break
+                    self._delegate_max(i)
 
                 if mechanism == "random_better":
                     # delegate to a randomly chosen neighbour that is more competent than yourself
+                    self._delegate_random_better(i)
 
-                    my_competency = self.competencies[i]
+                if mechanism == "proportional_better":
+                    # delegate to a more competent neighbour with probability proportional to how much better they are
+                    self._delegate_proportional_better(i)
 
-                    better_neighbours = [(self.competencies[n], n) for n in list(self.network.neighbors(i))]
-                    better_neighbours = list(filter(lambda c: c[0] > my_competency, better_neighbours))
+    def _delegate_random(self, v):
+        """
+        Find a random neighbour to delegate to, or try all and find they all lead to a cycle
+        :param v: The voter that has been chosen to do a delegation.
+        :return:
+        """
 
-                    if len(better_neighbours) > 0:
-                        random.shuffle(better_neighbours)
-                        for comp, j in better_neighbours:
-                            if self.delegations.add_delegation(i, j):
-                                break
+        neighbours = list(self.network.neighbors(v))
+        random.shuffle(neighbours)
+        for j in neighbours:
+            if self.delegations.add_delegation(v, j):
+                break
+
+    def _delegate_max(self, v):
+        """
+        Delegate to most accurate neighbour that won't cause a cycle, including yourself as an option
+        :param v: The voter that has been chosen to do a delegation.
+        :return:
+        """
+
+        neighbour_acc_pairs = [(self.competencies[n], n) for n in list(self.network.neighbors(v))]
+        neighbour_acc_pairs.append((self.competencies[v], v))
+        neighbour_acc_pairs.sort(key=lambda x: x[0], reverse=True)   # sort from most to least accurate
+
+        for (c, j) in neighbour_acc_pairs:
+            if self.delegations.add_delegation(v, j):
+                break
+
+    def _delegate_random_better(self, v):
+        """
+        Delegate to a randomly chosen neighbour that is more competent than yourself
+        :param v: The voter that has been chosen to do a delegation.
+        :return:
+        """
+
+        my_competency = self.competencies[v]
+
+        better_neighbours = [(self.competencies[n], n) for n in list(self.network.neighbors(v))]
+        better_neighbours = list(filter(lambda c: c[0] > my_competency, better_neighbours))
+
+        if len(better_neighbours) > 0:
+            random.shuffle(better_neighbours)
+            for comp, j in better_neighbours:
+                if self.delegations.add_delegation(v, j):
+                    break
+
+    def _delegate_proportional_better(self, v):
+        """
+        Delegate to a more competent neighbour with probability proportional to how much better they are
+        :param v:
+        :return: The voter that has been chosen to do a delegation.
+        """
+        pass
 
     def prob_liquid(self):
         """
