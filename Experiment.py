@@ -37,6 +37,7 @@ class Experiment:
         self.num_voters = 0
 
         self.use_annealing = False
+        self.calculate_avg_chain_length = False
 
         # the results the experiment will return
         self.calculate_liquid_prob = False
@@ -49,6 +50,7 @@ class Experiment:
         self.results = []
 
         self.cpu_time = None
+        self.avg_chain = None
 
     def run(self, verbose=True):
         """
@@ -105,8 +107,20 @@ class Experiment:
             else:
                 trial_results.append(-1)
 
+            if self.calculate_avg_chain_length:
+                # Getting the average degree of the chains
+                avg_chain = 0
+                for i in range(self.num_voters):
+                    avg_chain += len(el.delegations.get_path_from_voter_to_guru(i, el.delegations.get_guru_of_voter(i)))
+                avg_chain = avg_chain / self.num_voters
+                self.avg_chain = avg_chain
+
+
             self.elections.append(el)
             self.results.append(trial_results)
+
+
+
 
             yield trial_results
 
@@ -202,6 +216,9 @@ def experiment_results_dict(config_data, experiment):
     if "cpu_time_ms" in config_data["output"] and config_data["output"]["cpu_time_ms"]:
         times = [ex.cpu_time for ex in experiment]
         results["cpu_time_ms"] = int(np.mean(times))
+    if "chain_length" in config_data["output"] and config_data["output"]["chain_length"]:
+
+        results["avg_chain"] = np.mean([ex.avg_chain for ex in experiment])
 
     return results
 
@@ -258,6 +275,7 @@ def single_experiment_from_config(param_dict):
     ex.num_samples = param_dict["direct"]["num_samples"]
 
     ex.use_annealing = param_dict["annealing"]["use_annealing"]
+    ex.calculate_avg_chain_length = param_dict["output"]["chain_length"]
 
     if ex.network_type == "folder":
         # get file paths from file_utils
@@ -328,7 +346,7 @@ if __name__ == "__main__":
     # config_path = os.getcwd() + "/config_examples/er_config.txt"
     # config_path = os.getcwd() + "/experiments/viscosity/viscous_experiment-er-gaussian.txt"
     # config_path = os.getcwd() + "/experiments/viscosity/viscous_experiment-er-uniform.txt"
-    config_path = os.getcwd() + "/experiments/viscosity/viscous_experiment-er-exponential.txt"
+    config_path = os.getcwd() + "/experiments/chain_length/chain_length_gaussian.ini"
 
     s = sys.argv
     if len(sys.argv) > 1:

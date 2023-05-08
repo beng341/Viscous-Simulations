@@ -33,7 +33,7 @@ def _experiment_config(config):
     :return:
     """
     results = dict()
-
+    s = config.get("experiment", "experiment_name", fallback="unnamed")
     results["experiment_name"] = ast.literal_eval(config.get("experiment", "experiment_name", fallback="unnamed"))
     results["trials"] = ast.literal_eval(config.get("experiment", "trials", fallback="10"))
     results["num_voters"] = ast.literal_eval(config.get("experiment", "num_voters", fallback="100"))
@@ -59,6 +59,8 @@ def _output_config(config):
     results["num_gurus"] = ast.literal_eval(config.get("output", "num_gurus", fallback="False"))
     results["competency_variance"] = ast.literal_eval(config.get("output", "competency_variance", fallback="False"))
     results["cpu_time_ms"] = ast.literal_eval(config.get("output", "cpu_time_ms", fallback="False"))
+    results["chain_length"] = ast.literal_eval(config.get("output", "chain_length", fallback="False"))
+
     return results
 
 
