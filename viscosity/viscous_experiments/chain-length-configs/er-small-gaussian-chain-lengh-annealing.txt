@@ -1,5 +1,5 @@
 [experiment]
-experiment_name = "uniform_annealing_ER_small_chain_length"
+experiment_name = "gaussian_annealing_ER_small_chain_length"
 trials = 10
 num_voters = 100
 calculate_direct_prob = False
