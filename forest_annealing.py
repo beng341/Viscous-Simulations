@@ -102,11 +102,20 @@ class ForestAnnealing:
 
         def group_accuracy(x):
             """
-            Optimize directly for overall group accuracy.
+            Optimize directly for overall group accuracy. (Invert since we are trying to minimize accuracy)
             :param x: Current state. Should be a list of where each voter delegates
             :return:
             """
-            return 1-self.forest.accuracy_of_forest(self.election.competencies)
+            # acc = self.forest.accuracy_of_forest(self.election.competencies)
+            # use prob_liquid method to calculate accuracy so that it uses the right method depending on whether or not
+            # viscosity is being used.
+            # However, that is very slow so use way fewer samples to guide the annealing process.
+            # Kinda hacky right now, should make this a parameter of annealing I suppose
+            old_n_samples = self.election.num_samples
+            self.election.num_samples = 100
+            acc = self.election.prob_liquid()
+            self.election.num_samples = old_n_samples
+            return 1-acc    #self.forest.accuracy_of_forest(self.election.competencies)
 
         def optimal_weights(x):
             """
@@ -154,6 +163,7 @@ class ForestAnnealing:
 
         def accuracy_recorder_callback(x, f, accepted):
 
+            print(f"current iteration: {self.current_step}")
             # if not accepted we need to roll back the most recent change since that does not seem to be happening
             if not accepted:
                 # need to store previous state before doing any delegation
@@ -205,7 +215,7 @@ class ForestAnnealing:
             real_weights = sorted(self.forest.get_guru_weights().values(), reverse=True)  # these sum to num_voters
 
             opt_weights = self.forest.get_guru_accuracies(all_accuracies).values()  # get current guru accuracies
-            opt_weights = [np.log(w / (1 - w)) for w in opt_weights]  # optimal weight for each accuracy
+            opt_weights = [np.log(w / (1.0001 - w)) for w in opt_weights]  # optimal weight for each accuracy
             opt_weights = sorted([num_voters * w / np.sum(opt_weights) for w in opt_weights], reverse=True)
 
             # get difference of two lists
