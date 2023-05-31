@@ -19,7 +19,7 @@ class Election:
         self.network_is_set = False
         self.competencies = []
         self.competencies_is_set = False
-        self.delegations = forest(n, viscosity=viscosity)
+        self.delegations = forest(n, network=self.network, viscosity=viscosity)
         self.viscosity = viscosity
         self.delegations_is_set = False
         self.guru_chance = 1
@@ -95,7 +95,7 @@ class Election:
         self.network = nx.Graph()
         self.network_is_set = False
 
-        self.delegations = forest(self.n)
+        self.delegations = forest(self.n, network=self.network, viscosity=self.viscosity)
         self.delegations_is_set = False
 
     def set_delegations(self, guru_chance, mechanism, args=[]):

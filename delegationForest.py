@@ -14,12 +14,13 @@ class forest:
     """
 
     # The constructors for this class
-    def __init__(self, n, viscosity=1.0):
+    def __init__(self, n, network, viscosity=1.0):
         # create empty graph with n nodes, add edges between them as we add delegations
         self.G = nx.DiGraph()
         self.G.add_nodes_from(list(range(n)))
         self.guru_tree = None   # arbitrary constructed tree in which all nodes are gurus
 
+        self.voter_network = network
         self.viscosity = viscosity  # viscous factor used to weight gurus
 
     def add_delegation(self, i, j):
@@ -29,6 +30,9 @@ class forest:
         :param j:
         :return: True or False depending on whether the delegation was made successfully
         """
+        if j not in self.voter_network.neighbors(i):
+            # cannot have i delegate to j unless j is a neighbour of i
+            return False
         if self.get_guru_of_voter(j) == i and i != j:
             # i cannot delegate to someone who has i as a guru, would cause a cycle
             return False
@@ -294,15 +298,3 @@ class forest:
 
         return new_accuracies
 
-
-def delegation_forest_from_delegations(delegations):
-    """
-    Construct a delegation forest from the given list of delegations
-    :param delegations: List where value at index i indicates where voter i delegates
-    :return:
-    """
-    f = forest(n=len(delegations))
-    for delegator, recipient in enumerate(delegations):
-        f.add_delegation(delegator, recipient)
-
-    return f

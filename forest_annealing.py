@@ -317,7 +317,7 @@ def run_annealing_experiment():
         # 2. Run annealing with specific callback function
             # Save results to file after every update
 
-        f = forest(n=num_voters)
+        f = forest(n=num_voters, network=el.network)
         fa = ForestAnnealing(f, el, iters=annealing_iterations, verbose=False)
         fa.result_interval = results_interval
 

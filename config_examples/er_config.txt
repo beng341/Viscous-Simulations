@@ -7,8 +7,8 @@
 # String values must be enclosed in quotation marks
 
 [experiment]
-experiment_name = "viscous_experiment-ER-exponential"
-trials = 2
+experiment_name = "viscous_experiment-ER-uniform"
+trials = 3
 num_voters = 50
 calculate_direct_prob = True
 calculate_liquid_prob = True
@@ -30,8 +30,8 @@ cpu_time_ms = True
 network_type = "ER"
 network_args = (0.2, )
 network_path = "data/email-Eu-core.txt"
-competencies_dist = "exponential"
-competencies_args = (0.5, )
+competencies_dist = "uniform"
+competencies_args = (0.3, 0.6)
 
 [liquid]
 delegation_mech = "random_better"
@@ -49,6 +49,7 @@ sortition_method = "continuous"
 
 [annealing]
 use_annealing = True
-annealing_iterations = 10
+annealing_iterations = [50, 500, 5000, 10000]
+annealing_strategy = ["greedy", "cooling"]
 score_metric = "group accuracy"
 allow_guru_changes = False

@@ -11,6 +11,7 @@ import os
 import copy
 import sys
 import time
+import math
 
 
 class Experiment:
@@ -64,6 +65,7 @@ class Experiment:
             trial_results = []
 
             el.set_network(self.network_type, self.network_args)
+            el.delegations.voter_network = el.network
             el.set_competencies(self.competencies_dist, self.competencies_args)
             if self.calculate_liquid_prob:
                 el.set_delegations(self.guru_chance, self.delegation_mech, self.delegation_args)
@@ -87,17 +89,41 @@ class Experiment:
             else:
                 trial_results.append(-1)
 
+            # if self.use_annealing:
+            #     print("Beginning annealing")
+            #     fa = ForestAnnealing(f=el.delegations,
+            #                          election=el,
+            #                          iters=self.config_data["annealing"]["iterations"],
+            #                          metric=self.config_data["annealing"]["score_metric"],
+            #                          guru_changes=self.config_data["annealing"]["allow_guru_changes"])
+            #     fa.run_annealing()
+            #     trial_results.append(fa.result_accuracy)
+            # else:
+            #     trial_results.append(-1)
+
             if self.use_annealing:
-                print("Beginning annealing")
-                fa = ForestAnnealing(f=el.delegations,
-                                     election=el,
-                                     iters=self.config_data["annealing"]["iterations"],
-                                     metric=self.config_data["annealing"]["score_metric"],
-                                     guru_changes=self.config_data["annealing"]["allow_guru_changes"])
-                fa.run_annealing()
-                trial_results.append(fa.result_accuracy)
+                from annealing import DelegationAnnealer
+                anneal = DelegationAnnealer(state=el.delegations,
+                                            election=el,
+                                            delegation_forest=el.delegations,
+                                            new_gurus=True)
+                # anneal.copy_strategy = "slice"  # theoretically gives a speed boost; not sure if it matters
+                anneal.updates = 5  # TODO: Change this to zero for no printed updates
+                anneal.steps = self.config_data["annealing"]["iterations"]
+                anneal_strategy = self.config_data["annealing"]["strategy"]
+
+                if anneal_strategy == "cooling":
+                    # Temperatures chosen to start with roughly 98% acceptance and end with roughly 0% acceptance
+                    anneal.Tmax = 2
+                    anneal.Tmin = 0.001
+                    anneal.anneal()
+                elif anneal_strategy == "greedy":
+                    anneal.run_greedy(steps=anneal.steps)
+
+                trial_results.append(1-anneal.best_energy)
             else:
                 trial_results.append(-1)
+
 
             if self.calculate_sortition_prob:
                 print("Beginning sortition")
@@ -396,6 +422,8 @@ if __name__ == "__main__":
         all_experiments = experiments_from_config_params(all_experiment_params)
         # all_experiments = [init_from_config_file(param_dict) for param_dict in all_experiment_params]
 
+        exp_name = None
+        complete_experiments = []
         for inner_idx, ex in enumerate(all_experiments):
             print(f"Starting experiment {inner_idx+1} of {len(all_experiments)}")
 
@@ -403,9 +431,11 @@ if __name__ == "__main__":
                 run_batch_experiments(ex)
             elif isinstance(ex, Experiment):
                 run_single_experiment(ex)
+            complete_experiments.append(ex)
 
-        df = fu.dataframe_from_experiments(all_experiments, param_dict)
-        fu.save_experiments(all_configparsers[idx], df, save_df_csv=True, save_config_parser=True)
+            df = fu.dataframe_from_experiments(complete_experiments, param_dict, exp_name)
+            fu.save_experiments(all_configparsers[idx], df, save_df_csv=True, save_config_parser=True)
+            exp_name = df.name
 
     fu.save_configparser(configparser, df)
 

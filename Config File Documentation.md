@@ -51,8 +51,9 @@ sortition_amount = 0.25
 sortition_method = "continuous"
 
 [annealing]
-use_annealing = False
-iterations = 10
+use_annealing = True
+annealing_iterations = 1000
+annealing_strategy = "cooling"
 score_metric = "group accuracy"
 allow_guru_changes = False
 
@@ -133,10 +134,11 @@ Give the upper and lower bounds on competence, the mean, and the standard deviat
 |   |   |   |
 
 ### Annealing Section
-| Parameter | Meaning | Values |
-| --- | --- | --- |
-|   |   |   |
-|   |   |   |
-|   |   |   |
-|   |   |   |
+| Parameter            | Meaning                                                                                                         | Values                                      |
+|----------------------|-----------------------------------------------------------------------------------------------------------------|---------------------------------------------|
+| use_annealing        | What it sounds like. Whether or not to calculate annealing.                                                     | True or False                               |
+| annealing_iterations | Number of updates to run annealing for. One update is a single delegation.                                      | Any int value (likely between 100 and 100,000) |
+| annealing_strategy   | Whether to use annealing with automatic temperature decrease or only accept moves that improve accuracy.        | "greedy" or "cooling"                       |
+| score_metric         | deprecated, ignore for now. Always uses group accuracy as the scoring metric.                                   |                                             |
+| allow_guru_changes   | deprecated, ignore for now. Currently an annealing step can always create a new guru. Easy to change if desired |                                             |
 

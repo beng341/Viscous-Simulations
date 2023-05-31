@@ -24,15 +24,12 @@ def file_paths_in_folder(folder_path, extension=".txt", must_contain=[], recursi
     return file_paths
 
 
-def dataframe_from_experiments(experiments, config_data):
+def _find_changed_parameters(config_data):
     """
-    From a list of experiments and the config data create a Dataframe which is used to save the results in a csv.
-    From the config data identify which parameters have varied over experiments and  create a row for each of them.
-    :param config_data: original config data loaded from file which contains each value to experiment over
+    Determine which variables have changed over multiple experiments, if any, by comparing each config dict.
+    :param config_data:
     :return:
     """
-    # first determine which variables have changed over multiple experiments, if any, by comparing each config dict
-        # e.g. trials and num_voters
     multi_value_params, single_value_params = config._flatten_multiparam_dict(config_data)
     if len(multi_value_params) > 0:
         import itertools
@@ -41,20 +38,64 @@ def dataframe_from_experiments(experiments, config_data):
     else:
         # if each param has only a single value add some placeholder values to get one combo
         param_names = [("experiment", "trials")]
-        param_combos = [(config_data["experiment"]["trials"], )]
+        param_combos = [(config_data["experiment"]["trials"],)]
 
     param_combos.sort()
+    return param_names, param_combos
+
+
+def _make_param_value_rows(param_names, param_combos):
+    """
+    Create a row for each combination of varied param values across experiments.
+    :param param_names:
+    :param param_combos:
+    :return:
+    """
+    param_value_rows = []
+    for i, param_name in enumerate(param_names):  # each (section, param name) tuple that was changed
+        row = [param_name]
+        for param_values in param_combos:  # should be tuples with all combinations of param values
+            row.append(param_values[i])
+        param_value_rows.append(row)
+    return param_value_rows
+
+
+def dataframe_from_experiments(experiments, config_data, exp_name):
+    """
+    From a list of experiments and the config data create a Dataframe which is used to save the results in a csv.
+    From the config data identify which parameters have varied over experiments and  create a row for each of them.
+    :param experiments:
+    :param config_data: original config data loaded from file which contains each value to experiment over
+    :param exp_name: None if first time calling this. Subsequently, the name of the ongoing results file.
+    :return:
+    """
+    # # first determine which variables have changed over multiple experiments, if any, by comparing each config dict
+    #     # e.g. trials and num_voters
+    # multi_value_params, single_value_params = config._flatten_multiparam_dict(config_data)
+    # if len(multi_value_params) > 0:
+    #     import itertools
+    #     param_names, values = zip(*multi_value_params.items())
+    #     param_combos = [v for v in itertools.product(*values)]
+    # else:
+    #     # if each param has only a single value add some placeholder values to get one combo
+    #     param_names = [("experiment", "trials")]
+    #     param_combos = [(config_data["experiment"]["trials"], )]
+    #
+    # param_combos.sort()
+    param_names, param_combos = _find_changed_parameters(config_data)
 
     # want list of changed variables: [trials, num_voters] and pairs of values: [(2, 10), (3, 10), (2, 100), (3, 100)]
 
-    # add row for each combination of varied param values
-    param_value_rows = []
-    for i, param_name in enumerate(param_names):    # each (section, param name) tuple that was changed
-        row = [param_name]
-        for param_values in param_combos:   # should be tuples with all combinations of param values
-            row.append(param_values[i])
-        param_value_rows.append(row)
+    # # add row for each combination of varied param values
+    # param_value_rows = []
+    # for i, param_name in enumerate(param_names):    # each (section, param name) tuple that was changed
+    #     row = [param_name]
+    #     for param_values in param_combos:   # should be tuples with all combinations of param values
+    #         row.append(param_values[i])
+    #     param_value_rows.append(row)
+    param_value_rows = _make_param_value_rows(param_names, param_combos)
 
+    # get results from each completed experiment
     ex_results_dict = dict()
     for ex in experiments:
         ex_results = Experiment.experiment_results_dict(config_data, ex)
@@ -62,6 +103,7 @@ def dataframe_from_experiments(experiments, config_data):
         ex_results_dict[ex_key] = ex_results
 
     # add row of results for each voting method calculated
+    # Assume that each experiment uses the same set of voting methods (?)
     result_cols = []
     param_name_col = list(list(ex_results_dict.values())[0].keys())
     result_cols.append(param_name_col)
@@ -101,15 +143,16 @@ def dataframe_from_experiments(experiments, config_data):
     result_rows = list(map(list, zip(*result_cols)))
 
     # from param_names create a good name for the resulting csv
-    ex_name = config_data["experiment"]["experiment_name"]
-    changed_params = [name_tuple[1] for name_tuple in param_names]
-    param_part = "-".join(changed_params)
-    unique_part = datetime.now().strftime("%Y-%m-%d_%H-%M-%S-%f")
-    filename = f"experiment-{unique_part}-{param_part}-name={ex_name}"
+    if exp_name is None:
+        exp_name = config_data["experiment"]["experiment_name"]
+        changed_params = [name_tuple[1] for name_tuple in param_names]
+        param_part = "-".join(changed_params)
+        unique_part = datetime.now().strftime("%Y-%m-%d_%H-%M-%S-%f")
+        exp_name = f"experiment-{unique_part}-{param_part}-name={exp_name}"
 
-    all_rows = param_value_rows + result_rows + [[ex_name]]
+    all_rows = param_value_rows + result_rows + [[config_data["experiment"]["experiment_name"]]]
     df = pd.DataFrame(data=all_rows, index=None)
-    df.name = filename
+    df.name = exp_name
 
     return df
 
