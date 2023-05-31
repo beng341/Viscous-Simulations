@@ -9,3 +9,6 @@ results/*
 
 # ignore cached cython items
 utils/__pycache__/*
+
+#Ignore the log files, from running the scripts
+*.log
