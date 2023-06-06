@@ -7,7 +7,7 @@ calculate_liquid_prob = True
 calculate_sortition_prob = False
 
 [output]
-output_path = "viscosity/results/greedy-vs-coolingh"
+output_path = "viscosity/results/greedy-vs-cooling"
 direct_acc = False
 liquid_acc = True
 annealing_acc = True
