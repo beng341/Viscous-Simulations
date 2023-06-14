@@ -60,6 +60,7 @@ def _output_config(config):
     results["competency_variance"] = ast.literal_eval(config.get("output", "competency_variance", fallback="False"))
     results["cpu_time_ms"] = ast.literal_eval(config.get("output", "cpu_time_ms", fallback="False"))
     results["chain_length"] = ast.literal_eval(config.get("output", "chain_length", fallback="False"))
+    results["delegation_cost"] = ast.literal_eval(config.get("output", "delegation_cost", fallback="True"))
 
     return results
 

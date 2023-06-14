@@ -141,12 +141,8 @@ class Experiment:
                 avg_chain = avg_chain / self.num_voters
                 self.avg_chain = avg_chain
 
-
             self.elections.append(el)
             self.results.append(trial_results)
-
-
-
 
             yield trial_results
 
@@ -243,8 +239,13 @@ def experiment_results_dict(config_data, experiment):
         times = [ex.cpu_time for ex in experiment]
         results["cpu_time_ms"] = int(np.mean(times))
     if "chain_length" in config_data["output"] and config_data["output"]["chain_length"]:
-
         results["avg_chain"] = np.mean([ex.avg_chain for ex in experiment])
+    if "delegation_cost" in config_data["output"] and config_data["output"]["delegation_cost"]:
+        all_delegation_costs = []
+        for ex in experiment:
+            all_delegation_costs += [el.total_delegation_cost for el in ex.elections]
+        results["delegation_cost"] = np.mean(all_delegation_costs)
+        results["delegation_cost_std"] = np.std(all_delegation_costs)
 
     return results
 

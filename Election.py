@@ -8,8 +8,6 @@ from utils import network_utils as nu
 import math
 
 
-
-
 class Election:
 
     def __init__(self, n, viscosity=1.0, num_samples=1000):
@@ -20,6 +18,7 @@ class Election:
         self.competencies = []
         self.competencies_is_set = False
         self.delegations = forest(n, network=self.network, viscosity=viscosity)
+        self.total_delegation_cost = 0
         self.viscosity = viscosity
         self.delegations_is_set = False
         self.guru_chance = 1
@@ -97,6 +96,7 @@ class Election:
 
         self.delegations = forest(self.n, network=self.network, viscosity=self.viscosity)
         self.delegations_is_set = False
+        self.total_delegation_cost = 0
 
     def set_delegations(self, guru_chance, mechanism, args=[]):
         """
@@ -109,6 +109,8 @@ class Election:
         self.delegations_is_set = True
         self.guru_chance = guru_chance
 
+        self.total_delegation_cost = 0
+
         if isinstance(mechanism, list):
             raise NotImplementedError("Still need to implement functionality for custom pre-decided delegations.")
         elif isinstance(mechanism, str):
@@ -117,28 +119,30 @@ class Election:
                 if random.random() < self.guru_chance:
                     # this voter will "choose" to act as a guru
                     continue
-
+                cost = 0
                 if mechanism == "random":
                     # find random neighbour to delegate to, or try all neighbours and find they all lead to a cycle
-                    self._delegate_random(i)
+                    cost = self._delegate_random(i)
 
                 if mechanism == "max":
                     # delegate to most accurate neighbour that won't cause a cycle, including yourself as an option
-                    self._delegate_max(i)
+                    cost = self._delegate_max(i)
 
                 if mechanism == "random_better":
                     # delegate to a randomly chosen neighbour that is more competent than yourself
-                    self._delegate_random_better(i)
+                    cost = self._delegate_random_better(i)
 
                 if mechanism == "proportional_better":
                     # delegate to a more competent neighbour with probability proportional to how much better they are
-                    self._delegate_proportional_better(i)
+                    cost = self._delegate_proportional_better(i)
+
+                self.total_delegation_cost += cost
 
     def _delegate_random(self, v):
         """
         Find a random neighbour to delegate to, or try all and find they all lead to a cycle
         :param v: The voter that has been chosen to do a delegation.
-        :return:
+        :return: Cost. Since we have no comparisons, I guess cost is 0? Feels a bit wrong...
         """
 
         neighbours = list(self.network.neighbors(v))
@@ -146,12 +150,14 @@ class Election:
         for j in neighbours:
             if self.delegations.add_delegation(v, j):
                 break
+        return 0
 
     def _delegate_max(self, v):
         """
-        Delegate to most accurate neighbour that won't cause a cycle, including yourself as an option
+        Delegate to most accurate neighbour that won't cause a cycle, including yourself as an option.
+        To run this, a voter must compare all neighbours once for a cost of |neighbours| comparisons total.
         :param v: The voter that has been chosen to do a delegation.
-        :return:
+        :return: Cost - number of pairwise comparisons that must happen to learn all competencies.
         """
 
         neighbour_acc_pairs = [(self.competencies[n], n) for n in list(self.network.neighbors(v))]
@@ -161,32 +167,46 @@ class Election:
         for (c, j) in neighbour_acc_pairs:
             if self.delegations.add_delegation(v, j):
                 break
+        return len(neighbour_acc_pairs)
 
     def _delegate_random_better(self, v):
         """
-        Delegate to a randomly chosen neighbour that is more competent than yourself
+        Delegate to a randomly chosen neighbour that is more competent than yourself.
+        To run this, iterate through random neighbours until finding one that is more competent and can accept your
+        delegation. Cost is number of neighbours you must compare with before success.
         :param v: The voter that has been chosen to do a delegation.
         :return:
         """
 
         my_competency = self.competencies[v]
+        cost = 0
 
-        better_neighbours = [(self.competencies[n], n) for n in list(self.network.neighbors(v))]
-        better_neighbours = list(filter(lambda c: c[0] > my_competency, better_neighbours))
-
-        if len(better_neighbours) > 0:
-            random.shuffle(better_neighbours)
-            for comp, j in better_neighbours:
-                if self.delegations.add_delegation(v, j):
+        neighbour_acc_pairs = [(self.competencies[n], n) for n in list(self.network.neighbors(v))]
+        random.shuffle(neighbour_acc_pairs)
+        for neighbour_comp, neighbour_idx in neighbour_acc_pairs:
+            cost += 1
+            if neighbour_comp > my_competency:
+                if self.delegations.add_delegation(v, neighbour_idx):
                     break
+        return cost
+
+        # # old implementation, before counting cost
+        # better_neighbours = [(self.competencies[n], n) for n in list(self.network.neighbors(v))]
+        # better_neighbours = list(filter(lambda c: c[0] > my_competency, better_neighbours))
+        #
+        # if len(better_neighbours) > 0:
+        #     random.shuffle(better_neighbours)
+        #     for comp, j in better_neighbours:
+        #         if self.delegations.add_delegation(v, j):
+        #             break
 
     def _delegate_proportional_better(self, v):
         """
         Delegate to a more competent neighbour with probability proportional to how much better they are
         :param v:
-        :return: The voter that has been chosen to do a delegation.
+        :return: Cost - number of pairwise comparisons required to implement this mechanism
         """
-        pass
+        return 0
 
     def prob_liquid(self):
         """

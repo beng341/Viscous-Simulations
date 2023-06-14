@@ -18,10 +18,12 @@ calculate_sortition_prob = False
 output_path = "results"
 direct_acc = True
 liquid_acc = True
-annealing_acc = True
+annealing_acc = False
 sortition_acc = False
 num_gurus = True
 cpu_time_ms = True
+chain_length = True
+delegation_cost = True
 
 [election]
 # ER takes n and p as args but n is defined with num_voters
@@ -34,7 +36,7 @@ competencies_dist = "uniform"
 competencies_args = (0.3, 0.6)
 
 [liquid]
-delegation_mech = "random_better"
+delegation_mech = ["random_better", "max", "random"]
 delegation_args = ()
 guru_chance = 0.4
 viscosity = 0.9
@@ -48,8 +50,10 @@ sortition_amount = 0.25
 sortition_method = "continuous"
 
 [annealing]
-use_annealing = True
-annealing_iterations = [50, 500, 5000, 10000]
-annealing_strategy = ["greedy", "cooling"]
+use_annealing = False
+annealing_strategy = "greedy"
+annealing_iterations = 50
+#annealing_iterations = [50, 500, 5000, 10000]
+#annealing_strategy = ["greedy", "cooling"]
 score_metric = "group accuracy"
 allow_guru_changes = False
