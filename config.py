@@ -51,7 +51,7 @@ def _output_config(config):
     :return:
     """
     results = dict()
-    # results["output_path"] = ast.literal_eval(config.get("output", "output_path", fallback="results"))
+    results["output_path"] = ast.literal_eval(config.get("output", "output_path", fallback="results"))
     results["direct_acc"] = ast.literal_eval(config.get("output", "direct_acc", fallback="False"))
     results["liquid_acc"] = ast.literal_eval(config.get("output", "liquid_acc", fallback="False"))
     results["sortition_acc"] = ast.literal_eval(config.get("output", "sortition_acc", fallback="False"))
@@ -61,6 +61,8 @@ def _output_config(config):
     results["cpu_time_ms"] = ast.literal_eval(config.get("output", "cpu_time_ms", fallback="False"))
     results["chain_length"] = ast.literal_eval(config.get("output", "chain_length", fallback="False"))
     results["delegation_cost"] = ast.literal_eval(config.get("output", "delegation_cost", fallback="True"))
+    results["max_guru_weight"] = ast.literal_eval(config.get("output", "max_guru_weight", fallback="True"))
+    results["individual_details"] = ast.literal_eval(config.get("output", "individual_details", fallback="True"))
 
     return results
 

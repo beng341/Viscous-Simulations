@@ -60,6 +60,55 @@ def _make_param_value_rows(param_names, param_combos):
     return param_value_rows
 
 
+def save_detailed_results(experiments, config_data, exp_name):
+    """
+    Output a file for each experiment listing details of each guru and other statistics too fine-grained for the
+    more general experiment results file.
+    :param experiments:
+    :param config_data:
+    :param exp_name:
+    :return:
+    """
+    print(f"exp_name: {exp_name}")
+
+    param_names, param_combos = _find_changed_parameters(config_data)
+    if not isinstance(experiments, list):
+        experiments = [experiments]
+
+    out_folder = config_data["output"]["output_path"]
+    path = os.path.join(os.getcwd(), f"{out_folder}", exp_name, "detailed_results")
+    if not os.path.exists(path):
+        os.makedirs(path, exist_ok=True)
+
+    for ex_idx, ex in enumerate(experiments):
+        # collect the information that will be output
+        unique_values = dict()
+        for param_name in param_names:
+            unique_values[param_name[1]] = ex.config_data[param_name[0]][param_name[1]]
+        changed_params = [f"{k}={v}" for k, v in unique_values.items()]
+        unique_string = "-".join(changed_params)
+
+        results_data = {"Guru Accuracies": [], "Guru Weights": []}
+
+        # Collect information from each individual election within each experiment
+        for el in ex.elections:
+            accs = el.competencies
+            guru_accs = el.delegations.get_guru_accuracies(all_accuracies=accs)
+            guru_acc_pairs = [(idx, round(comp, 3)) for idx, comp in guru_accs.items()]
+            results_data["Guru Accuracies"].append(guru_acc_pairs)
+
+            guru_weights = el.delegations.get_guru_weights()
+            guru_weight_pairs = [(idx, round(weight, 3)) for idx, weight in guru_weights.items()]
+            results_data["Guru Weights"].append(guru_weight_pairs)
+
+        # Output a single file for each Experiment that was run
+        df = pd.DataFrame.from_dict(results_data)
+        filename = f"detailed_results-{unique_string}"
+        if len(experiments) > 1:
+            filename += f"{ex_idx} of {len(experiments)}"
+
+        df.to_csv(path + f"/{filename}.csv", index=False)
+
 def dataframe_from_experiments(experiments, config_data, exp_name):
     """
     From a list of experiments and the config data create a Dataframe which is used to save the results in a csv.
@@ -75,7 +124,7 @@ def dataframe_from_experiments(experiments, config_data, exp_name):
     # if len(multi_value_params) > 0:
     #     import itertools
     #     param_names, values = zip(*multi_value_params.items())
-    #     param_combos = [v for v in itertools.product(*values)]
+    #     param_combos = [voter for voter in itertools.product(*values)]
     # else:
     #     # if each param has only a single value add some placeholder values to get one combo
     #     param_names = [("experiment", "trials")]
@@ -173,7 +222,6 @@ def save_experiments(configparser, df, save_df_csv=True, save_config_parser=True
     path = os.path.join(os.getcwd(), f"{out_folder}")
     if not os.path.exists(path):
         os.makedirs(path, exist_ok=True)
-
 
     # make folder to contain the result_accuracy csv and generating config file
     path = os.path.join(os.getcwd(), f"{out_folder}/{ex_name}")

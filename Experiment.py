@@ -240,12 +240,17 @@ def experiment_results_dict(config_data, experiment):
         results["cpu_time_ms"] = int(np.mean(times))
     if "chain_length" in config_data["output"] and config_data["output"]["chain_length"]:
         results["avg_chain"] = np.mean([ex.avg_chain for ex in experiment])
+    if "max_guru_weight" in config_data["output"] and config_data["output"]["max_guru_weight"]:
+        weights = [[list(el.delegations.get_guru_weights().values()) for el in ex.elections] for ex in experiment][0]
+        max_weights = [max(ws) for ws in weights]
+        results["max_guru_weight"] = round(np.mean(max_weights), 4)
+        results["max_guru_weight_std"] = round(np.std(max_weights), 4)
     if "delegation_cost" in config_data["output"] and config_data["output"]["delegation_cost"]:
         all_delegation_costs = []
         for ex in experiment:
             all_delegation_costs += [el.total_delegation_cost for el in ex.elections]
         results["delegation_cost"] = np.mean(all_delegation_costs)
-        results["delegation_cost_std"] = np.std(all_delegation_costs)
+        results["delegation_cost_std"] = round(np.std(all_delegation_costs), 4)
 
     return results
 
@@ -437,6 +442,9 @@ if __name__ == "__main__":
             df = fu.dataframe_from_experiments(complete_experiments, param_dict, exp_name)
             fu.save_experiments(all_configparsers[idx], df, save_df_csv=True, save_config_parser=True)
             exp_name = df.name
+
+            if param_dict["output"]["individual_details"]:
+                fu.save_detailed_results(ex, param_dict, exp_name)
 
     fu.save_configparser(configparser, df)
 

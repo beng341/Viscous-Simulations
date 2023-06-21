@@ -4,6 +4,8 @@ import itertools as it
 import random
 from delegationForest import forest
 import scipy.stats as sts
+
+import delegation_utils as du
 from utils import network_utils as nu
 import math
 
@@ -58,7 +60,6 @@ class Election:
             if dist == "uniform":
                 self.competencies = np.random.uniform(low=args[0], high=args[1], size=self.n).tolist()
             if dist == "gaussian":
-
                 lower = args[0]
                 upper = args[1]
                 mu = args[2]
@@ -116,97 +117,60 @@ class Election:
         elif isinstance(mechanism, str):
 
             for i in range(self.n):
-                if random.random() < self.guru_chance:
-                    # this voter will "choose" to act as a guru
+                if not du.should_delegate(voter=i,
+                                          mechanism=mechanism,
+                                          guru_chance=guru_chance,
+                                          competencies=self.competencies,
+                                          args=args):
                     continue
                 cost = 0
                 if mechanism == "random":
                     # find random neighbour to delegate to, or try all neighbours and find they all lead to a cycle
-                    cost = self._delegate_random(i)
+                    cost = du.delegate_random(voter=i,
+                                              network=self.network,
+                                              competencies=self.competencies,
+                                              delegations=self.delegations,
+                                              args=args)
 
                 if mechanism == "max":
                     # delegate to most accurate neighbour that won't cause a cycle, including yourself as an option
-                    cost = self._delegate_max(i)
+                    cost = du.delegate_max(voter=i,
+                                           network=self.network,
+                                           competencies=self.competencies,
+                                           delegations=self.delegations,
+                                           args=args)
 
                 if mechanism == "random_better":
                     # delegate to a randomly chosen neighbour that is more competent than yourself
-                    cost = self._delegate_random_better(i)
+                    cost = du.delegate_random_better(voter=i,
+                                                     network=self.network,
+                                                     competencies=self.competencies,
+                                                     delegations=self.delegations,
+                                                     args=args)
 
                 if mechanism == "proportional_better":
                     # delegate to a more competent neighbour with probability proportional to how much better they are
-                    cost = self._delegate_proportional_better(i)
+                    cost = du.delegate_proportional_better(voter=i,
+                                                           network=self.network,
+                                                           competencies=self.competencies,
+                                                           delegations=self.delegations,
+                                                           args=args)
+
+                if mechanism == "confidence_based":
+                    cost = du.delegate_confidence_based(voter=i,
+                                                        network=self.network,
+                                                        competencies=self.competencies,
+                                                        delegations=self.delegations,
+                                                        args=args)
+
+                if mechanism == "continuous":
+                    cost = du.delegate_continuous(voter=i,
+                                                  network=self.network,
+                                                  competencies=self.competencies,
+                                                  delegations=self.delegations,
+                                                  args=args)
 
                 self.total_delegation_cost += cost
-
-    def _delegate_random(self, v):
-        """
-        Find a random neighbour to delegate to, or try all and find they all lead to a cycle
-        :param v: The voter that has been chosen to do a delegation.
-        :return: Cost. Since we have no comparisons, I guess cost is 0? Feels a bit wrong...
-        """
-
-        neighbours = list(self.network.neighbors(v))
-        random.shuffle(neighbours)
-        for j in neighbours:
-            if self.delegations.add_delegation(v, j):
-                break
-        return 0
-
-    def _delegate_max(self, v):
-        """
-        Delegate to most accurate neighbour that won't cause a cycle, including yourself as an option.
-        To run this, a voter must compare all neighbours once for a cost of |neighbours| comparisons total.
-        :param v: The voter that has been chosen to do a delegation.
-        :return: Cost - number of pairwise comparisons that must happen to learn all competencies.
-        """
-
-        neighbour_acc_pairs = [(self.competencies[n], n) for n in list(self.network.neighbors(v))]
-        neighbour_acc_pairs.append((self.competencies[v], v))
-        neighbour_acc_pairs.sort(key=lambda x: x[0], reverse=True)   # sort from most to least accurate
-
-        for (c, j) in neighbour_acc_pairs:
-            if self.delegations.add_delegation(v, j):
-                break
-        return len(neighbour_acc_pairs)
-
-    def _delegate_random_better(self, v):
-        """
-        Delegate to a randomly chosen neighbour that is more competent than yourself.
-        To run this, iterate through random neighbours until finding one that is more competent and can accept your
-        delegation. Cost is number of neighbours you must compare with before success.
-        :param v: The voter that has been chosen to do a delegation.
-        :return:
-        """
-
-        my_competency = self.competencies[v]
-        cost = 0
-
-        neighbour_acc_pairs = [(self.competencies[n], n) for n in list(self.network.neighbors(v))]
-        random.shuffle(neighbour_acc_pairs)
-        for neighbour_comp, neighbour_idx in neighbour_acc_pairs:
-            cost += 1
-            if neighbour_comp > my_competency:
-                if self.delegations.add_delegation(v, neighbour_idx):
-                    break
-        return cost
-
-        # # old implementation, before counting cost
-        # better_neighbours = [(self.competencies[n], n) for n in list(self.network.neighbors(v))]
-        # better_neighbours = list(filter(lambda c: c[0] > my_competency, better_neighbours))
-        #
-        # if len(better_neighbours) > 0:
-        #     random.shuffle(better_neighbours)
-        #     for comp, j in better_neighbours:
-        #         if self.delegations.add_delegation(v, j):
-        #             break
-
-    def _delegate_proportional_better(self, v):
-        """
-        Delegate to a more competent neighbour with probability proportional to how much better they are
-        :param v:
-        :return: Cost - number of pairwise comparisons required to implement this mechanism
-        """
-        return 0
 
     def prob_liquid(self):
         """
@@ -236,7 +200,7 @@ class Election:
         """
         assert self.network_is_set and self.competencies_is_set and self.delegations_is_set
         SMALL = 15
-        if self.n < SMALL:     # could move this threshold to a parameter in the configuration file
+        if self.n < SMALL:  # could move this threshold to a parameter in the configuration file
             return self.prob_direct_exact()
         else:
             return self.prob_correct_approximate(self.competencies)
@@ -253,11 +217,12 @@ class Election:
         success_chance = 0
         voter_indices = list(range(self.n))
 
-        majority_threshold = self.n - self.n//2
-        for num_correct in range(majority_threshold, self.n+1):
+        majority_threshold = self.n - self.n // 2
+        for num_correct in range(majority_threshold, self.n + 1):
             for majority_members in it.combinations(voter_indices, num_correct):
-
-                marginal_chance = np.prod([self.competencies[i] if i in majority_members else 1-self.competencies[i] for i in voter_indices])
+                marginal_chance = np.prod(
+                    [self.competencies[i] if i in majority_members else 1 - self.competencies[i] for i in
+                     voter_indices])
                 success_chance += marginal_chance
 
         return success_chance
@@ -282,7 +247,7 @@ class Election:
             if sum(correct_weight) >= majority_threshold:
                 num_correct += 1
 
-        success_chance = num_correct/self.num_samples
+        success_chance = num_correct / self.num_samples
         return success_chance
 
     def prob_sortition(self, sortition_args, sortition_amount, sortition_method):
@@ -312,7 +277,7 @@ class Election:
 
         elif sortition_method == "weighted random":
             voter_competencies = random.sample(self.competencies, k=num_voters)
-            weights = [math.log2(p/(1-p)) for p in voter_competencies]
+            weights = [math.log2(p / (1 - p)) for p in voter_competencies]
             weights = [float(i) / sum(weights) for i in weights]
 
         elif sortition_method == "most accurate":
@@ -331,7 +296,6 @@ class Election:
             # 1. sort voters by competency
             all_competencies = sorted(self.competencies, reverse=True)
 
-
             # 2. From most to least competent, swap idx with a random index greater than idx with probability q
             # for i in range(len(all_competencies)):
             # since we are only swapping with voters less accurate (further in list) we can stop after giving first
@@ -343,7 +307,7 @@ class Election:
                 # so there is a q% chance of swapping with a less accurate voter
                 # so higher q means approaching a uniformly random set of voters
                 if random.random() < q:
-                    j = random.randint(i+1, len(all_competencies)-1)
+                    j = random.randint(i + 1, len(all_competencies) - 1)
 
                     swap_value = all_competencies[i]
                     all_competencies[i] = all_competencies[j]
@@ -358,8 +322,6 @@ class Election:
             raise ValueError(f"Passed {sortition_method} as sortition_method which is not a supported value.")
 
         return self.prob_correct_approximate(voter_competencies, weights)
-
-
 
 # if __name__ == "__main__":
 #     e = Election(n=15, num_samples=1000)

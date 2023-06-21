@@ -8,7 +8,7 @@
 
 [experiment]
 experiment_name = "viscous_experiment-ER-uniform"
-trials = 3
+trials = 10
 num_voters = 50
 calculate_direct_prob = True
 calculate_liquid_prob = True
@@ -24,22 +24,24 @@ num_gurus = True
 cpu_time_ms = True
 chain_length = True
 delegation_cost = True
+max_guru_weight = True
+individual_details = True
 
 [election]
 # ER takes n and p as args but n is defined with num_voters
 # so only give p as an arg, n is added in the code.
 # But it must still be given as a tuple, rather than a single value.
 network_type = "ER"
-network_args = (0.2, )
+network_args = (0.4, )
 network_path = "data/email-Eu-core.txt"
 competencies_dist = "uniform"
-competencies_args = (0.3, 0.6)
+competencies_args = (0.3, 0.7)
 
 [liquid]
-delegation_mech = ["random_better", "max", "random"]
+delegation_mech = ["random_better", "max", "random", "continuous", "confidence_based"]
 delegation_args = ()
-guru_chance = 0.4
-viscosity = 0.9
+guru_chance = 0.2
+viscosity = 1
 
 [direct]
 num_samples = 10000
