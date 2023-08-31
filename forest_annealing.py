@@ -309,7 +309,7 @@ def run_annealing_experiment():
         el.set_network(nx.complete_graph(num_voters))
         el.set_network(network_type=network_type, args=network_args)
         el.set_competencies(competency_dist, competency_args)
-        # el.set_delegations(self.guru_chance, self.delegation_mech, self.delegation_args)
+        # EL.set_delegations(self.guru_chance, self.delegation_mech, self.delegation_args)
 
         # 1.1 (optional) Run some delegation mode initially
         # TODO: Do random delegations here
@@ -402,14 +402,14 @@ if __name__ == "__main__":
     #
     # # exit()
     #
-    # el = Election(num_voters, num_samples=1000)
+    # EL = Election(num_voters, num_samples=1000)
     # trial_results = []
     #
-    # el.set_network(nx.complete_graph(num_voters))
-    # el.set_competencies(competencies)
-    # # el.set_delegations(self.guru_chance, self.delegation_mech, self.delegation_args)
+    # EL.set_network(nx.complete_graph(num_voters))
+    # EL.set_competencies(competencies)
+    # # EL.set_delegations(self.guru_chance, self.delegation_mech, self.delegation_args)
     #
-    # fa = ForestAnnealing(f, el, iters=10000, verbose=False)
+    # fa = ForestAnnealing(f, EL, iters=10000, verbose=False)
     #
     # take_step = fa.StepFunc(fa)
     # x0 = f.get_delegation_list()
@@ -422,7 +422,7 @@ if __name__ == "__main__":
     # # ret = basinhopping(func, x0=[1.], niter=1000, callback=fa.callback_func())
     # print(f"Global min: x = {ret.x} at f(x) = {1-ret.fun} found in {ret.nit} iterations")
     # # print(f"Final delegations: {fa.forest.get_delegation_list()}")
-    # # print(f"Final accuracy: {fa.forest.accuracy_of_forest(el.competencies)}")
+    # # print(f"Final accuracy: {fa.forest.accuracy_of_forest(EL.competencies)}")
 
 
 

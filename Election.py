@@ -81,6 +81,40 @@ class Election:
 
         self.competencies_is_set = True
 
+    def place_competencies(self, placement_method):
+        """
+        Re-arrange existing voter competencies on existing network to align with the given placement method. Default
+        method is to place uniformly at random (in which case this method will shuffle them), otherwise may place
+        based on things like network topology.
+        :param placement_method:
+        :return:
+        """
+        if placement_method == "random":
+            # shuffle competences from existing network
+            # we only assume they are connected network so can simply shuffle existing competence list
+            random.shuffle(self.competencies)
+        elif placement_method == "inverse_degree":
+            degrees = [(node, val) for (node, val) in self.network.degree()]
+            sorted_competences = sorted(self.competencies, reverse=True)
+            sorted_degrees = sorted(degrees, key=lambda x: x[1])
+            new_competence_order = list(zip(sorted_degrees, sorted_competences))
+
+            new_competencies = sorted(new_competence_order, key=lambda x: x[0][0])
+            new_competencies = [nc[1] for nc in new_competencies]
+            self.competencies = new_competencies
+        elif placement_method == "degree":
+            degrees = [(node, val) for (node, val) in self.network.degree()]
+            sorted_competences = sorted(self.competencies)
+            sorted_degrees = sorted(degrees, key=lambda x: x[1])
+            new_competence_order = list(zip(sorted_degrees, sorted_competences))
+
+            new_competencies = sorted(new_competence_order, key=lambda x: x[0][0])
+            new_competencies = [nc[1] for nc in new_competencies]
+            self.competencies = new_competencies
+            print(list(zip(self.competencies, degrees)))
+        # degrees = [(node, val) for (node, val) in self.network.degree()]
+        # print(degrees)
+
     def reset_election(self):
         """
         Reset all parameters in order to start a new trial of an election.
@@ -169,6 +203,12 @@ class Election:
                                                   competencies=self.competencies,
                                                   delegations=self.delegations,
                                                   args=args)
+                if mechanism == "degree_based":
+                    cost = du.delegate_degree(voter=i,
+                                              network=self.network,
+                                              competencies=self.competencies,
+                                              delegations=self.delegations,
+                                              args=args)
 
                 self.total_delegation_cost += cost
 

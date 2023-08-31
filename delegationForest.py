@@ -30,6 +30,8 @@ class forest:
         :param j:
         :return: True or False depending on whether the delegation was made successfully
         """
+        neighbours = list(self.voter_network.neighbors(i))
+        h = hash(self.voter_network)
         if j not in self.voter_network.neighbors(i):
             # cannot have i delegate to j unless j is a neighbour of i
             return False
@@ -298,3 +300,20 @@ class forest:
 
         return new_accuracies
 
+
+def forest_from_delegations(delegations, viscosity=1.0):
+    """
+    Create a forest given only delegations. Uses a complete network underlying it so be careful creating it with
+    a massive number of voters.
+    :param delegations:
+    :param viscosity:
+    :return:
+    """
+    df = forest(n=len(delegations), network=nx.complete_graph(len(delegations)), viscosity=viscosity)
+    for idx, recipient in enumerate(delegations):
+        if idx == recipient:
+            continue
+        if not df.add_delegation(idx, recipient):
+            print("Delegations cannot be used to create a forest. Check their validity.")
+            return None
+    return df

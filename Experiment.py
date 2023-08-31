@@ -25,6 +25,7 @@ class Experiment:
 
         self.competencies_dist = None
         self.competencies_args = None
+        self.competence_placement = None
 
         self.delegation_mech = None
         self.delegation_args = None
@@ -67,6 +68,7 @@ class Experiment:
             el.set_network(self.network_type, self.network_args)
             el.delegations.voter_network = el.network
             el.set_competencies(self.competencies_dist, self.competencies_args)
+            el.place_competencies(self.competence_placement)
             if self.calculate_liquid_prob:
                 el.set_delegations(self.guru_chance, self.delegation_mech, self.delegation_args)
 
@@ -91,8 +93,8 @@ class Experiment:
 
             # if self.use_annealing:
             #     print("Beginning annealing")
-            #     fa = ForestAnnealing(f=el.delegations,
-            #                          election=el,
+            #     fa = ForestAnnealing(f=EL.delegations,
+            #                          election=EL,
             #                          iters=self.config_data["annealing"]["iterations"],
             #                          metric=self.config_data["annealing"]["score_metric"],
             #                          guru_changes=self.config_data["annealing"]["allow_guru_changes"])
@@ -232,7 +234,7 @@ def experiment_results_dict(config_data, experiment):
 
     if "competency_variance" in config_data["output"] and config_data["output"]["competency_variance"]:
         all_competency_variances = [[np.var(el.competencies) for el in ex.elections] for ex in experiment]
-        # all_guru_counts = [[len(el.delegations.get_gurus()) for el in ex.elections] for ex in experiment]
+        # all_guru_counts = [[len(EL.delegations.get_gurus()) for EL in ex.elections] for ex in experiment]
         results["competency_variance"] = np.mean(all_competency_variances)
 
     if "cpu_time_ms" in config_data["output"] and config_data["output"]["cpu_time_ms"]:
@@ -280,6 +282,7 @@ def single_experiment_from_config(param_dict):
 
     ex.competencies_dist = param_dict["election"]["competencies_dist"]
     ex.competencies_args = param_dict["election"]["competencies_args"]
+    ex.competence_placement = param_dict["election"]["competence_placement"]
 
     ex.delegation_mech = param_dict["liquid"]["delegation_mech"]
     ex.delegation_args = param_dict["liquid"]["delegation_args"]
@@ -375,8 +378,8 @@ if __name__ == "__main__":
         monitor = mm.MemoryMonitorThread(sleep_interval=sleep_interval)
         monitor.start()
 
-    config_path = os.getcwd() + "/config_examples/er_config.txt"
-    # config_path = os.getcwd() + "/experiments/viscosity/viscous_experiment-er-gaussian.txt"
+    # config_path = os.getcwd() + "/config_examples/er_config.txt"
+    config_path = os.getcwd() + "/config_examples/competence_placement.txt"
     # config_path = os.getcwd() + "/experiments/viscosity/viscous_experiment-er-uniform.txt"
     # config_path = os.getcwd() + "/experiments/chain_length/chain_length_gaussian.ini"
 

@@ -612,6 +612,378 @@ def plot_network_properties_and_accuracy(network_statistics_df, df_network_idx_p
     return all_x_s, all_y_s
 
 
+def plot_viscous_delegation_mechanism_accuracy_competence_placement():
+    """
+    Plot accuracy of multiple delegation mechanisms, each mechanism as one series.
+    x-axis is viscosity
+    y-axis is accuracy
+    I'm making this for data that has three different network types so make three subplots. Can adjust if reusing later.
+    :return:
+    """
+    # (x, y) - x indicates row in axs grid
+    fig, axs = plt.subplots(nrows=3, ncols=3, figsize=(12, 6))
+
+    # Despite name, this uses exponential competence
+    path = "results/experiment-2023-08-23_15-48-24-729388-network_args-delegation_mech-viscosity-name=viscous_experiment-ER-uniform/experiment-2023-08-23_15-48-24-729388-network_args-delegation_mech-viscosity-name=viscous_experiment-ER-uniform.csv"
+    df = load_results_dataframe(path)
+
+    plt.sca(axs[0, 0])
+    plt.ylim((0, 1))
+    # draw three series - one for each degree based delegation mechanism
+    plot_from_multiple_experiment_variables(df,
+                                            row_indices_to_filter=[0, 1],  # should point to rows forming the unique combinations that match with a series
+                                            series_indices_to_add=[5],  # row where the data being plotted is stored
+                                            row_labels=["ER p=0.1", "ER p=0.3", "ER p=0.5"],    # label for legend only
+                                            x_range_row=2,    # values that go on the x axis (one int)
+                                            col_values_to_include={1: ["degree_based"]},   # row_idx: row_value for what columns to include
+                                            show_plot=False,
+                                            use_std=False)
+
+    plt.sca(axs[1, 0])
+    plt.ylim((0, 1))
+    # draw three series - one for each max delegation mechanism
+    plot_from_multiple_experiment_variables(df,
+                                            row_indices_to_filter=[0, 1],  # should point to delegation mechs and possible another row
+                                            series_indices_to_add=[5],  # replace with row containing liquid accuracy
+                                            row_labels=["max p=0.1", "max p=0.3", "max p=0.5"],    # label for legend only
+                                            x_range_row=2,    # point at viscosity
+                                            col_values_to_include={1: ["max"]},   # row_idx: row_value
+                                            show_plot=False,
+                                            use_std=False)
+
+    plt.sca(axs[2, 0])
+    plt.ylim((0, 1))
+    # draw three series - one for each random better delegation mechanism
+    plot_from_multiple_experiment_variables(df,
+                                            row_indices_to_filter=[0, 1],  # should point to delegation mechs and possible another row
+                                            series_indices_to_add=[5],  # replace with row containing liquid accuracy
+                                            row_labels=["random better p=0.1", "random better p=0.3", "random better p=0.5"],    # label for legend only
+                                            x_range_row=2,    # point at viscosity
+                                            col_values_to_include={1: ["random_better"]},   # row_idx: row_value
+                                            show_plot=False,
+                                            use_std=False)
+
+
+    ################################################
+    # Plot data from uniform competence distribution
+    ################################################
+    path = "results/experiment-2023-08-24_09-37-17-029413-network_args-delegation_mech-viscosity-name=viscous_experiment-ER-uniform/experiment-2023-08-24_09-37-17-029413-network_args-delegation_mech-viscosity-name=viscous_experiment-ER-uniform.csv"
+    df = load_results_dataframe(path)
+
+    plt.sca(axs[0, 1])
+    plt.ylim((0, 1))
+    # draw three series - one for each degree based delegation mechanism
+    plot_from_multiple_experiment_variables(df,
+                                            row_indices_to_filter=[0, 1],  # should point to rows forming the unique combinations that match with a series
+                                            series_indices_to_add=[5],  # row where the data being plotted is stored
+                                            row_labels=["degree based p=0.1", "degree based p=0.3", "degree based p=0.5"],    # label for legend only
+                                            x_range_row=2,    # values that go on the x axis (one int)
+                                            col_values_to_include={1: ["degree_based"]},   # row_idx: row_value for what columns to include
+                                            show_plot=False,
+                                            use_std=False)
+
+    plt.sca(axs[1, 1])
+    plt.ylim((0, 1))
+    # draw three series - one for each max delegation mechanism
+    plot_from_multiple_experiment_variables(df,
+                                            row_indices_to_filter=[0, 1],  # should point to delegation mechs and possible another row
+                                            series_indices_to_add=[5],  # replace with row containing liquid accuracy
+                                            row_labels=["max p=0.1", "max p=0.3", "max p=0.5"],    # label for legend only
+                                            x_range_row=2,    # point at viscosity
+                                            col_values_to_include={1: ["max"]},   # row_idx: row_value
+                                            show_plot=False,
+                                            use_std=False)
+
+    plt.sca(axs[2, 1])
+    plt.ylim((0, 1))
+    # draw three series - one for each random better delegation mechanism
+    plot_from_multiple_experiment_variables(df,
+                                            row_indices_to_filter=[0, 1],  # should point to delegation mechs and possible another row
+                                            series_indices_to_add=[5],  # replace with row containing liquid accuracy
+                                            row_labels=["random better p=0.1", "random better p=0.3", "random better p=0.5"],    # label for legend only
+                                            x_range_row=2,    # point at viscosity
+                                            col_values_to_include={1: ["random_better"]},   # row_idx: row_value
+                                            show_plot=False,
+                                            use_std=False)
+
+
+    ################################################
+    # Plot data from gaussian competence distribution
+    ################################################
+    path = "results/experiment-2023-08-24_09-50-29-823568-network_args-delegation_mech-viscosity-name=viscous_experiment-ER-gaussian/experiment-2023-08-24_09-50-29-823568-network_args-delegation_mech-viscosity-name=viscous_experiment-ER-gaussian.csv"
+    df = load_results_dataframe(path)
+
+    plt.sca(axs[0, 2])
+    plt.ylim((0, 1))
+    # draw three series - one for each degree based delegation mechanism
+    plot_from_multiple_experiment_variables(df,
+                                            row_indices_to_filter=[0, 1],  # should point to rows forming the unique combinations that match with a series
+                                            series_indices_to_add=[5],  # row where the data being plotted is stored
+                                            row_labels=["degree based p=0.1", "degree based p=0.3", "degree based p=0.5"],    # label for legend only
+                                            x_range_row=2,    # values that go on the x axis (one int)
+                                            col_values_to_include={1: ["degree_based"]},   # row_idx: row_value for what columns to include
+                                            show_plot=False,
+                                            use_std=False)
+
+    plt.sca(axs[1, 2])
+    plt.ylim((0, 1))
+    # draw three series - one for each max delegation mechanism
+    plot_from_multiple_experiment_variables(df,
+                                            row_indices_to_filter=[0, 1],  # should point to delegation mechs and possible another row
+                                            series_indices_to_add=[5],  # replace with row containing liquid accuracy
+                                            row_labels=["max p=0.1", "max p=0.3", "max p=0.5"],    # label for legend only
+                                            x_range_row=2,    # point at viscosity
+                                            col_values_to_include={1: ["max"]},   # row_idx: row_value
+                                            show_plot=False,
+                                            use_std=False)
+
+    plt.sca(axs[2, 2])
+    plt.ylim((0, 1))
+    # draw three series - one for each random better delegation mechanism
+    plot_from_multiple_experiment_variables(df,
+                                            row_indices_to_filter=[0, 1],  # should point to delegation mechs and possible another row
+                                            series_indices_to_add=[5],  # replace with row containing liquid accuracy
+                                            row_labels=["random better p=0.1", "random better p=0.3", "random better p=0.5"],    # label for legend only
+                                            x_range_row=2,    # point at viscosity
+                                            col_values_to_include={1: ["random_better"]},   # row_idx: row_value
+                                            show_plot=False,
+                                            use_std=False)
+
+    # Add labels etc, to plot
+    y_range = (0, 1)
+    for (x, y), ax in np.ndenumerate(axs):
+        plt.sca(ax)
+        ax.set_ylim(y_range)
+        ax.grid(visible=True, axis="y", alpha=0.6)
+        ax.set_xticklabels([])
+        ax.set_yticklabels([])
+
+        # First Col
+        if y == 0:
+            y_axis_label = "Group Accuracy"
+            plt.ylabel(y_axis_label)
+            plt.yticks(ticks=[0, 0.2, 0.4, 0.6, 0.8, 1], labels=[0, 0.2, 0.4, 0.6, 0.8, 1])
+
+        # Last Row
+        if x == 2:
+            x_axis_label = "Viscosity"
+            plt.xlabel(x_axis_label)
+            plt.xticks(ticks=[0, 0.2, 0.4, 0.6, 0.8, 1], labels=[0, 0.2, 0.4, 0.6, 0.8, 1])
+
+        # Last Col
+        if y == 2:
+            pass
+
+    # Set row annotations
+    rows = ["Degree Based", "Max", "Random Better"]
+    pad = 3
+    for ax, row in zip(axs[:, 0], rows):
+        ax.annotate(row, xy=(0, 0.5), xytext=(-ax.yaxis.labelpad - pad, 0),
+                    xycoords=ax.yaxis.label, textcoords='offset points',
+                    size=14, ha='right', va='center', rotation=90)
+
+    plt.sca(axs[0, 0])
+    plt.title("Exponential")
+
+    plt.sca(axs[0, 1])
+    plt.title("Uniform")
+
+    plt.sca(axs[0, 2])
+    plt.title("Gaussian")
+
+    lines, labels = fig.axes[0].get_legend_handles_labels()
+    fig.legend(lines, labels, loc='center', bbox_to_anchor=(0.5, 0.03), ncol=3)
+    plt.tight_layout()
+
+    plt.show()
+
+def plot_viscous_delegation_mechanism_accuracy_random_placement():
+    """
+    Plot accuracy of multiple delegation mechanisms, each mechanism as one series.
+    x-axis is viscosity
+    y-axis is accuracy
+    I'm making this for data that has three different network types so make three subplots. Can adjust if reusing later.
+    :return:
+    """
+    # (x, y) - x indicates row in axs grid
+    fig, axs = plt.subplots(nrows=3, ncols=3, figsize=(12, 6))
+
+    ################################################
+    # Plot data from uniform competence distribution
+    ################################################
+    path = "results/experiment-2023-08-24_10-05-48-127027-network_args-delegation_mech-viscosity-name=viscous_experiment-ER-gaussian-random_placement/experiment-2023-08-24_10-05-48-127027-network_args-delegation_mech-viscosity-name=viscous_experiment-ER-gaussian-random_placement.csv"
+    df = load_results_dataframe(path)
+
+    plt.sca(axs[0, 0])
+    plt.ylim((0, 1))
+    # draw three series - one for each degree based delegation mechanism
+    plot_from_multiple_experiment_variables(df,
+                                            row_indices_to_filter=[0, 1],  # should point to rows forming the unique combinations that match with a series
+                                            series_indices_to_add=[5],  # row where the data being plotted is stored
+                                            row_labels=["ER p=0.1", "ER p=0.3", "ER p=0.5"],    # label for legend only
+                                            x_range_row=2,    # values that go on the x axis (one int)
+                                            col_values_to_include={1: ["degree_based"]},   # row_idx: row_value for what columns to include
+                                            show_plot=False,
+                                            use_std=False)
+
+    plt.sca(axs[1, 0])
+    plt.ylim((0, 1))
+    # draw three series - one for each max delegation mechanism
+    plot_from_multiple_experiment_variables(df,
+                                            row_indices_to_filter=[0, 1],  # should point to delegation mechs and possible another row
+                                            series_indices_to_add=[5],  # replace with row containing liquid accuracy
+                                            row_labels=["max p=0.1", "max p=0.3", "max p=0.5"],    # label for legend only
+                                            x_range_row=2,    # point at viscosity
+                                            col_values_to_include={1: ["max"]},   # row_idx: row_value
+                                            show_plot=False,
+                                            use_std=False)
+
+    plt.sca(axs[2, 0])
+    plt.ylim((0, 1))
+    # draw three series - one for each random better delegation mechanism
+    plot_from_multiple_experiment_variables(df,
+                                            row_indices_to_filter=[0, 1],  # should point to delegation mechs and possible another row
+                                            series_indices_to_add=[5],  # replace with row containing liquid accuracy
+                                            row_labels=["random better p=0.1", "random better p=0.3", "random better p=0.5"],    # label for legend only
+                                            x_range_row=2,    # point at viscosity
+                                            col_values_to_include={1: ["random_better"]},   # row_idx: row_value
+                                            show_plot=False,
+                                            use_std=False)
+
+
+    ################################################
+    # Plot data from uniform competence distribution
+    ################################################
+    path = "results/experiment-2023-08-24_10-22-04-440283-network_args-delegation_mech-viscosity-name=viscous_experiment-ER-uniform-random_placement/experiment-2023-08-24_10-22-04-440283-network_args-delegation_mech-viscosity-name=viscous_experiment-ER-uniform-random_placement.csv"
+    df = load_results_dataframe(path)
+
+    plt.sca(axs[0, 1])
+    plt.ylim((0, 1))
+    # draw three series - one for each degree based delegation mechanism
+    plot_from_multiple_experiment_variables(df,
+                                            row_indices_to_filter=[0, 1],  # should point to rows forming the unique combinations that match with a series
+                                            series_indices_to_add=[5],  # row where the data being plotted is stored
+                                            row_labels=["degree based p=0.1", "degree based p=0.3", "degree based p=0.5"],    # label for legend only
+                                            x_range_row=2,    # values that go on the x axis (one int)
+                                            col_values_to_include={1: ["degree_based"]},   # row_idx: row_value for what columns to include
+                                            show_plot=False,
+                                            use_std=False)
+
+    plt.sca(axs[1, 1])
+    plt.ylim((0, 1))
+    # draw three series - one for each max delegation mechanism
+    plot_from_multiple_experiment_variables(df,
+                                            row_indices_to_filter=[0, 1],  # should point to delegation mechs and possible another row
+                                            series_indices_to_add=[5],  # replace with row containing liquid accuracy
+                                            row_labels=["max p=0.1", "max p=0.3", "max p=0.5"],    # label for legend only
+                                            x_range_row=2,    # point at viscosity
+                                            col_values_to_include={1: ["max"]},   # row_idx: row_value
+                                            show_plot=False,
+                                            use_std=False)
+
+    plt.sca(axs[2, 1])
+    plt.ylim((0, 1))
+    # draw three series - one for each random better delegation mechanism
+    plot_from_multiple_experiment_variables(df,
+                                            row_indices_to_filter=[0, 1],  # should point to delegation mechs and possible another row
+                                            series_indices_to_add=[5],  # replace with row containing liquid accuracy
+                                            row_labels=["random better p=0.1", "random better p=0.3", "random better p=0.5"],    # label for legend only
+                                            x_range_row=2,    # point at viscosity
+                                            col_values_to_include={1: ["random_better"]},   # row_idx: row_value
+                                            show_plot=False,
+                                            use_std=False)
+
+
+    ################################################
+    # Plot data from gaussian competence distribution
+    ################################################
+    path = "results/experiment-2023-08-24_10-05-48-127027-network_args-delegation_mech-viscosity-name=viscous_experiment-ER-gaussian-random_placement/experiment-2023-08-24_10-05-48-127027-network_args-delegation_mech-viscosity-name=viscous_experiment-ER-gaussian-random_placement.csv"
+    df = load_results_dataframe(path)
+
+    plt.sca(axs[0, 2])
+    plt.ylim((0, 1))
+    # draw three series - one for each degree based delegation mechanism
+    plot_from_multiple_experiment_variables(df,
+                                            row_indices_to_filter=[0, 1],  # should point to rows forming the unique combinations that match with a series
+                                            series_indices_to_add=[5],  # row where the data being plotted is stored
+                                            row_labels=["degree based p=0.1", "degree based p=0.3", "degree based p=0.5"],    # label for legend only
+                                            x_range_row=2,    # values that go on the x axis (one int)
+                                            col_values_to_include={1: ["degree_based"]},   # row_idx: row_value for what columns to include
+                                            show_plot=False,
+                                            use_std=False)
+
+    plt.sca(axs[1, 2])
+    plt.ylim((0, 1))
+    # draw three series - one for each max delegation mechanism
+    plot_from_multiple_experiment_variables(df,
+                                            row_indices_to_filter=[0, 1],  # should point to delegation mechs and possible another row
+                                            series_indices_to_add=[5],  # replace with row containing liquid accuracy
+                                            row_labels=["max p=0.1", "max p=0.3", "max p=0.5"],    # label for legend only
+                                            x_range_row=2,    # point at viscosity
+                                            col_values_to_include={1: ["max"]},   # row_idx: row_value
+                                            show_plot=False,
+                                            use_std=False)
+
+    plt.sca(axs[2, 2])
+    plt.ylim((0, 1))
+    # draw three series - one for each random better delegation mechanism
+    plot_from_multiple_experiment_variables(df,
+                                            row_indices_to_filter=[0, 1],  # should point to delegation mechs and possible another row
+                                            series_indices_to_add=[5],  # replace with row containing liquid accuracy
+                                            row_labels=["random better p=0.1", "random better p=0.3", "random better p=0.5"],    # label for legend only
+                                            x_range_row=2,    # point at viscosity
+                                            col_values_to_include={1: ["random_better"]},   # row_idx: row_value
+                                            show_plot=False,
+                                            use_std=False)
+
+    # Add labels etc, to plot
+    y_range = (0, 1)
+    for (x, y), ax in np.ndenumerate(axs):
+        plt.sca(ax)
+        ax.set_ylim(y_range)
+        ax.grid(visible=True, axis="y", alpha=0.6)
+        ax.set_xticklabels([])
+        ax.set_yticklabels([])
+
+        # First Col
+        if y == 0:
+            y_axis_label = "Group Accuracy"
+            plt.ylabel(y_axis_label)
+            plt.yticks(ticks=[0, 0.2, 0.4, 0.6, 0.8, 1], labels=[0, 0.2, 0.4, 0.6, 0.8, 1])
+
+        # Last Row
+        if x == 2:
+            x_axis_label = "Viscosity"
+            plt.xlabel(x_axis_label)
+            plt.xticks(ticks=[0, 0.2, 0.4, 0.6, 0.8, 1], labels=[0, 0.2, 0.4, 0.6, 0.8, 1])
+
+        # Last Col
+        if y == 2:
+            pass
+
+    # Set row annotations
+    rows = ["Degree Based", "Max", "Random Better"]
+    pad = 3
+    for ax, row in zip(axs[:, 0], rows):
+        ax.annotate(row, xy=(0, 0.5), xytext=(-ax.yaxis.labelpad - pad, 0),
+                    xycoords=ax.yaxis.label, textcoords='offset points',
+                    size=14, ha='right', va='center', rotation=90)
+
+    plt.sca(axs[0, 0])
+    plt.title("Exponential")
+
+    plt.sca(axs[0, 1])
+    plt.title("Uniform")
+
+    plt.sca(axs[0, 2])
+    plt.title("Gaussian")
+
+    lines, labels = fig.axes[0].get_legend_handles_labels()
+    fig.legend(lines, labels, loc='center', bbox_to_anchor=(0.5, 0.03), ncol=3)
+    plt.tight_layout()
+
+    plt.show()
+
 def __plot_distribution():
     """
     Plot some points from a distribution just to see what it looks like and compare against another
@@ -658,9 +1030,10 @@ def __plot_distribution():
 if __name__ == "__main__":
 
     # make_liquid_sortition_plot()
-
+    # plot_viscous_delegation_mechanism_accuracy_competence_placement()
+    plot_viscous_delegation_mechanism_accuracy_random_placement()
     # plot_competency_dist_results()
     # __plot_distribution()
 
-    plot_network_properties_with_accuracy()
+    # plot_network_properties_with_accuracy()
     exit()

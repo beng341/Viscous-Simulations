@@ -34,13 +34,16 @@ individual_details = True
 network_type = "ER"
 network_args = (0.4, )
 network_path = "data/email-Eu-core.txt"
-competencies_dist = "uniform"
-competencies_args = (0.3, 0.7)
+#competencies_dist = "uniform"
+#competencies_args = (0.1, 0.9)
+competencies_dist = "exponential"
+competencies_args = (0.5, )
 
 [liquid]
-delegation_mech = ["random_better", "max", "random", "continuous", "confidence_based"]
+delegation_mech = "confidence_based"
+#delegation_mech = ["random_better", "max", "random", "continuous", "confidence_based"]
 delegation_args = ()
-guru_chance = 0.2
+guru_chance = 0.6
 viscosity = 1
 
 [direct]

@@ -1,5 +1,4 @@
 import random
-
 import numpy as np
 
 
@@ -16,10 +15,11 @@ def should_delegate(voter, mechanism, guru_chance, competencies, args):
     """
     if mechanism == "confidence_based":
         # more likely to delegate if you have lower competency
-        # with a competence of 1, you will never delegate. With 0, you will always delegate.
-        # In-between values should be such that, on average, there is about a guru_chance chance of delegating.
+        # On average, there is about a guru_chance chance of delegating.
         mean_competency = np.mean(competencies)
         adjusted_competencies = [comp * guru_chance/mean_competency for comp in competencies]
+
+        # adjusted_competencies = [ac/sum(adjusted_competencies) for ac in adjusted_competencies]
         adjusted_mean = np.mean(adjusted_competencies)
         guru_chance = adjusted_competencies[voter]
         # guru_chance = competencies[voter]
@@ -59,7 +59,7 @@ def delegate_max(voter, network, competencies, delegations, args=None):
     """
 
     neighbour_acc_pairs = [(competencies[n], n) for n in list(network.neighbors(voter))]
-    neighbour_acc_pairs.append((competencies[voter], voter))
+    neighbour_acc_pairs.append((competencies[voter], voter))    # allow delegating to yourself if applicable
     neighbour_acc_pairs.sort(key=lambda x: x[0], reverse=True)  # sort from most to least accurate
 
     for (c, j) in neighbour_acc_pairs:
@@ -166,3 +166,29 @@ def delegate_continuous(voter, network, competencies, delegations, args=None):
                     return len(competencies)
     return len(competencies)
 
+
+def delegate_degree(voter, network, competencies, delegations, args=None):
+    """
+    Have voters delegate to their most connected neighbour.
+    May later add some argument to make this probabilistic but for now it's like "max" but for degrees.
+    :param voter:
+    :param network:
+    :param competencies:
+    :param delegations:
+    :param args:
+    :return: Cost of this mechanism. Since we essentially need to know all voters' competencies, this should be equal
+    to the number of voters. Cost doesn't perfectly align with this mechanism though.
+    """
+
+    neighbours = list(network.neighbors(voter))
+    h = hash(network)
+    neighbour_degree_pairs = [(network.degree(n_idx), n_idx) for n_idx in list(network.neighbors(voter))]
+    neighbour_degree_pairs.append((voter, network.degree(voter)))   # allow delegating to yourself
+    neighbour_degree_pairs.sort(key=lambda x: x[0], reverse=True)   # sort by descending degree
+
+    for (d, j) in neighbour_degree_pairs:
+        # neighbours are sorted by degree in decreasing order
+        # delegate to first option which is allowable
+        if delegations.add_delegation(voter, j):
+            break
+    return 0

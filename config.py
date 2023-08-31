@@ -81,6 +81,7 @@ def _election_config(config):
     results["competencies_dist"] = ast.literal_eval(config.get("election", "competencies_dist", fallback="uniform"))
     results["competencies_args"] = ast.literal_eval(config.get("election", "competencies_args", fallback="[0.5, 1]"))
     results["direct_participation_chance"] = ast.literal_eval(config.get("election", "direct_participation_chance", fallback="None"))
+    results["competence_placement"] = ast.literal_eval(config.get("election", "competence_placement", fallback="random"))
 
     return results
 
