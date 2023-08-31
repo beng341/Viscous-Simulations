@@ -110,8 +110,10 @@ def calculate_chain_and_component_accuracy(l=10, delegators_per_l=10, l_comp=0.8
 # print(f"n = {n}, p = {p}, x = {x}, y={y}")
 #
 #
-# acc = calculate_homogeneous_group_accuracy(n, p)
-# print(f"n = {n}, p = {p}, acc = {acc}")
+n = 3
+p = 0.55
+acc = calculate_homogeneous_group_accuracy(n, p)
+print(f"n = {n}, p = {p}, acc = {acc}")
 #
 # acc = calculate_homogeneous_group_accuracy(math.ceil(n+y), p-x)
 # print(f"n = {math.ceil(n+y)}, p = {p-x}, acc = {acc}")
@@ -124,31 +126,49 @@ def calculate_chain_and_component_accuracy(l=10, delegators_per_l=10, l_comp=0.8
 print(f"Accuracy, s_comp, l_comp, Viscosity, [s_weight, l_weight]")
 # for v in [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]:
 for v in range(0, 101):
-    calculate_chain_and_component_accuracy(l=5,
-                                           delegators_per_l=16,
-                                           l_comp=0.9,
-                                           s=2,
-                                           delegators_per_s=8,
-                                           s_comp=0.7,
+    calculate_chain_and_component_accuracy(l=3,
+                                           delegators_per_l=30,
+                                           l_comp=0.51,
+                                           s=6,
+                                           delegators_per_s=4,
+                                           s_comp=0.65,
                                            viscosity=v*0.01)
 
+print("\n\n\n")
 
-# # general search to see if this exhibits the accuracy pattern I expect
-# print(f"Accuracy, Competence, Viscosity")
-# for comp in [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]:
-#     for v in [0.2, 0.4, 0.6, 0.8, 1.0]:
-#         calculate_chain_and_component_accuracy(num_small_parts=10,
-#                                                delegators_per_part=10,
-#                                                competence=comp,
-#                                                viscosity=v)
+print(f"Accuracy, s_comp, l_comp, Viscosity, [s_weight, l_weight]")
+# for v in [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]:
+for v in range(0, 101):
+    calculate_chain_and_component_accuracy(l=3,
+                                           delegators_per_l=30,
+                                           l_comp=0.51,
+                                           s=6,
+                                           delegators_per_s=4,
+                                           s_comp=0.75,
+                                           viscosity=v*0.01)
 
+print("\n\n\n")
 
-# # manually drilling a bit deeper on an area that may be compelling
-# print(f"Accuracy, Competence, Viscosity")
-# for comp in [0.5, 0.55, 0.6, 0.65, 0.7]:
-#     for v in [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]:
-#         calculate_chain_and_component_accuracy(num_small_parts=10,
-#                                                delegators_per_part=10,
-#                                                competence=comp,
-#                                                viscosity=v)
+print(f"Accuracy, s_comp, l_comp, Viscosity, [s_weight, l_weight]")
+# for v in [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]:
+for v in range(0, 101):
+    calculate_chain_and_component_accuracy(l=3,
+                                           delegators_per_l=30,
+                                           l_comp=0.51,
+                                           s=6,
+                                           delegators_per_s=4,
+                                           s_comp=0.85,
+                                           viscosity=v*0.01)
 
+print("\n\n\n")
+
+print(f"Accuracy, s_comp, l_comp, Viscosity, [s_weight, l_weight]")
+# for v in [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]:
+for v in range(0, 101):
+    calculate_chain_and_component_accuracy(l=3,
+                                           delegators_per_l=30,
+                                           l_comp=0.51,
+                                           s=6,
+                                           delegators_per_s=4,
+                                           s_comp=0.95,
+                                           viscosity=v*0.01)
