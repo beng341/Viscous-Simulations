@@ -178,7 +178,7 @@ def experiment_results_dict(config_data, experiment):
             for r in ex.results:
                 opt_alphas.append(r[2])
         from scipy.stats import mode
-        opt_alpha = mode(opt_alphas)[0].tolist()
+        opt_alpha = mode(opt_alphas)[0].tolist()[0]
         number_of_ones = opt_alphas.count(1)
 
         results["optimal_alpha"] = opt_alpha
