@@ -1,5 +1,7 @@
 import random
 import numpy as np
+import delegationForest as DF
+import networkx as nx
 
 
 def should_delegate(voter, mechanism, guru_chance, competencies, args):
@@ -17,7 +19,7 @@ def should_delegate(voter, mechanism, guru_chance, competencies, args):
         # more likely to delegate if you have lower competency
         # On average, there is about a guru_chance chance of delegating.
         mean_competency = np.mean(competencies)
-        adjusted_competencies = [comp * guru_chance/mean_competency for comp in competencies]
+        adjusted_competencies = [comp * guru_chance / mean_competency for comp in competencies]
 
         # adjusted_competencies = [ac/sum(adjusted_competencies) for ac in adjusted_competencies]
         adjusted_mean = np.mean(adjusted_competencies)
@@ -59,7 +61,7 @@ def delegate_max(voter, network, competencies, delegations, args=None):
     """
 
     neighbour_acc_pairs = [(competencies[n], n) for n in list(network.neighbors(voter))]
-    neighbour_acc_pairs.append((competencies[voter], voter))    # allow delegating to yourself if applicable
+    neighbour_acc_pairs.append((competencies[voter], voter))  # allow delegating to yourself if applicable
     neighbour_acc_pairs.sort(key=lambda x: x[0], reverse=True)  # sort from most to least accurate
 
     for (c, j) in neighbour_acc_pairs:
@@ -183,8 +185,8 @@ def delegate_degree(voter, network, competencies, delegations, args=None):
     neighbours = list(network.neighbors(voter))
     h = hash(network)
     neighbour_degree_pairs = [(network.degree(n_idx), n_idx) for n_idx in list(network.neighbors(voter))]
-    neighbour_degree_pairs.append((voter, network.degree(voter)))   # allow delegating to yourself
-    neighbour_degree_pairs.sort(key=lambda x: x[0], reverse=True)   # sort by descending degree
+    neighbour_degree_pairs.append((voter, network.degree(voter)))  # allow delegating to yourself
+    neighbour_degree_pairs.sort(key=lambda x: x[0], reverse=True)  # sort by descending degree
 
     for (d, j) in neighbour_degree_pairs:
         # neighbours are sorted by degree in decreasing order
@@ -192,3 +194,128 @@ def delegate_degree(voter, network, competencies, delegations, args=None):
         if delegations.add_delegation(voter, j):
             break
     return 0
+
+
+def delegation_graph_stars_and_chains(election, args):
+    """
+    Make a stars and chains graph corresponding to the relevant arguments.
+    Two possible argument formats:
+    1. (c, c_size, s, s_size)
+    2. (c, c_size, c_comp, s, s_size, s_comp)
+    Where,
+    c <- number of chain components
+    c_size <- size of each chain
+    c_comp <- competency of each chain guru
+    (similarly for s args)
+    If len(args) == 4 then rely on competency selection/placement methods from the config file.
+    :param election: the election running this method
+    :param args:
+    :return:
+    """
+    c, c_size, c_comp, s, s_size, s_comp = 0, 0, 0, 0, 0, 0
+    if len(args) == 4:
+        (c, c_size, s, s_size) = args
+    elif len(args) == 6:
+        (c, c_size, c_comp, s, s_size, s_comp) = args
+    else:
+        exit(f"Incompatible arguments given for stars and chains: {args}")
+    current_num_voters = 0
+    delegations = []
+    competencies = []
+    guru_weights = dict()
+
+    # create each star
+    for p in range(s):
+        current_guru = current_num_voters
+        guru_weights[current_guru] = 1 + s_size
+        for d in range(1 + s_size):
+            delegations.append(current_guru)
+            competencies.append(s_comp)
+            current_num_voters += 1
+
+    # create each large component
+    for p in range(c):
+        guru_weights[current_num_voters] = 1 + c_size
+        delegations.append(current_num_voters)
+        competencies.append(c_comp)
+        for _ in range(c_size):
+            delegations.append(current_num_voters)
+            competencies.append(c_comp)
+            current_num_voters += 1
+        current_num_voters += 1
+
+    if len(args) == 6:
+        election.competencies = competencies
+        election.competencies_are_placed = True
+        election.competencies_is_set = True
+
+    return delegations
+
+
+def delegation_graph_competence_based_attachment_simple(election, args):
+    """
+    Description from Shiri:
+    For $n$ iterations, in each iteration you add one voter; now, in iteration $i$ you make the voter be a guru with
+    probability $p$, in which case its competence is sampled from $C$; and with probability $1 - p$ you make it
+    delegate, in which case you select her guru with probability proportional to the competence of the guru.
+    :param election:
+    :param args:
+    :return:
+    """
+    assert election.competencies_is_set and election.competencies_are_placed
+
+    p = args[0]
+    num_voters = election.n
+
+    delegations = []
+    guru_competencies = dict()
+    for i in range(num_voters):
+        if len(delegations) == 0 or random.random() < p:
+            delegations.append(i)
+            guru_competencies[i] = election.competencies[i]
+        else:
+            # i is not a guru; should delegate to a guru proportional to their competencies
+            comps = [(g, comp) for g, comp in guru_competencies.items()]
+            w = [c[1] for c in comps]
+            r_choice = random.choices(comps, weights=w)
+            j, j_comp = r_choice[0]
+            delegations.append(j)
+    return delegations
+
+
+def delegation_graph_competence_based_attachment(election, args):
+    """
+    Description from Shiri:
+    Roll with probability $p$ and probability $1-p$ which voters will be \textit{active} and which ones will
+    delegate their vote. After fixing the set of active voters. Iterate over the set of delegators one by one and
+    attach it to one of the other voter with probability proportional to the node degree. It is important to note
+    that after we attach a delegator to the active component the next voter can delegate to one of the voters
+    delegating and not just the active voters.
+    :param election:
+    :param args:
+    :return:
+    """
+    assert election.competencies_is_set and election.competencies_are_placed
+
+    p = args[0]
+    num_voters = election.n
+
+    delegations = []
+    del_graph = nx.DiGraph()
+    guru_competencies = dict()
+    for i in range(num_voters):
+        if len(delegations) == 0 or random.random() < p:
+            delegations.append(i)
+            guru_competencies[i] = election.competencies[i]
+
+            # add voter as new node with no connections
+            del_graph.add_node(i)
+        else:
+            # i is not a guru; should delegate to any other voter proportional to their in_degree
+            in_degrees = [1+del_graph.in_degree(j) for j in del_graph.nodes]
+            j = random.choices(in_degrees, weights=in_degrees)[0]
+            delegations.append(j)
+            del_graph.add_node(i)
+            del_graph.add_edge(i, j)
+    return delegations
+

@@ -405,7 +405,7 @@ def __prepare_network_plotting_data(network_statistics_path, results_folder, fil
         bad_cp_indices = []
         for cp_idx in range(len(cparsers)):
             try:
-                if ast.literal_eval(cparsers[cp_idx].get("election", "network_type")) == "folder_all":
+                if ast.literal_eval(cparsers[cp_idx].get("election", "voter_network_type")) == "folder_all":
                     bad_cp_indices.append(cp_idx)
             except ValueError:
                 continue
@@ -566,10 +566,10 @@ def plot_network_properties_and_accuracy(network_statistics_df, df_network_idx_p
     #
     # # filter out the config file in the base experiment directory
     # # super hardcoded and very badly done
-    # if ast.literal_eval(cparsers[0].get("election", "network_type")) == "folder_all":
+    # if ast.literal_eval(cparsers[0].get("election", "voter_network_type")) == "folder_all":
     #     cparsers = cparsers[1:]
     #     network_names = network_names[1:]
-    # print(cparsers[0].get("election", "network_type"))
+    # print(cparsers[0].get("election", "voter_network_type"))
     # network_indices = [int(name.split("-")[-3]) for name in network_names]
     #
     # result_dfs = [load_results_dataframe(r_path) for r_path in result_paths]
@@ -624,7 +624,7 @@ def plot_viscous_delegation_mechanism_accuracy_competence_placement():
     fig, axs = plt.subplots(nrows=3, ncols=3, figsize=(12, 6))
 
     # Despite name, this uses exponential competence
-    path = "results/experiment-2023-08-23_15-48-24-729388-network_args-delegation_mech-viscosity-name=viscous_experiment-ER-uniform/experiment-2023-08-23_15-48-24-729388-network_args-delegation_mech-viscosity-name=viscous_experiment-ER-uniform.csv"
+    path = "results/experiment-2023-08-23_15-48-24-729388-voter_network_args-delegation_mech-viscosity-name=viscous_experiment-ER-uniform/experiment-2023-08-23_15-48-24-729388-voter_network_args-delegation_mech-viscosity-name=viscous_experiment-ER-uniform.csv"
     df = load_results_dataframe(path)
 
     plt.sca(axs[0, 0])
@@ -667,7 +667,7 @@ def plot_viscous_delegation_mechanism_accuracy_competence_placement():
     ################################################
     # Plot data from uniform competence distribution
     ################################################
-    path = "results/experiment-2023-08-24_09-37-17-029413-network_args-delegation_mech-viscosity-name=viscous_experiment-ER-uniform/experiment-2023-08-24_09-37-17-029413-network_args-delegation_mech-viscosity-name=viscous_experiment-ER-uniform.csv"
+    path = "results/experiment-2023-08-24_09-37-17-029413-voter_network_args-delegation_mech-viscosity-name=viscous_experiment-ER-uniform/experiment-2023-08-24_09-37-17-029413-voter_network_args-delegation_mech-viscosity-name=viscous_experiment-ER-uniform.csv"
     df = load_results_dataframe(path)
 
     plt.sca(axs[0, 1])
@@ -710,7 +710,7 @@ def plot_viscous_delegation_mechanism_accuracy_competence_placement():
     ################################################
     # Plot data from gaussian competence distribution
     ################################################
-    path = "results/experiment-2023-08-24_09-50-29-823568-network_args-delegation_mech-viscosity-name=viscous_experiment-ER-gaussian/experiment-2023-08-24_09-50-29-823568-network_args-delegation_mech-viscosity-name=viscous_experiment-ER-gaussian.csv"
+    path = "results/experiment-2023-08-24_09-50-29-823568-voter_network_args-delegation_mech-viscosity-name=viscous_experiment-ER-gaussian/experiment-2023-08-24_09-50-29-823568-voter_network_args-delegation_mech-viscosity-name=viscous_experiment-ER-gaussian.csv"
     df = load_results_dataframe(path)
 
     plt.sca(axs[0, 2])
@@ -811,7 +811,7 @@ def plot_viscous_delegation_mechanism_accuracy_random_placement():
     ################################################
     # Plot data from uniform competence distribution
     ################################################
-    path = "results/experiment-2023-08-24_10-05-48-127027-network_args-delegation_mech-viscosity-name=viscous_experiment-ER-gaussian-random_placement/experiment-2023-08-24_10-05-48-127027-network_args-delegation_mech-viscosity-name=viscous_experiment-ER-gaussian-random_placement.csv"
+    path = "results/experiment-2023-08-24_10-05-48-127027-voter_network_args-delegation_mech-viscosity-name=viscous_experiment-ER-gaussian-random_placement/experiment-2023-08-24_10-05-48-127027-voter_network_args-delegation_mech-viscosity-name=viscous_experiment-ER-gaussian-random_placement.csv"
     df = load_results_dataframe(path)
 
     plt.sca(axs[0, 0])
@@ -854,7 +854,7 @@ def plot_viscous_delegation_mechanism_accuracy_random_placement():
     ################################################
     # Plot data from uniform competence distribution
     ################################################
-    path = "results/experiment-2023-08-24_10-22-04-440283-network_args-delegation_mech-viscosity-name=viscous_experiment-ER-uniform-random_placement/experiment-2023-08-24_10-22-04-440283-network_args-delegation_mech-viscosity-name=viscous_experiment-ER-uniform-random_placement.csv"
+    path = "results/experiment-2023-08-24_10-22-04-440283-voter_network_args-delegation_mech-viscosity-name=viscous_experiment-ER-uniform-random_placement/experiment-2023-08-24_10-22-04-440283-voter_network_args-delegation_mech-viscosity-name=viscous_experiment-ER-uniform-random_placement.csv"
     df = load_results_dataframe(path)
 
     plt.sca(axs[0, 1])
@@ -897,7 +897,7 @@ def plot_viscous_delegation_mechanism_accuracy_random_placement():
     ################################################
     # Plot data from gaussian competence distribution
     ################################################
-    path = "results/experiment-2023-08-24_10-05-48-127027-network_args-delegation_mech-viscosity-name=viscous_experiment-ER-gaussian-random_placement/experiment-2023-08-24_10-05-48-127027-network_args-delegation_mech-viscosity-name=viscous_experiment-ER-gaussian-random_placement.csv"
+    path = "results/experiment-2023-08-24_10-05-48-127027-voter_network_args-delegation_mech-viscosity-name=viscous_experiment-ER-gaussian-random_placement/experiment-2023-08-24_10-05-48-127027-voter_network_args-delegation_mech-viscosity-name=viscous_experiment-ER-gaussian-random_placement.csv"
     df = load_results_dataframe(path)
 
     plt.sca(axs[0, 2])

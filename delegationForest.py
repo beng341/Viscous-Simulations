@@ -14,11 +14,12 @@ class forest:
     """
 
     # The constructors for this class
-    def __init__(self, n, network, viscosity=1.0):
+    def __init__(self, n, network, viscosity=1.0, validate_neighbours=True):
         # create empty graph with n nodes, add edges between them as we add delegations
         self.G = nx.DiGraph()
         self.G.add_nodes_from(list(range(n)))
         self.guru_tree = None   # arbitrary constructed tree in which all nodes are gurus
+        self.validate_neighbours = validate_neighbours
 
         self.voter_network = network
         self.viscosity = viscosity  # viscous factor used to weight gurus
@@ -32,11 +33,12 @@ class forest:
         """
         neighbours = list(self.voter_network.neighbors(i))
         h = hash(self.voter_network)
-        if j not in self.voter_network.neighbors(i):
+        if self.validate_neighbours and j not in self.voter_network.neighbors(i):
             # cannot have i delegate to j unless j is a neighbour of i
             return False
         if self.get_guru_of_voter(j) == i and i != j:
             # i cannot delegate to someone who has i as a guru, would cause a cycle
+            print(f"{i} cannot delegate to someone who has {i} as a guru, would cause a cycle")
             return False
 
         # remove any other delegations i is making
@@ -61,6 +63,7 @@ class forest:
             # add back old delegations
             self.G.remove_edge(i, j)
             self.G.add_edges_from(i_edges)
+            print(f"Delegation from {i} to {j} would cause a cycle.")
             return False
 
         return True
@@ -144,15 +147,19 @@ class forest:
 
         return path
 
-    def get_guru_weights(self):
+    def get_guru_weights(self, viscosity=None):
         """
         Find the number of voters delegating to each guru, including itself.
         Return a dictionary mapping each guru index to their weight.
-        # TODO: There may be a much faster way to do this
+        :param viscosity: If given, overrides default viscosity.
         :return:
         """
         # weights = []
         weights = dict()
+
+        v = self.viscosity
+        if viscosity:
+            v = viscosity
 
         U = self.G.to_undirected()
         for guru in self.get_gurus():
@@ -161,7 +168,7 @@ class forest:
             for delegator in w:
                 path = self.get_path_from_voter_to_guru(delegator, guru)
                 path_length = len(path)-1   # want lower bound at 0 rather than 1
-                weight_addition = self.viscosity**path_length
+                weight_addition = v**path_length
                 weight += weight_addition
             weights[guru] = weight
             # weights[guru] = len(w)
@@ -309,11 +316,15 @@ def forest_from_delegations(delegations, viscosity=1.0):
     :param viscosity:
     :return:
     """
-    df = forest(n=len(delegations), network=nx.complete_graph(len(delegations)), viscosity=viscosity)
+    # create delegation forest with empty voter graph (as opposed to using a full graph which doesn't scale)
+    df = forest(n=len(delegations), network=nx.empty_graph(len(delegations)), viscosity=viscosity, validate_neighbours=False)
+    # add each delegation in the given list
     for idx, recipient in enumerate(delegations):
         if idx == recipient:
             continue
         if not df.add_delegation(idx, recipient):
             print("Delegations cannot be used to create a forest. Check their validity.")
+            print(delegations)
+            print(f"{idx} delegating to {recipient}")
             return None
     return df

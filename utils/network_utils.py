@@ -46,7 +46,7 @@ def generate_many_networks(save_statistics=True):
     """
     Generate the specified number of networks for each list of parameters given. Give one num_nodes value for each args
     set.
-    :param network_type:
+    :param voter_network_type:
     :param all_n:
     :param all_args:
     :param networks_per_param_pair:
@@ -72,7 +72,7 @@ def generate_many_networks(save_statistics=True):
     # # use to generate BA networks
     # ################
     # subfolder = "generated_BA"
-    # network_type = "BA"
+    # voter_network_type = "BA"
     # min_edges = 10
     # max_edges = 50
     # value_range = np.linspace(start=min_edges, stop=min(max_edges, num_nodes-1), num=num_networks).tolist()
@@ -324,7 +324,7 @@ if __name__ == "__main__":
     # # make a complete network
     # num_nodes = 100
     # path = f"data/Unit-tests"
-    # network = generate_single_network(network_type="complete",
+    # network = generate_single_network(voter_network_type="complete",
     #                                   num_nodes=100)
     # save_network_to_file(path=path, network=network)
     #

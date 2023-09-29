@@ -3,6 +3,36 @@ import delegationForest as DF
 import numpy as np
 import math
 from scipy.special import comb
+from matplotlib import pyplot as plt
+
+
+def plot_chain_and_star_weight(chain_size=None, star_size=None, alpha_min=0, alpha_max=1):
+    """
+    Plot weight of a single component each of a chain and star when given the total number of voters (parameter
+    includes guru and number of delegators).
+    :param chain_size:
+    :param star_size:
+    :param alpha_min:
+    :param alpha_max:
+    :return:
+    """
+    points = 100
+    alpha_vals = [(i * (alpha_max - alpha_min) + alpha_min)/points for i in range(points)]
+
+    if chain_size is not None:
+        chain_weights = [(a**(chain_size+1) - 1)/(a-1) for (idx, a) in enumerate(alpha_vals)]
+        plt.plot([i/points for i in range(len(chain_weights))], chain_weights, label=f"chain; size {chain_size}")
+
+    if star_size is not None:
+        star_weights = [1+a*star_size for (idx, a) in enumerate(alpha_vals)]
+        plt.plot([i/points for i in range(len(star_weights))], star_weights, label=f"star; size {star_size}")
+
+    plt.legend()
+    plt.xlabel("alpha")
+    plt.ylabel("Weight")
+    plt.title("Weight of chain and star trees as alpha varies")
+    plt.show()
+
 
 
 def calculate_homogeneous_group_accuracy(n=10, p=0.9):
@@ -85,7 +115,18 @@ def calculate_chain_and_component_accuracy(l=10, delegators_per_l=10, l_comp=0.8
     guru_weights = [guru_weights[w_idx] for w_idx in guru_weights.keys()]
 
     # a bit hacky but simplest way to access the accuracy function without code replication or refactoring
-    e = EL.Election(n=len(delegations), viscosity=viscosity, num_samples=10000)
+    config = {
+        "election": {
+            "num_voters": 100,
+            "num_samples": 1000
+        },
+        "viscosity": {
+            "alpha": viscosity,
+            "skip_delegation": True
+        }
+    }
+
+    e = EL.Election(config)
     acc = e.prob_correct_approximate(competencies, weights=guru_weights)
 
     # guru_weight_set = sorted(list(set([round(g, 3) for g in guru_weights])))
@@ -110,65 +151,69 @@ def calculate_chain_and_component_accuracy(l=10, delegators_per_l=10, l_comp=0.8
 # print(f"n = {n}, p = {p}, x = {x}, y={y}")
 #
 #
-n = 3
-p = 0.55
-acc = calculate_homogeneous_group_accuracy(n, p)
-print(f"n = {n}, p = {p}, acc = {acc}")
+# n = 3
+# p = 0.55
+# acc = calculate_homogeneous_group_accuracy(n, p)
+# print(f"n = {n}, p = {p}, acc = {acc}")
 #
 # acc = calculate_homogeneous_group_accuracy(math.ceil(n+y), p-x)
 # print(f"n = {math.ceil(n+y)}, p = {p-x}, acc = {acc}")
 # acc = calculate_homogeneous_group_accuracy(math.ceil(n+y)-1, p-x)
 # print(f"n = {math.ceil(n+y)-1}, p = {p-x}, acc = {acc}")
-
-
-
+# plot_chain_and_star_weight(chain_size=31,
+#                            star_size=5,
+#                            alpha_min=0,
+#                            alpha_max=1)
+# exit()
+#
+#
+#
+# print(f"Accuracy, s_comp, l_comp, Viscosity, [s_weight, l_weight]")
+# # for v in [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]:
+# for v in range(0, 101):
+#     calculate_chain_and_component_accuracy(l=2,
+#                                            delegators_per_l=30,
+#                                            l_comp=0.51,
+#                                            s=6,
+#                                            delegators_per_s=4,
+#                                            s_comp=0.65,
+#                                            viscosity=v*0.01)
+#
+# print("\n\n\n")
+#
+# print(f"Accuracy, s_comp, l_comp, Viscosity, [s_weight, l_weight]")
+# # for v in [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]:
+# for v in range(0, 101):
+#     calculate_chain_and_component_accuracy(l=3,
+#                                            delegators_per_l=30,
+#                                            l_comp=0.51,
+#                                            s=6,
+#                                            delegators_per_s=4,
+#                                            s_comp=0.75,
+#                                            viscosity=v*0.01)
+#
+# print("\n\n\n")
+#
+# print(f"Accuracy, s_comp, l_comp, Viscosity, [s_weight, l_weight]")
+# # for v in [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]:
+# for v in range(0, 101):
+#     calculate_chain_and_component_accuracy(l=3,
+#                                            delegators_per_l=30,
+#                                            l_comp=0.51,
+#                                            s=6,
+#                                            delegators_per_s=4,
+#                                            s_comp=0.85,
+#                                            viscosity=v*0.01)
+#
+# print("\n\n\n")
 
 print(f"Accuracy, s_comp, l_comp, Viscosity, [s_weight, l_weight]")
 # for v in [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]:
-for v in range(0, 101):
-    calculate_chain_and_component_accuracy(l=3,
-                                           delegators_per_l=30,
-                                           l_comp=0.51,
-                                           s=6,
-                                           delegators_per_s=4,
-                                           s_comp=0.65,
-                                           viscosity=v*0.01)
-
-print("\n\n\n")
-
-print(f"Accuracy, s_comp, l_comp, Viscosity, [s_weight, l_weight]")
-# for v in [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]:
-for v in range(0, 101):
+for v in range(0, 101, 20):
     calculate_chain_and_component_accuracy(l=3,
                                            delegators_per_l=30,
                                            l_comp=0.51,
                                            s=6,
                                            delegators_per_s=4,
                                            s_comp=0.75,
-                                           viscosity=v*0.01)
-
-print("\n\n\n")
-
-print(f"Accuracy, s_comp, l_comp, Viscosity, [s_weight, l_weight]")
-# for v in [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]:
-for v in range(0, 101):
-    calculate_chain_and_component_accuracy(l=3,
-                                           delegators_per_l=30,
-                                           l_comp=0.51,
-                                           s=6,
-                                           delegators_per_s=4,
-                                           s_comp=0.85,
-                                           viscosity=v*0.01)
-
-print("\n\n\n")
-
-print(f"Accuracy, s_comp, l_comp, Viscosity, [s_weight, l_weight]")
-# for v in [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]:
-for v in range(0, 101):
-    calculate_chain_and_component_accuracy(l=3,
-                                           delegators_per_l=30,
-                                           l_comp=0.51,
-                                           s=6,
-                                           delegators_per_s=4,
-                                           s_comp=0.95,
                                            viscosity=v*0.01)

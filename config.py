@@ -18,10 +18,8 @@ def parse_config_file(filename):
     all_params["experiment"] = _experiment_config(config)
     all_params["output"] = _output_config(config)
     all_params["election"] = _election_config(config)
-    all_params["liquid"] = _liquid_config(config)
-    all_params["direct"] = _direct_config(config)
-    all_params["sortition"] = _sortition_config(config)
-    all_params["annealing"] = _annealing_config(config)
+    all_params["delegation"] = _delegation_config(config)
+    all_params["viscosity"] = _viscosity_config(config)
 
     return all_params, config
 
@@ -33,13 +31,11 @@ def _experiment_config(config):
     :return:
     """
     results = dict()
-    s = config.get("experiment", "experiment_name", fallback="unnamed")
-    results["experiment_name"] = ast.literal_eval(config.get("experiment", "experiment_name", fallback="unnamed"))
-    results["trials"] = ast.literal_eval(config.get("experiment", "trials", fallback="10"))
-    results["num_voters"] = ast.literal_eval(config.get("experiment", "num_voters", fallback="100"))
-    results["calculate_direct_prob"] = config.getboolean("experiment", "calculate_direct_prob", fallback=False)
-    results["calculate_liquid_prob"] = config.getboolean("experiment", "calculate_liquid_prob", fallback=False)
-    results["calculate_sortition_prob"] = config.getboolean("experiment", "calculate_sortition_prob", fallback=False)
+    section_key = "experiment"
+    results["experiment_name"] = ast.literal_eval(config.get(section_key, "experiment_name", fallback="unnamed"))
+    results["trials"] = ast.literal_eval(config.get(section_key, "trials", fallback="10"))
+    results["calculate_direct_prob"] = config.getboolean(section_key, "calculate_direct_prob", fallback=False)
+    results["calculate_liquid_prob"] = config.getboolean(section_key, "calculate_liquid_prob", fallback=False)
 
     return results
 
@@ -51,18 +47,9 @@ def _output_config(config):
     :return:
     """
     results = dict()
-    results["output_path"] = ast.literal_eval(config.get("output", "output_path", fallback="results"))
-    results["direct_acc"] = ast.literal_eval(config.get("output", "direct_acc", fallback="False"))
-    results["liquid_acc"] = ast.literal_eval(config.get("output", "liquid_acc", fallback="False"))
-    results["sortition_acc"] = ast.literal_eval(config.get("output", "sortition_acc", fallback="False"))
-    results["annealing_acc"] = ast.literal_eval(config.get("output", "annealing_acc", fallback="False"))
-    results["num_gurus"] = ast.literal_eval(config.get("output", "num_gurus", fallback="False"))
-    results["competency_variance"] = ast.literal_eval(config.get("output", "competency_variance", fallback="False"))
-    results["cpu_time_ms"] = ast.literal_eval(config.get("output", "cpu_time_ms", fallback="False"))
-    results["chain_length"] = ast.literal_eval(config.get("output", "chain_length", fallback="False"))
-    results["delegation_cost"] = ast.literal_eval(config.get("output", "delegation_cost", fallback="True"))
-    results["max_guru_weight"] = ast.literal_eval(config.get("output", "max_guru_weight", fallback="True"))
-    results["individual_details"] = ast.literal_eval(config.get("output", "individual_details", fallback="True"))
+    section_key = "output"
+    results["output_path"] = ast.literal_eval(config.get(section_key, "output_path", fallback="results"))
+    results["cpu_time_ms"] = ast.literal_eval(config.get(section_key, "cpu_time_ms", fallback="False"))
 
     return results
 
@@ -75,71 +62,47 @@ def _election_config(config):
     :return:
     """
     results = dict()
-    results["network_type"] = ast.literal_eval(config.get("election", "network_type"))
-    results["network_args"] = ast.literal_eval(config.get("election", "network_args", fallback="[]"))
-    results["network_path"] = ast.literal_eval(config.get("election", "network_path", fallback="None"))
-    results["competencies_dist"] = ast.literal_eval(config.get("election", "competencies_dist", fallback="uniform"))
-    results["competencies_args"] = ast.literal_eval(config.get("election", "competencies_args", fallback="[0.5, 1]"))
-    results["direct_participation_chance"] = ast.literal_eval(config.get("election", "direct_participation_chance", fallback="None"))
-    results["competence_placement"] = ast.literal_eval(config.get("election", "competence_placement", fallback="random"))
+    section_key = "election"
+    results["num_voters"] = ast.literal_eval(config.get(section_key, "num_voters", fallback="100"))
+    results["voter_network_type"] = ast.literal_eval(config.get(section_key, "voter_network_type"))
+    results["voter_network_args"] = ast.literal_eval(config.get(section_key, "voter_network_args", fallback="[]"))
+    results["voter_network_path"] = ast.literal_eval(config.get(section_key, "voter_network_path", fallback="None"))
+    results["num_samples"] = ast.literal_eval(config.get(section_key, "num_samples", fallback="10000"))
+    results["competencies_dist"] = ast.literal_eval(config.get(section_key, "competencies_dist", fallback="uniform"))
+    results["competencies_args"] = ast.literal_eval(config.get(section_key, "competencies_args", fallback="[0.5, 1]"))
 
     return results
 
 
-def _liquid_config(config):
+def _delegation_config(config):
     """
 
     :param config:
     :return:
     """
     results = dict()
-    results["delegation_mech"] = ast.literal_eval(config.get("liquid", "delegation_mech", fallback="random"))
-    results["delegation_args"] = ast.literal_eval(config.get("liquid", "delegation_args", fallback="[]"))
-    results["guru_chance"] = ast.literal_eval(config.get("liquid", "guru_chance", fallback="0.5"))
-    results["viscosity"] = ast.literal_eval(config.get("liquid", "viscosity", fallback="1"))
+    section_key = "delegation"
+    results["delegation_mech"] = ast.literal_eval(config.get(section_key, "delegation_mech", fallback="random"))
+    results["delegation_args"] = ast.literal_eval(config.get(section_key, "delegation_args", fallback="[]"))
+    results["guru_chance"] = ast.literal_eval(config.get(section_key, "guru_chance", fallback="0.5"))
     return results
 
 
-def _direct_config(config):
+def _viscosity_config(config):
     """
 
     :param config:
     :return:
     """
     results = dict()
-    results["num_samples"] = ast.literal_eval(config.get("direct", "num_samples", fallback="10000"))
-    return results
-
-
-def _sortition_config(config):
-    """
-
-    :param config:
-    :return:
-    """
-    # Previously used "sortition_amount" rather than "sortition_args". Hopefully this will allow graceful fallback
-    # when using a config file that still uses "sortition_amount"
-    legacy_value = "123456"
-
-    results = dict()
-    results["sortition_args"] = ast.literal_eval(config.get("sortition", "sortition_args", fallback="(0.1, )"))
-    results["sortition_amount"] = ast.literal_eval(config.get("sortition", "sortition_amount", fallback="0.1"))
-    results["sortition_method"] = ast.literal_eval(config.get("sortition", "sortition_method", fallback="random"))
-    return results
-
-
-def _annealing_config(config):
-    """
-
-    :param config:
-    :return:
-    """
-    results = dict()
-    results["use_annealing"] = ast.literal_eval(config.get("annealing", "use_annealing", fallback="False"))
-    results["iterations"] = ast.literal_eval(config.get("annealing", "annealing_iterations", fallback="1000"))
-    results["strategy"] = ast.literal_eval(config.get("annealing", "annealing_strategy", fallback="cooling"))
-    results["score_metric"] = ast.literal_eval(config.get("annealing", "score_metric", fallback="group accuracy"))
-    results["allow_guru_changes"] = ast.literal_eval(config.get("annealing", "allow_guru_changes", fallback="False"))
+    section_key = "viscosity"
+    results["skip_delegation"] = ast.literal_eval(config.get(section_key, "skip_delegation", fallback="True"))
+    results["find_optimal_alpha"] = ast.literal_eval(config.get(section_key, "find_optimal_alpha", fallback="True"))
+    results["num_alphas_to_test"] = ast.literal_eval(config.get(section_key, "num_alphas_to_test", fallback="101"))
+    results["alpha"] = ast.literal_eval(config.get(section_key, "alpha", fallback="1"))
+    results["delegation_graph_type"] = ast.literal_eval(config.get(section_key, "delegation_graph_type", fallback="stars_and_chains"))
+    results["delegation_graph_args"] = ast.literal_eval(config.get(section_key, "delegation_graph_args", fallback="[]"))
+    results["competence_placement_method"] = ast.literal_eval(config.get(section_key, "competence_placement_method", fallback="random"))
     return results
 
 

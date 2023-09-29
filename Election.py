@@ -3,7 +3,9 @@ import networkx as nx
 import itertools as it
 import random
 from delegationForest import forest
+import delegationForest as DF
 import scipy.stats as sts
+import matplotlib.pyplot as plt
 
 import delegation_utils as du
 from utils import network_utils as nu
@@ -12,22 +14,24 @@ import math
 
 class Election:
 
-    def __init__(self, n, viscosity=1.0, num_samples=1000):
+    def __init__(self, config):
 
-        self.n = n
+        self.config = config
+        self.n = config["election"]["num_voters"]
         self.network = nx.Graph()
         self.network_is_set = False
         self.competencies = []
         self.competencies_is_set = False
-        self.delegations = forest(n, network=self.network, viscosity=viscosity)
+        self.competencies_are_placed = False
+        self.viscosity = config["viscosity"]["alpha"]
+        self.delegations = forest(self.n, network=self.network, viscosity=self.viscosity)
         self.total_delegation_cost = 0
-        self.viscosity = viscosity
         self.delegations_is_set = False
         self.guru_chance = 1
-        self.sortition_amount = 1
-        self.num_samples = num_samples
+        self.num_samples = config["election"]["num_samples"]
+        self.skip_delegation = config["viscosity"]["skip_delegation"]
 
-    def set_network(self, network_type, args=()):
+    def set_voter_network(self, network_type, args=()):
         """
         Create and/or set the network that voters will exist upon.
         :param network_type: A string detailing the type of graph to be used, or an already instantiated nx.Graph object
@@ -37,6 +41,8 @@ class Election:
         if isinstance(network_type, nx.Graph):
             self.network = network_type
             self.n = len(self.network.nodes)
+        elif network_type == "empty":
+            self.network = nx.empty_graph(n=self.n)
         elif isinstance(network_type, str):
             self.network = nu.generate_single_network(network_type=network_type,
                                                       num_nodes=self.n,
@@ -89,6 +95,8 @@ class Election:
         :param placement_method:
         :return:
         """
+        assert self.competencies_is_set
+
         if placement_method == "random":
             # shuffle competences from existing network
             # we only assume they are connected network so can simply shuffle existing competence list
@@ -111,9 +119,7 @@ class Election:
             new_competencies = sorted(new_competence_order, key=lambda x: x[0][0])
             new_competencies = [nc[1] for nc in new_competencies]
             self.competencies = new_competencies
-            print(list(zip(self.competencies, degrees)))
-        # degrees = [(node, val) for (node, val) in self.network.degree()]
-        # print(degrees)
+        self.competencies_are_placed = True
 
     def reset_election(self):
         """
@@ -133,15 +139,60 @@ class Election:
         self.delegations_is_set = False
         self.total_delegation_cost = 0
 
-    def set_delegations(self, guru_chance, mechanism, args=[]):
+    def set_delegations(self, delegation_graph_type="stars_and_chains", delegation_graph_args=[], guru_chance=1, mechanism="random", args=[]):
         """
         Set the delegations using the given mechanism.
         # TODO: Separate each mechanism into a different method.
+        :param guru_chance:
+        :param delegation_graph_args:
+        :param delegation_graph_type:
         :param mechanism: Most likely a string saying what mechanism to use. Could also pass a delegation function itself
         :param args: Any args required for the delegation mechanism
         :return:
         """
         self.delegations_is_set = True
+        if self.config["viscosity"]["skip_delegation"]:
+            self._set_delegation_network_directly(delegation_graph_type, delegation_graph_args)
+        else:
+            self._run_delegation_mechanism(guru_chance, mechanism, args)
+
+    def _set_delegation_network_directly(self, delegation_graph_type, delegation_graph_args):
+        """
+        Create a delegation network upon which voters exist without worrying about what sort of delegation mechanism
+        will lead to this particular delegation network.
+        :param delegation_graph_type:
+        :param delegation_graph_args:
+        :return:
+        """
+        if delegation_graph_type == "random":
+            # if using this, why not just run random delegation mechanism? (maybe speed) don't bother implementing yet
+            pass
+        elif delegation_graph_type == "stars_and_chains":
+            delegations = du.delegation_graph_stars_and_chains(self, delegation_graph_args)
+            delegation_forest = DF.forest_from_delegations(delegations, viscosity=self.viscosity)
+            self.delegations = delegation_forest
+            # nx.draw(delegation_forest.G, node_size=30, with_labels=False)
+            # plt.show()
+        elif delegation_graph_type == "competence_based-star":
+            delegations = du.delegation_graph_competence_based_attachment_simple(self, delegation_graph_args)
+            delegation_forest = DF.forest_from_delegations(delegations, viscosity=self.viscosity)
+            self.delegations = delegation_forest
+            # nx.draw(delegation_forest.G, node_size=30, with_labels=False)
+            # plt.show()
+        elif delegation_graph_type == "competence_based-graph":
+            delegations = du.delegation_graph_competence_based_attachment(self, delegation_graph_args)
+            delegation_forest = DF.forest_from_delegations(delegations, viscosity=self.viscosity)
+            self.delegations = delegation_forest
+            # nx.draw(delegation_forest.G, node_size=30, with_labels=False)
+            # plt.show()
+
+    def _run_delegation_mechanism(self, guru_chance, mechanism, args):
+        """
+        Run the given delegation mechanism to have voters delegate.
+        :param mechanism:
+        :param args:
+        :return:
+        """
         self.guru_chance = guru_chance
 
         self.total_delegation_cost = 0
@@ -212,24 +263,27 @@ class Election:
 
                 self.total_delegation_cost += cost
 
-    def prob_liquid(self):
+    def prob_liquid(self, viscosity=None):
         """
         Use dynamic programming to calculate the probability that the current delegations and competencies will select
         the correct outcome.
+        :param viscosity: If given, overrides default viscosity.
         :return:
         """
         assert self.network_is_set and self.competencies_is_set and self.delegations_is_set
 
-        if isinstance(self.viscosity, float):
-            delegations = self.delegations.get_delegation_list()
-            gurus = self.delegations.get_gurus()
-            weights = self.delegations.get_guru_weights()
+        v = self.viscosity
+        if viscosity:
+            v = viscosity
+
+        if isinstance(v, float):
+            weights = self.delegations.get_guru_weights(viscosity=v)
             comps = [self.competencies[w_idx] for w_idx in weights.keys()]
             weights = [weights[w_idx] for w_idx in weights.keys()]
             # TODO: transform into correct format
             # remove non-gurus to speed up computation?
             return self.prob_correct_approximate(comps, weights=weights)
-        elif isinstance(self.viscosity, int):
+        elif isinstance(v, int):
             return self.delegations.accuracy_of_forest(self.competencies)
 
     def prob_direct(self):
@@ -290,93 +344,41 @@ class Election:
         success_chance = num_correct / self.num_samples
         return success_chance
 
-    def prob_sortition(self, sortition_args, sortition_amount, sortition_method):
+    def get_optimal_alpha(self, num_alphas_to_test):
         """
-        Calculate the probability that voters chosen by some sortition mechanism will select the correct outcome
+        Do a very naive search of evenly distributed alpha values between (and including) 0 and 1.
+        Set num_alphas_to_test to 101 to search at each increment of 0.01
         :return:
         """
-        assert self.network_is_set and self.competencies_is_set
+        num_trials = 10
+        alphas_to_test = np.linspace(start=0, stop=1, num=num_alphas_to_test)
 
-        # if type(sortition_args) is tuple:
-        #     sortition_amount = sortition_args[0]
-        # elif type(sortition_args) is int or type(sortition_args) is float:
-        #     sortition_amount = sortition_args
-        # else:
-        #     raise ValueError("Must pass valid sortition arguments")
+        acc_results = []
+        max_idx = 0
+        max_adjusted_acc = 0
+        min_idx = 0
+        min_adjusted_acc = 1
 
-        if 0 < sortition_amount < 1:
-            num_voters = int(sortition_amount * self.n)
-        elif sortition_amount >= 1:
-            num_voters = int(sortition_amount)
-        else:
-            raise ValueError("Must pass in a positive value for sortition amount.")
+        for idx, a in enumerate(alphas_to_test):
+            accs = [self.prob_liquid(viscosity=a) for _ in range(num_trials)]
+            acc_results.append((np.mean(accs), np.std(accs)))
 
-        weights = None
-        if sortition_method == "random":
-            voter_competencies = random.sample(self.competencies, k=num_voters)
+            if np.mean(accs)-np.std(accs) > max_adjusted_acc:
+                max_idx = idx
+                max_adjusted_acc = np.mean(accs)-np.std(accs)
 
-        elif sortition_method == "weighted random":
-            voter_competencies = random.sample(self.competencies, k=num_voters)
-            weights = [math.log2(p / (1 - p)) for p in voter_competencies]
-            weights = [float(i) / sum(weights) for i in weights]
+            if np.mean(accs)+np.std(accs) < min_adjusted_acc:
+                min_idx = idx
+                min_adjusted_acc = np.mean(accs)+np.std(accs)
 
-        elif sortition_method == "most accurate":
-            all_competencies = sorted(self.competencies, reverse=True)
-            voter_competencies = all_competencies[0:num_voters]
+        # main question to answer is whether or not best alpha occurs away from one
+        # so return opt_alpha=1 if it is not significantly different by this test
+        # if there is a significant difference, return the highest accuracy alpha
 
-        elif sortition_method == "weighted most accurate":
-            all_competencies = sorted(self.competencies, reverse=True)
-            voter_competencies = all_competencies[0:num_voters]
-            weights = [math.log2(p / (1 - p)) for p in voter_competencies]
-            weights = [float(i) / sum(weights) for i in weights]
-        elif sortition_method == "continuous":
+        opt_alpha = alphas_to_test[max_idx]
+        # compare optimal with the situation when alpha is 1 (final result added)
+        if max_adjusted_acc <= acc_results[-1][0]+acc_results[-1][1]:
+            max_idx = len(alphas_to_test)-1
+            opt_alpha = 1
 
-            q = sortition_args[0]
-
-            # 1. sort voters by competency
-            all_competencies = sorted(self.competencies, reverse=True)
-
-            # 2. From most to least competent, swap idx with a random index greater than idx with probability q
-            # for i in range(len(all_competencies)):
-            # since we are only swapping with voters less accurate (further in list) we can stop after giving first
-            # num_voter voters a chance to swap with someone less competent
-            for i in range(num_voters):
-
-                # print(f"At voter {i}")
-
-                # so there is a q% chance of swapping with a less accurate voter
-                # so higher q means approaching a uniformly random set of voters
-                if random.random() < q:
-                    j = random.randint(i + 1, len(all_competencies) - 1)
-
-                    swap_value = all_competencies[i]
-                    all_competencies[i] = all_competencies[j]
-                    all_competencies[j] = swap_value
-
-                    # print(f"swapped {i} and {j} and this is a good spot for a breakpoint")
-
-            # 3. take first num_voters from resulting list
-            voter_competencies = all_competencies[0:num_voters]
-
-        else:
-            raise ValueError(f"Passed {sortition_method} as sortition_method which is not a supported value.")
-
-        return self.prob_correct_approximate(voter_competencies, weights)
-
-# if __name__ == "__main__":
-#     e = Election(n=15, num_samples=1000)
-#     e.set_network(network_type="complete")
-#     e.set_competencies(dist="gaussian", args=[0, 1, 0.5, 0.3])
-#     e.set_delegations(guru_chance=0.8, mechanism="random_better")
-#
-#     for num_samples in [100, 1000, 10000]:
-#         p_direct_exact = e.prob_direct_exact()
-#         p_direct_mc = e.prob_correct_approximate(e.competencies)
-#
-#         print(p_direct_exact)
-#         print(p_direct_mc)
-#         print("---__------------")
-#
-#
-#
-#     # p_liquid = e.prob_liquid()
+        return opt_alpha, acc_results[max_idx][0]
