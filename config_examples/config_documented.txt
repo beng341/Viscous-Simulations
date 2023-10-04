@@ -9,7 +9,7 @@
 # the prefix prepended to each output file
 experiment_name = "viscous_experiment"
 # number of random initializations to average results over
-trials = 10
+trials = 20
 # True iff accuracy of direct democracy should be calculated as part of the experiment
 calculate_direct_prob = True
 # True iff accuracy of liquid/viscous democracy should be calculated (probably should be True...)
@@ -20,28 +20,30 @@ calculate_liquid_prob = True
 output_path = "results"
 # how long each set of experiment parameters took to finish running
 cpu_time_ms = True
+chain_length = True
+grofman_distance = True
 
 [election]
 # total size of voting population
-num_voters = 60
+num_voters = 50
 # network that voters exist upon (pre-delegation)
 # often irrelevant; only matters when not focusing just on delegation graph
 # accepted values are "ER", "BA" or "custom", each with different parameter formats (see code)
 voter_network_type = "ER"
-voter_network_args = (0.1, )
+voter_network_args = (0.2, )
 voter_network_path = "no_path"
 # number of random samples to take when calculating accuracy; each sample is one simulated election
 num_samples = 1000
 # distribution of competence values that voters are drawn from
-competencies_dist = "gaussian"
-competencies_args = (0, 1, 0.5, 0.2)
+competencies_dist = "uniform"
+competencies_args = (0.5, 0.7)
 
 [delegation]
 # the heuristic should voters use to make their delegations; used only when delegating from an actual voter network
 delegation_mech = "random_better"
 delegation_args = ()
 # chance that any given voter will become a guru; used only when delegating from an actual voter network
-guru_chance = 0.6
+guru_chance = 0.2
 
 
 [viscosity]
@@ -50,6 +52,7 @@ guru_chance = 0.6
 skip_delegation = False
 # Whether or not to run trials to find the optimal alpha for a given network and voter setup
 # tests the given number of values, spaced evenly over [0,1] with the above number of samples
+# Ignores the value of alpha used elsewhere
 find_optimal_alpha = True
 num_alphas_to_test = 6
 # value of viscosity, must be between 0 and 1 (including 0 and 1)

@@ -319,3 +319,29 @@ def delegation_graph_competence_based_attachment(election, args):
             del_graph.add_edge(i, j)
     return delegations
 
+
+def delegation_distance_from_optimal_weights(election, viscosity=None):
+    """
+    Calculate the distance between Grofman's optimal weights and the current weights for voters of the given competence,
+    delegations, and alpha.
+    Difference we calculate is the l2 norm.
+    :param election:
+    :return:
+    """
+
+    num_voters = election.n
+
+    # should incorporate viscosity of the election if no viscosity given
+    real_weights = sorted(election.delegations.get_guru_weights(viscosity=viscosity).values(), reverse=True)
+
+    opt_weights = election.delegations.get_guru_accuracies(election.competencies).values()  # get current guru accuracies
+    opt_weights = [np.log(w / (1.0001 - w)) for w in opt_weights]  # optimal weight for each accuracy
+    opt_weights = sorted([num_voters * w / np.sum(opt_weights) for w in opt_weights], reverse=True)
+
+    # get difference of two lists
+    real_weights = np.array(real_weights)
+    opt_weights = np.array(opt_weights)
+
+    diff = np.sqrt(np.sum((real_weights - opt_weights) ** 2))
+
+    return diff

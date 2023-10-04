@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 
 import config
+import delegation_utils
 import utils.network_utils
 from Election import Election
 from utils import file_utils as fu
@@ -36,6 +37,12 @@ class Experiment:
         # the results the experiment will return
         self.calculate_liquid_prob = False
         self.calculate_direct_prob = False
+
+        self.calculate_avg_chain_length = False
+        self.calculate_grofman_distance = False
+        self.grofman_distances = []
+
+        self.avg_chain_sizes = []
 
         self.num_samples = 1000
 
@@ -102,8 +109,21 @@ class Experiment:
             if self.config_data["viscosity"]["find_optimal_alpha"]:
                 # find optimal alpha given the current competencies and delegation graph
                 alpha_opt, acc_opt = el.get_optimal_alpha(self.config_data["viscosity"]["num_alphas_to_test"])
-                print(f"Optimal alpha is {alpha_opt} giving accuracy {acc_opt}.")
+                dist_from_optimal = delegation_utils.delegation_distance_from_optimal_weights(el, viscosity=alpha_opt)
                 trial_results.append(alpha_opt)
+                trial_results.append(dist_from_optimal)
+
+            if self.calculate_avg_chain_length:
+                # Getting the average degree of the chains
+                avg_chain = 0
+                for i in range(self.num_voters):
+                    avg_chain += len(el.delegations.get_path_from_voter_to_guru(i, el.delegations.get_guru_of_voter(i)))
+                avg_chain = avg_chain / self.num_voters
+                self.avg_chain_sizes.append(avg_chain)
+
+            if self.calculate_grofman_distance:
+                dist = delegation_utils.delegation_distance_from_optimal_weights(el)
+                self.grofman_distances.append(dist)
 
             self.elections.append(el)
             self.results.append(trial_results)
@@ -174,19 +194,29 @@ def experiment_results_dict(config_data, experiment):
 
         # can get results of each election by looking at index 2 of each value within ex.results
         opt_alphas = []
+        opt_distances = []
         for ex in experiment:
             for r in ex.results:
                 opt_alphas.append(r[2])
+                opt_distances.append(r[3])
         from scipy.stats import mode
         opt_alpha = mode(opt_alphas)[0].tolist()[0]
         number_of_ones = opt_alphas.count(1)
 
         results["optimal_alpha"] = opt_alpha
         results["opt_alpha<1"] = (len(opt_alphas) - number_of_ones)/len(opt_alphas)
+        results["opt_alpha_dist_from_grofman"] = np.mean(opt_distances)
 
     if "cpu_time_ms" in config_data["output"] and config_data["output"]["cpu_time_ms"]:
         times = [ex.cpu_time for ex in experiment]
         results["cpu_time_ms"] = int(np.mean(times))
+
+    if "chain_length" in config_data["output"] and config_data["output"]["chain_length"]:
+        results["avg_chain_sizes"] = np.mean([ex.avg_chain_sizes for ex in experiment])
+
+    if "grofman_distance" in config_data["output"] and config_data["output"]["grofman_distance"]:
+        dists = [ex.grofman_distances for ex in experiment]
+        results["actual_alpha_dist_from_grofman"] = np.mean(dists)
 
     return results
 
@@ -228,6 +258,8 @@ def single_experiment_from_config(param_dict):
 
     ex.calculate_liquid_prob = param_dict["experiment"]["calculate_liquid_prob"]
     ex.calculate_direct_prob = param_dict["experiment"]["calculate_direct_prob"]
+    ex.calculate_avg_chain_length = param_dict["output"]["chain_length"]
+    ex.calculate_grofman_distance = param_dict["output"]["grofman_distance"]
 
     ex.num_samples = param_dict["election"]["num_samples"]
 

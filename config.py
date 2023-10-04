@@ -50,6 +50,8 @@ def _output_config(config):
     section_key = "output"
     results["output_path"] = ast.literal_eval(config.get(section_key, "output_path", fallback="results"))
     results["cpu_time_ms"] = ast.literal_eval(config.get(section_key, "cpu_time_ms", fallback="False"))
+    results["chain_length"] = ast.literal_eval(config.get("output", "chain_length", fallback="False"))
+    results["grofman_distance"] = ast.literal_eval(config.get("output", "grofman_distance", fallback="False"))
 
     return results
 
