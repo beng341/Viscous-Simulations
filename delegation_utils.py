@@ -77,9 +77,44 @@ def delegate_proportional_better(voter, network, competencies, delegations, args
     :param network:
     :param competencies:
     :param delegations:
-    :param args:
+    :param args: list containing True or False depending on whether or not the delegation probabilities should be weighted
     :return: Cost - number of pairwise comparisons required to implement this mechanism
     """
+    weighted = args[0]
+    neighbour_acc_pairs = [(competencies[n], n) for n in list(network.neighbors(voter))]
+    # scores = [accuracy_score(y_true=y_true, y_pred=y_pred, normalize=True) for y_pred in y_preds]
+
+    # gurus, guru_identities = get_gurus(delegations, return_boolean_only=False)
+    neighbour_gurus = {
+        j[1]: delegations.get_guru_of_voter(j[1]) for j in neighbour_acc_pairs
+    }
+    neighbour_guru_accs = {
+        j: competencies[g] for (j, g) in neighbour_gurus.items()
+    }
+    # record accuracy gain for each more accurate voter (my acc - your guru's acc)
+    # There should always be a non-zero number of voters with positive gain since we're selecting the least accurate
+    # we're recording "potential delegates" so we should record the accuracy of each voter's guru, not their own acc
+    gain = [(neighbour_guru_accs[neighbour_acc_pairs[j][1]] - competencies[voter], neighbour_acc_pairs[j][1]) for j in range(len(neighbour_acc_pairs)) if
+            neighbour_guru_accs[neighbour_acc_pairs[j][1]] > competencies[voter]]
+    if weighted:
+        guru_weights = delegations.get_guru_weights()
+        gain = [(g[0] / (guru_weights[neighbour_gurus[g[1]]]), g[1]) for g in gain]
+    gain_sum = sum([g[0] for g in gain])
+
+    del_probs = []
+    for g in gain:
+        if len(del_probs) == 0:
+            del_probs.append((g[0] / gain_sum, g[1]))
+        else:
+            # keep first index of del_probs as running sum so we can use random float for probabilistic selection
+            del_probs.append((del_probs[-1][0] + g[0] / gain_sum, g[1]))
+
+    prob = random.random()
+    for i in range(len(del_probs)):
+        if prob <= del_probs[i][0]:
+            if delegations.add_delegation(voter, del_probs[i][1]):
+                break
+
     return 0
 
 
