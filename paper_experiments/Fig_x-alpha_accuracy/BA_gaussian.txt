@@ -7,9 +7,9 @@
 
 [experiment]
 # the prefix prepended to each output file
-experiment_name = "ER_exponential"
+experiment_name = "BA_gaussian"
 # number of random initializations to average results over
-trials = 10
+trials = 30
 # True iff accuracy of direct democracy should be calculated as part of the experiment
 calculate_direct_prob = True
 # True iff accuracy of liquid/viscous democracy should be calculated (probably should be True...)
@@ -17,9 +17,11 @@ calculate_liquid_prob = True
 
 [output]
 # folder in which results of this experiment will be placed
-output_path = "results/Figure1"
+output_path = "paper_experiments/Fig_x-alpha_accuracy"
 # how long each set of experiment parameters took to finish running
 cpu_time_ms = True
+chain_length = True
+grofman_distance = True
 
 [election]
 # total size of voting population
@@ -27,18 +29,18 @@ num_voters = 100
 # network that voters exist upon (pre-delegation)
 # often irrelevant; only matters when not focusing just on delegation graph
 # accepted values are "ER", "BA" or "custom", each with different parameter formats (see code)
-voter_network_type = "ER"
-voter_network_args = (0.1, )
+voter_network_type = "BA"
+voter_network_args = (10, )
 voter_network_path = "no_path"
 # number of random samples to take when calculating accuracy; each sample is one simulated election
 num_samples = 1000
 # distribution of competence values that voters are drawn from
-competencies_dist = "exponential"
-competencies_args = [(0.1, ), (0.2, ), (0.3, ), (0.4, ), (0.5, ), (0.6, ), (0.7, ), (0.8, ), (0.9, )]
+competencies_dist = "gaussian"
+competencies_args = [(0, 1, 0.1, 0.05), (0, 1, 0.2, 0.05), (0, 1, 0.3, 0.05), (0, 1, 0.4, 0.05), (0, 1, 0.5, 0.05), (0, 1, 0.6, 0.05), (0, 1, 0.7, 0.05), (0, 1, 0.8, 0.05), (0, 1, 0.9, 0.05)]
 
 [delegation]
 # the heuristic should voters use to make their delegations; used only when delegating from an actual voter network
-delegation_mech = ["random_better", "proportional_better", "max"]
+delegation_mech = ["random_better", "max", "proportional_better", "proportional_weighted"]
 delegation_args = ()
 # chance that any given voter will become a guru; used only when delegating from an actual voter network
 guru_chance = 0.2
@@ -50,8 +52,11 @@ guru_chance = 0.2
 skip_delegation = False
 # Whether or not to run trials to find the optimal alpha for a given network and voter setup
 # tests the given number of values, spaced evenly over [0,1] with the above number of samples
-find_optimal_alpha = True
+find_optimal_alpha = False
 num_alphas_to_test = 11
+# How many trials to average over at each alpha when computing optimal alpha
+# (Note: Each trial still uses the num_samples parameter above)
+optimal_alpha_search_trials = 30
 # value of viscosity, must be between 0 and 1 (including 0 and 1)
 alpha = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1]
 # alpha = 0.25
