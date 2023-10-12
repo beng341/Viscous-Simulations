@@ -101,6 +101,7 @@ def _viscosity_config(config):
     results["skip_delegation"] = ast.literal_eval(config.get(section_key, "skip_delegation", fallback="True"))
     results["find_optimal_alpha"] = ast.literal_eval(config.get(section_key, "find_optimal_alpha", fallback="True"))
     results["num_alphas_to_test"] = ast.literal_eval(config.get(section_key, "num_alphas_to_test", fallback="101"))
+    results["optimal_alpha_search_trials"] = ast.literal_eval(config.get(section_key, "optimal_alpha_search_trials", fallback="10"))
     results["alpha"] = ast.literal_eval(config.get(section_key, "alpha", fallback="1"))
     results["delegation_graph_type"] = ast.literal_eval(config.get(section_key, "delegation_graph_type", fallback="stars_and_chains"))
     results["delegation_graph_args"] = ast.literal_eval(config.get(section_key, "delegation_graph_args", fallback="[]"))

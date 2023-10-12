@@ -352,13 +352,12 @@ class Election:
         success_chance = num_correct / self.num_samples
         return success_chance
 
-    def get_optimal_alpha(self, num_alphas_to_test):
+    def get_optimal_alpha(self, num_alphas_to_test, trials_to_run=10):
         """
         Do a very naive search of evenly distributed alpha values between (and including) 0 and 1.
         Set num_alphas_to_test to 101 to search at each increment of 0.01
         :return:
         """
-        num_trials = 10
         alphas_to_test = np.linspace(start=0, stop=1, num=num_alphas_to_test)
 
         acc_results = []
@@ -368,7 +367,7 @@ class Election:
         min_adjusted_acc = 1
 
         for idx, a in enumerate(alphas_to_test):
-            accs = [self.prob_liquid(viscosity=a) for _ in range(num_trials)]
+            accs = [self.prob_liquid(viscosity=a) for _ in range(trials_to_run)]
             acc_results.append((np.mean(accs), np.std(accs)))
 
             if np.mean(accs)-np.std(accs) > max_adjusted_acc:
