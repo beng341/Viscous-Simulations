@@ -27,8 +27,8 @@ num_voters = 100
 # network that voters exist upon (pre-delegation)
 # often irrelevant; only matters when not focusing just on delegation graph
 # accepted values are "ER", "BA" or "custom", each with different parameter formats (see code)
-voter_network_type = "BA"
-voter_network_args = (10, )
+voter_network_type = "ER"
+voter_network_args = (0.1, )
 voter_network_path = "no_path"
 # number of random samples to take when calculating accuracy; each sample is one simulated election
 num_samples = 1000
