@@ -239,7 +239,15 @@ class Election:
                                                            network=self.network,
                                                            competencies=self.competencies,
                                                            delegations=self.delegations,
-                                                           args=args)
+                                                           args=[False])
+
+                if mechanism == "proportional_weighted":
+                    # delegate to a more competent neighbour with probability proportional to their weight and competence
+                    cost = du.delegate_proportional_better(voter=i,
+                                                           network=self.network,
+                                                           competencies=self.competencies,
+                                                           delegations=self.delegations,
+                                                           args=[True])
 
                 if mechanism == "confidence_based":
                     cost = du.delegate_confidence_based(voter=i,

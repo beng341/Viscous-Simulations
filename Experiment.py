@@ -203,7 +203,10 @@ def experiment_results_dict(config_data, experiment):
         opt_alpha = mode(opt_alphas)[0].tolist()[0]
         number_of_ones = opt_alphas.count(1)
 
+        # most common optimal alpha value
         results["optimal_alpha"] = opt_alpha
+
+        # fraction of trials in which the optimal value of alpha was less than 1
         results["opt_alpha<1"] = (len(opt_alphas) - number_of_ones)/len(opt_alphas)
         results["opt_alpha_dist_from_grofman"] = np.mean(opt_distances)
 

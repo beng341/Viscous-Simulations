@@ -40,7 +40,7 @@ competencies_args = (0.5, 0.7)
 
 [delegation]
 # the heuristic should voters use to make their delegations; used only when delegating from an actual voter network
-delegation_mech = "random_better"
+delegation_mech = "proportional_weighted"
 delegation_args = ()
 # chance that any given voter will become a guru; used only when delegating from an actual voter network
 guru_chance = 0.2
@@ -53,11 +53,11 @@ skip_delegation = False
 # Whether or not to run trials to find the optimal alpha for a given network and voter setup
 # tests the given number of values, spaced evenly over [0,1] with the above number of samples
 # Ignores the value of alpha used elsewhere
-find_optimal_alpha = True
+find_optimal_alpha = False
 num_alphas_to_test = 6
 # value of viscosity, must be between 0 and 1 (including 0 and 1)
-alpha = [0, 0.2, 0.4, 0.6, 0.8, 1]
-# alpha = 0.25
+# alpha = [0, 0.2, 0.4, 0.6, 0.8, 1]
+alpha = 1
 # what method to use to create the delegation graph
 # see code for acceptable values
 # currently: "stars_and_chains", "competence_based-star", "competence_based-graph"
