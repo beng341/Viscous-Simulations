@@ -127,6 +127,7 @@ def all_experiment_params_from_config_data(config_data):
     if len(multi_value_params) > 0:
         import itertools
         keys, values = zip(*multi_value_params.items())
+        values = [sorted(v) for v in values]
         all_combos = [dict(zip(keys, v)) for v in itertools.product(*values)]
     else:
         # if each param has only a single value

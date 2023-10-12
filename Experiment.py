@@ -320,6 +320,8 @@ def run_single_experiment(experiment):
     print(f"Starting experiment with {experiment.trials} trials")
     for results in experiment.run(verbose=False):
         iteration += 1
+        if iteration % 5 == 0:
+            print(f"Finished trial {iteration} of {experiment.trials}")
     experiment.cpu_time = int(1000*(time.time() - start_time))
 
 
