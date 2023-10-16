@@ -108,9 +108,11 @@ class Experiment:
 
             if self.config_data["viscosity"]["find_optimal_alpha"]:
                 # find optimal alpha given the current competencies and delegation graph
-                alpha_opt, acc_opt = el.get_optimal_alpha(self.config_data["viscosity"]["num_alphas_to_test"], trials_to_run=self.config_data["viscosity"]["optimal_alpha_search_trials"])
+                alpha_opt, opt_acc, opt_acc_std = el.get_optimal_alpha(self.config_data["viscosity"]["num_alphas_to_test"], trials_to_run=self.config_data["viscosity"]["optimal_alpha_search_trials"])
                 dist_from_optimal = delegation_utils.delegation_distance_from_optimal_weights(el, viscosity=alpha_opt)
                 trial_results.append(alpha_opt)
+                trial_results.append(opt_acc)
+                trial_results.append(opt_acc_std)
                 trial_results.append(dist_from_optimal)
 
             if self.calculate_avg_chain_length:
@@ -195,19 +197,27 @@ def experiment_results_dict(config_data, experiment):
         # can get results of each election by looking at index 2 of each value within ex.results
         opt_alphas = []
         opt_distances = []
+        opt_accs = []
+        opt_acc_stds = []
         for ex in experiment:
             for r in ex.results:
                 opt_alphas.append(r[2])
-                opt_distances.append(r[3])
+                opt_accs.append(r[3])
+                opt_acc_stds.append(r[4])
+                opt_distances.append(r[5])
         from scipy.stats import mode
         opt_alpha = mode(opt_alphas)[0].tolist()[0]
+        opt_alpha_acc = np.mean(opt_accs)
+        opt_acc_std = np.mean(opt_acc_stds)
         number_of_ones = opt_alphas.count(1)
 
         # most common optimal alpha value
         results["optimal_alpha"] = opt_alpha
+        results["opt_alpha<1"] = (len(opt_alphas) - number_of_ones)/len(opt_alphas)
+        results["optimal_alpha_liquid_acc"] = opt_alpha_acc
+        results["optimal_alpha_liquid_acc_std"] = opt_acc_std
 
         # fraction of trials in which the optimal value of alpha was less than 1
-        results["opt_alpha<1"] = (len(opt_alphas) - number_of_ones)/len(opt_alphas)
         results["opt_alpha_dist_from_grofman"] = np.mean(opt_distances)
 
     if "cpu_time_ms" in config_data["output"] and config_data["output"]["cpu_time_ms"]:

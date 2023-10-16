@@ -388,4 +388,4 @@ class Election:
             max_idx = len(alphas_to_test)-1
             opt_alpha = 1
 
-        return opt_alpha, acc_results[max_idx][0]
+        return opt_alpha, acc_results[max_idx][0], acc_results[max_idx][1]

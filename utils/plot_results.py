@@ -1,3 +1,5 @@
+import collections
+
 import matplotlib.pyplot as plt
 import pandas as pd
 import ast
@@ -125,10 +127,15 @@ def plot_rows(df, series_indices, row_labels, x_range_row, use_std=True):
 
     # should get all values in first row (not column with the label) and convert to the correct type (int, tuple, etc)
     # these values are used for setting the x coordinates, will need to be done manually for each different experiment
-    first_row = df.iloc[x_range_row].tolist()
-    first_row = [ast.literal_eval(item) if type(item) is str else item for item in first_row]
+    if x_range_row is None:
+        x_values = None
+    elif isinstance(x_range_row, collections.Iterable):
+        x_values = x_range_row
+    else:
+        first_row = df.iloc[x_range_row].tolist()
+        first_row = [ast.literal_eval(item) if type(item) is str else item for item in first_row]
 
-    x_values = first_row
+        x_values = first_row
 
     #########
     ### Graph generation starts here

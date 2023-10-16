@@ -38,7 +38,6 @@ class forest:
             return False
         if self.get_guru_of_voter(j) == i and i != j:
             # i cannot delegate to someone who has i as a guru, would cause a cycle
-            print(f"{i} cannot delegate to someone who has {i} as a guru, would cause a cycle")
             return False
 
         # remove any other delegations i is making
