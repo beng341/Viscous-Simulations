@@ -9,13 +9,13 @@ import os
 import configparser
 import numpy as np
 
-def load_results_dataframe(path):
+def load_results_dataframe(path, header=None):
     """
     Load a csv file output from running an experiment and return as a DataFrame
     :param path:
     :return:
     """
-    df = pd.read_csv(path, index_col=0, header=None)
+    df = pd.read_csv(path, index_col=0, header=header)
     return df
 
 
@@ -98,7 +98,7 @@ def filter_df_to_match_values(df, row_values_to_match, row_indices_to_filter_on)
     return filtered_df
 
 
-def plot_from_multiple_experiment_variables(df, row_indices_to_filter, series_indices_to_add, row_labels, x_range_row, col_values_to_include=None, use_std=True, show_plot=False):
+def plot_from_multiple_experiment_variables(df, row_indices_to_filter, series_indices_to_add, row_labels, x_range_row, col_values_to_include=None, use_std=True, show_plot=False, params=None):
     """
 
     :param df:
@@ -108,13 +108,13 @@ def plot_from_multiple_experiment_variables(df, row_indices_to_filter, series_in
 
     for idx, filtered_df in enumerate(filtered_dfs):
 
-        plot_rows(filtered_df, series_indices=series_indices_to_add, row_labels=[row_labels[idx]], x_range_row=x_range_row, use_std=use_std)
+        plot_rows(filtered_df, series_indices=series_indices_to_add, row_labels=[row_labels[idx]], x_range_row=x_range_row, use_std=use_std, params=params)
 
     if show_plot:
         plt.show()
 
 
-def plot_rows(df, series_indices, row_labels, x_range_row, use_std=True):
+def plot_rows(df, series_indices, row_labels, x_range_row, use_std=True, params=None):
     """
     Plot one or more rows from the given dataframe.
     :param df:
@@ -151,10 +151,32 @@ def plot_rows(df, series_indices, row_labels, x_range_row, use_std=True):
         if x_values is None:
             x_values = range(len(s))
 
+        if params:
+            for name, value in params.items():
+
+                if name == "alpha":
+                    from cycler import cycler
+                    import matplotlib as mpl
+                    to_rgba = mpl.colors.ColorConverter().to_rgba  #
+                    color_list = []
+                    for i, col in enumerate(plt.rcParams['axes.prop_cycle']):
+                        color_list.append(to_rgba(col['color'], value))
+                    plt.rcParams['axes.prop_cycle'] = cycler(color=color_list)
+                else:
+                    plt.rcParams[name] = value
+            # from cycler import cycler
+            # import matplotlib as mpl
+            # to_rgba = mpl.colors.ColorConverter().to_rgba  #
+            # color_list = []
+            # for i, col in enumerate(plt.rcParams['axes.prop_cycle']):
+            #     color_list.append(to_rgba(col['color'], 0.1))
+            # plt.rcParams['axes.prop_cycle'] = cycler(color=color_list)
+
+
         if use_std:
-            plt.errorbar(x_values, s, yerr=std_rows[idx], linewidth=1, elinewidth=0.8, label=row_labels[idx])
+            plt.errorbar(x_values, s, yerr=std_rows[idx], elinewidth=0.8, label=row_labels[idx])
         else:
-            plt.plot(x_values, s, label=row_labels[idx], linewidth=1)
+            plt.plot(x_values, s, label=row_labels[idx])
 
 
 def make_liquid_sortition_plot():
