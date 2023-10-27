@@ -88,7 +88,7 @@ def save_detailed_results(experiments, config_data, exp_name):
         changed_params = [f"{k}={v}" for k, v in unique_values.items()]
         unique_string = "-".join(changed_params)
 
-        results_data = {"Guru Accuracies": [], "Guru Weights": []}
+        results_data = {"Guru Accuracies": [], "Guru Weights": [], "Optimal Alpha": []}
 
         # Collect information from each individual election within each experiment
         for el in ex.elections:
@@ -100,6 +100,10 @@ def save_detailed_results(experiments, config_data, exp_name):
             guru_weights = el.delegations.get_guru_weights()
             guru_weight_pairs = [(idx, round(weight, 3)) for idx, weight in guru_weights.items()]
             results_data["Guru Weights"].append(guru_weight_pairs)
+
+            if len(el.optimal_alphas) > 0:
+                alpha_opts = el.optimal_alphas
+                results_data["Optimal Alpha"].append(alpha_opts)
 
         # Output a single file for each Experiment that was run
         df = pd.DataFrame.from_dict(results_data)
