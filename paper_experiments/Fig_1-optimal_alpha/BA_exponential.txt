@@ -9,7 +9,7 @@
 # the prefix prepended to each output file
 experiment_name = "BA_exponential"
 # number of random initializations to average results over
-trials = 30
+trials = 300
 # True iff accuracy of direct democracy should be calculated as part of the experiment
 calculate_direct_prob = True
 # True iff accuracy of liquid/viscous democracy should be calculated (probably should be True...)
@@ -17,7 +17,7 @@ calculate_liquid_prob = True
 
 [output]
 # folder in which results of this experiment will be placed
-output_path = "paper_experiments/Fig_1-optimal_alpha"
+output_path = "paper_experiments/Fig_1-optimal_alpha/long"
 # how long each set of experiment parameters took to finish running
 cpu_time_ms = True
 chain_length = True
