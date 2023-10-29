@@ -9,7 +9,8 @@ import config
 from utils import file_utils as fu
 
 # config_path = os.getcwd() + "/config_examples/er_config.txt"
-config_path = os.getcwd() + "/experiments/competence_variation/random_better_gaussian.txt"
+# config_path = os.getcwd() + "/experiments/competence_variation/random_better_gaussian.txt"
+config_path = os.getcwd() + "/paper_experiments/Fig_1-optimal_alpha/BA_gaussian.txt"
 
 s = sys.argv
 if len(sys.argv) > 1:

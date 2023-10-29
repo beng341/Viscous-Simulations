@@ -50,7 +50,6 @@ def make_heatmap(df, del_method, title, out_path):
     plt.close()
 
 
-
 # path = "experiments/competence_variation/experiment-2023-10-18_12-22-21-454787-random_better_gaussian-competence_variation/experiment-2023-10-18_12-22-21-454787-random_better_gaussian-competence_variation.csv"
 # df = plt_util.load_results_dataframe(path, header=0)
 
@@ -58,8 +57,12 @@ out_prefix = "experiments/competence_variation/plots/ER-acc-"
 del_methods = ["random_better", "max", "proportional_better", "proportional_weighted"]
 for del_method in del_methods:
     path = "paper_experiments/Fig_x-alpha_accuracy/experiment-2023-10-12_16-53-39-516246-competencies_args-delegation_mech-alpha-name=ER_gaussian/experiment-2023-10-12_16-53-39-516246-competencies_args-delegation_mech-alpha-name=ER_gaussian.csv"
+
+
     df = plt_util.load_results_dataframe(path)
     df = plt_util.filter_df_to_match_values(df, [del_method], [1])
+
+
     make_heatmap(df, del_method=del_method, title=f"Delegation Accuracy - {del_method}", out_path=f"{out_prefix}{del_method}")
 
 

@@ -22,6 +22,7 @@ output_path = "paper_experiments/Fig_1-optimal_alpha/long"
 cpu_time_ms = True
 chain_length = True
 grofman_distance = True
+individual_details = True
 
 [election]
 # total size of voting population

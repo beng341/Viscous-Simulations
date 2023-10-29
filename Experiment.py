@@ -110,6 +110,7 @@ class Experiment:
                 # find optimal alpha given the current competencies and delegation graph
                 alpha_opt, opt_acc, opt_acc_std = el.get_optimal_alpha(self.config_data["viscosity"]["num_alphas_to_test"], trials_to_run=self.config_data["viscosity"]["optimal_alpha_search_trials"])
                 dist_from_optimal = delegation_utils.delegation_distance_from_optimal_weights(el, viscosity=alpha_opt)
+                el.optimal_alphas.append(alpha_opt)
                 trial_results.append(alpha_opt)
                 trial_results.append(opt_acc)
                 trial_results.append(opt_acc_std)
