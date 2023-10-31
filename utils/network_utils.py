@@ -102,66 +102,6 @@ def generate_many_networks(save_statistics=True):
     return networks
 
 
-def sample_network(network, num_nodes, num_samples):
-    """
-
-    :param network:
-    :param num_nodes:
-    :param num_samples:
-    :return:
-    """
-    from littleballoffur import MetropolisHastingsRandomWalkSampler
-
-    sampler = MetropolisHastingsRandomWalkSampler(number_of_nodes=num_nodes)
-    new_graphs = [sampler.sample(network) for _ in range(num_samples)]
-
-    return new_graphs
-
-
-def make_sampled_networks():
-    """
-
-    :return:
-    """
-
-    NUM_SAMPLES = 1000
-    NODES = 300
-
-    network_name = "athletes-300-nodes"
-    input_network_path = "data/Larger-Networks/gemsec_facebook_dataset/athletes_edge.edges"
-    output_path = "data/sampled/athletes/300-spartans-1000-fights"
-    edges = read_network_file(input_network_path)
-    dg = nx.DiGraph()
-    dg.add_edges_from(edges)
-
-    print(f"# nodes originally: {len(dg.nodes)}")
-
-    # convert the directed graph to undirected and ensure we are looking at only the largest connected component
-    graph_to_sample = dg.to_undirected()
-    Gcc = sorted(nx.connected_components(graph_to_sample), key=len, reverse=True)
-    graph_to_sample = graph_to_sample.subgraph(Gcc[0])
-    graph_to_sample = validate_network(graph_to_sample)
-
-    print(f"# nodes in largest component: {len(dg.nodes)}")
-    num_nodes = min(NODES, len(dg.nodes))
-
-    sampled_networks = sample_network(graph_to_sample, num_nodes=num_nodes, num_samples=NUM_SAMPLES)
-    # now we have undirected sampled networks
-    # convert those to directed networks using the original digraph
-    # sampled_digraphs = [dg.subgraph(list(sample.nodes)) for sample in sampled_networks]
-
-    # for sample in sampled_digraphs:
-    for idx, sample in enumerate(sampled_networks):
-        sample = validate_network(sample)
-        sample.name = f"{idx}-sampled-{network_name}"
-
-        save_network_to_file(path=output_path, network=sample)
-
-    # data_labels = ["network name", "neighbour_degree", "connectivity", "radius"]
-
-    save_network_statistics(sampled_networks, output_path, network_name)
-
-
 def save_statistics_of_existing_networks():
     """
     Save the network statistics of networks in a given folder. Save the file to the existing folder.
