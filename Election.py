@@ -24,6 +24,7 @@ class Election:
         self.competencies_is_set = False
         self.competencies_are_placed = False
         self.viscosity = config["viscosity"]["alpha"]
+        self.optimal_alphas = []
         self.delegations = forest(self.n, network=self.network, viscosity=self.viscosity)
         self.total_delegation_cost = 0
         self.delegations_is_set = False

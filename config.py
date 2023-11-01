@@ -52,6 +52,7 @@ def _output_config(config):
     results["cpu_time_ms"] = ast.literal_eval(config.get(section_key, "cpu_time_ms", fallback="False"))
     results["chain_length"] = ast.literal_eval(config.get("output", "chain_length", fallback="False"))
     results["grofman_distance"] = ast.literal_eval(config.get("output", "grofman_distance", fallback="False"))
+    results["individual_details"] = ast.literal_eval(config.get("output", "individual_details", fallback="True"))
 
     return results
 

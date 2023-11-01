@@ -2,14 +2,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 import pandas as pd
 import utils.plot_results as plt_util
+import os
 
-
-# Write as a script first
-
-
-# 0. Set up plot environment
-fig, axs = plt.subplots(nrows=2, ncols=3, figsize=(12, 6))
-ax2s = []
 
 def draw_single_series(df, use_std=False, row_labels=[], col_values_to_include=dict(), rows_to_group_by=[], x_range_row=0, y_val_rows=[], params=None):
     """
@@ -28,7 +22,7 @@ def draw_single_series(df, use_std=False, row_labels=[], col_values_to_include=d
                                                      params=params)
 
 
-def add_plot_from_path(ax, path, include_accuracy=True):
+def add_plot_from_path(ax, path, ax2s, include_accuracy=True):
     """
     Draw (1,1) positioned plot -- the top left one.
     :param annealing_in_data: True iff the data at the given path is an experiment that was run using annealing.
@@ -37,21 +31,11 @@ def add_plot_from_path(ax, path, include_accuracy=True):
 
     plt.sca(ax)
     # 1.0 Load data for first subplot
-    # path = "paper_results/figure_1/uniform/experiment-2021-12-13_18-48-45-250295-direct_participation_chance-delegation_mech-name=uniform-ER-small/experiment-2021-12-13_18-48-45-250295-direct_participation_chance-delegation_mech-name=uniform-ER-small.csv"
-    # path = "paper_results/figure_1/uniform/experiment-2021-12-16_00-59-45-329117-direct_participation_chance-delegation_mech-name=uniform-ER-small/experiment-2021-12-16_00-59-45-329117-direct_participation_chance-delegation_mech-name=uniform-ER-small.csv"
     df = plt_util.load_results_dataframe(path)
 
-    # # Draw each individual series
-    # draw_single_series(df,
-    #                    row_labels=["Direct"],
-    #                    col_values_to_include={1: ["max"]},
-    #                    rows_to_group_by=[1],
-    #                    x_range_row=[0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
-    #                    y_val_rows=[2])
     rc_param_dict = {
         "lines.marker": ".",
         "lines.linewidth": "1",
-        # "alpha": 1
     }
 
     draw_single_series(df,
@@ -128,130 +112,209 @@ def add_plot_from_path(ax, path, include_accuracy=True):
                            params=rc_param_dict)
 
 
-# Draw (0, 0) plot for uniform ER
-path = "paper_experiments/Fig_1-optimal_alpha/experiment-2023-10-12_15-22-30-208920-competencies_args-delegation_mech-name=ER_uniform/experiment-2023-10-12_15-22-30-208920-competencies_args-delegation_mech-name=ER_uniform.csv"
-ax2s.append(axs[0, 0].twinx())
-add_plot_from_path(axs[0, 0], path)
+def draw_competence_results():
+    # 0. Set up plot environment
+    fig, axs = plt.subplots(nrows=2, ncols=3, figsize=(12, 6))
+    ax2s = []
 
-# Draw (0, 1) plot for gaussian ER
-path = "paper_experiments/Fig_1-optimal_alpha/experiment-2023-10-12_15-22-30-208920-competencies_args-delegation_mech-name=ER_uniform/experiment-2023-10-12_15-22-30-208920-competencies_args-delegation_mech-name=ER_uniform.csv"
-ax2s.append(axs[0, 1].twinx())
-add_plot_from_path(axs[0, 1], path)
-#
-# Draw (0, 2) plot for exponential ER
-path = "paper_experiments/Fig_1-optimal_alpha/experiment-2023-10-12_15-23-13-231811-competencies_args-delegation_mech-name=ER_exponential/experiment-2023-10-12_15-23-13-231811-competencies_args-delegation_mech-name=ER_exponential.csv"
-ax2s.append(axs[0, 2].twinx())
-add_plot_from_path(axs[0, 2], path)
+    # Draw (0, 0) plot for uniform ER
+    path = "paper_experiments/Fig_1-optimal_alpha/experiment-2023-10-12_15-22-30-208920-competencies_args-delegation_mech-name=ER_uniform/experiment-2023-10-12_15-22-30-208920-competencies_args-delegation_mech-name=ER_uniform.csv"
+    ax2s.append(axs[0, 0].twinx())
+    add_plot_from_path(axs[0, 0], path, ax2s)
 
-# Draw (1, 0) plot for uniform BA
-path = "paper_experiments/Fig_1-optimal_alpha/experiment-2023-10-12_12-37-32-519637-competencies_args-delegation_mech-name=BA_uniform/experiment-2023-10-12_12-37-32-519637-competencies_args-delegation_mech-name=BA_uniform.csv"
-ax2s.append(axs[1, 0].twinx())
-add_plot_from_path(axs[1, 0], path)
+    # Draw (0, 1) plot for gaussian ER
+    path = "paper_experiments/Fig_1-optimal_alpha/experiment-2023-10-12_15-22-30-208920-competencies_args-delegation_mech-name=ER_uniform/experiment-2023-10-12_15-22-30-208920-competencies_args-delegation_mech-name=ER_uniform.csv"
+    ax2s.append(axs[0, 1].twinx())
+    add_plot_from_path(axs[0, 1], path, ax2s)
+    #
+    # Draw (0, 2) plot for exponential ER
+    path = "paper_experiments/Fig_1-optimal_alpha/experiment-2023-10-12_15-23-13-231811-competencies_args-delegation_mech-name=ER_exponential/experiment-2023-10-12_15-23-13-231811-competencies_args-delegation_mech-name=ER_exponential.csv"
+    ax2s.append(axs[0, 2].twinx())
+    add_plot_from_path(axs[0, 2], path, ax2s)
 
-# Draw (1, 1) plot for gaussian BA
-path = "paper_experiments/Fig_1-optimal_alpha/experiment-2023-10-12_12-39-01-005404-competencies_args-delegation_mech-name=BA_gaussian/experiment-2023-10-12_12-39-01-005404-competencies_args-delegation_mech-name=BA_gaussian.csv"
-ax2s.append(axs[1, 1].twinx())
-add_plot_from_path(axs[1, 1], path)
+    # Draw (1, 0) plot for uniform BA
+    path = "paper_experiments/Fig_1-optimal_alpha/experiment-2023-10-12_12-37-32-519637-competencies_args-delegation_mech-name=BA_uniform/experiment-2023-10-12_12-37-32-519637-competencies_args-delegation_mech-name=BA_uniform.csv"
+    ax2s.append(axs[1, 0].twinx())
+    add_plot_from_path(axs[1, 0], path, ax2s)
 
-# Draw (1, 2) plot for exponential BA
-path = "paper_experiments/Fig_1-optimal_alpha/experiment-2023-10-12_14-21-09-546160-competencies_args-delegation_mech-name=BA_exponential/experiment-2023-10-12_14-21-09-546160-competencies_args-delegation_mech-name=BA_exponential.csv"
-ax2s.append(axs[1, 2].twinx())
-add_plot_from_path(axs[1, 2], path)
+    # Draw (1, 1) plot for gaussian BA
+    path = "paper_experiments/Fig_1-optimal_alpha/experiment-2023-10-12_12-39-01-005404-competencies_args-delegation_mech-name=BA_gaussian/experiment-2023-10-12_12-39-01-005404-competencies_args-delegation_mech-name=BA_gaussian.csv"
+    ax2s.append(axs[1, 1].twinx())
+    add_plot_from_path(axs[1, 1], path, ax2s)
 
-
-#####################################################
-#       Add all non-data elements to figure
-#####################################################
-
-
-
-# Apply some transformations to all subplots
-y_range = (0, 1)
-for (x, y), ax in np.ndenumerate(axs):
-    plt.sca(ax)
-    ax.set_ylim(y_range)
-    ax.grid(visible=True, axis="y", alpha=0.6)
-    ax.set_xticklabels([])
-    ax.set_yticklabels([])
-
-    # First Col
-    if y == 0:
-        # y_axis_label = "opt_alpha"
-        y_axis_label = "% alpha != 1"
-        plt.ylabel(y_axis_label)
-        plt.yticks(ticks=[0, 0.2, 0.4, 0.6, 0.8, 1], labels=[0, 0.2, 0.4, 0.6, 0.8, 1])
+    # Draw (1, 2) plot for exponential BA
+    path = "paper_experiments/Fig_1-optimal_alpha/experiment-2023-10-12_14-21-09-546160-competencies_args-delegation_mech-name=BA_exponential/experiment-2023-10-12_14-21-09-546160-competencies_args-delegation_mech-name=BA_exponential.csv"
+    ax2s.append(axs[1, 2].twinx())
+    add_plot_from_path(axs[1, 2], path, ax2s)
 
 
-    # Last Row
-    if x == 1:
-        x_axis_label = "Competence Mean"
-        plt.xlabel(x_axis_label)
-        plt.xticks(ticks=[0, 0.2, 0.4, 0.6, 0.8, 1], labels=[0, 0.2, 0.4, 0.6, 0.8, 1])
+    #####################################################
+    #       Add all non-data elements to figure
+    #####################################################
 
-    # Last Col
-    if y == 2:
-        if x == 0:
-            ax2s[2].set_ylabel("Group Accuracy")
+    # Apply some transformations to all subplots
+    y_range = (0, 1)
+    for (x, y), ax in np.ndenumerate(axs):
+        plt.sca(ax)
+        ax.set_ylim(y_range)
+        ax.grid(visible=True, axis="y", alpha=0.6)
+        ax.set_xticklabels([])
+        ax.set_yticklabels([])
+
+        # First Col
+        if y == 0:
+            # y_axis_label = "opt_alpha"
+            y_axis_label = "% alpha != 1"
+            plt.ylabel(y_axis_label)
+            plt.yticks(ticks=[0, 0.2, 0.4, 0.6, 0.8, 1], labels=[0, 0.2, 0.4, 0.6, 0.8, 1])
+
+
+        # Last Row
         if x == 1:
-            ax2s[5].set_ylabel("Group Accuracy")
+            x_axis_label = "Competence Mean"
+            plt.xlabel(x_axis_label)
+            plt.xticks(ticks=[0, 0.2, 0.4, 0.6, 0.8, 1], labels=[0, 0.2, 0.4, 0.6, 0.8, 1])
 
-# Set row annotations
-rows = ["ER Networks", "BA Networks"]
+        # Last Col
+        if y == 2:
+            if x == 0:
+                ax2s[2].set_ylabel("Group Accuracy")
+            if x == 1:
+                ax2s[5].set_ylabel("Group Accuracy")
 
-pad = 3
-for ax, row in zip(axs[:,0], rows):
-    ax.annotate(row, xy=(0, 0.5), xytext=(-ax.yaxis.labelpad - pad, 0),
-                xycoords=ax.yaxis.label, textcoords='offset points',
-                size=14, ha='right', va='center', rotation=90)
+    # Set row annotations
+    rows = ["ER Networks", "BA Networks"]
 
-# # Set 1st row label and ticks
-# plt.sca(axs[0, 0])
-# y_axis_label = "group accuracy"
-# plt.ylabel(y_axis_label)
-# x_axis_label = "direct participation"
-# plt.xlabel(x_axis_label)
-#
-# # Set 2nd row label
-# plt.sca(axs[1, 0])
-# y_axis_label = "group accuracy"
-# plt.ylabel(y_axis_label)
-#
-# # Set 3rd row label
-# plt.sca(axs[2, 0])
-# y_axis_label = "group accuracy"
-# plt.ylabel(y_axis_label)
+    pad = 3
+    for ax, row in zip(axs[:,0], rows):
+        ax.annotate(row, xy=(0, 0.5), xytext=(-ax.yaxis.labelpad - pad, 0),
+                    xycoords=ax.yaxis.label, textcoords='offset points',
+                    size=14, ha='right', va='center', rotation=90)
+
+    # Set 1st column title
+    plt.sca(axs[0, 0])
+    plt.title("Uniform")
+
+    # Set 2nd column title
+    plt.sca(axs[0, 1])
+    plt.title("Gaussian")
+
+    # Set 3rd column title
+    plt.sca(axs[0, 2])
+    plt.title("Exponential")
+
+    for a in fig.axes:
+        print(f"# lines: {len(a.lines)}")
+
+    lines, labels = fig.axes[4].get_legend_handles_labels()
+    print(labels)
+    fig.legend(lines, labels, loc='center', bbox_to_anchor=(0.5, 0.03), ncol=5)
+
+    # fig.title("Placeholder")
+    fig.tight_layout()
+    fig.subplots_adjust(bottom=0.15)
+
+    plt.show()
 
 
-# Set 1st column title
-plt.sca(axs[0, 0])
-plt.title("Uniform")
+def plot_optimal_alpha_heatmap():
+    """
+
+    :return:
+    """
+
+    result_folders = [
+        "paper_experiments/Fig_1-optimal_alpha/experiment-2023-10-25_17-39-46-087868-competencies_args-delegation_mech-name=BA_gaussian/detailed_results"]
+    del_mechs = ["delegation_mech=max", "delegation_mech=random_better", "delegation_mech=proportional_better",
+                 "delegation_mech=proportional_weighted"]
+    # results_folder_path = "paper_experiments/Fig_1-optimal_alpha/experiment-2023-10-25_17-39-46-087868-competencies_args-delegation_mech-name=BA_gaussian/detailed_results"
+    # del_mech = "delegation_mech=max"
+
+    for results_folder_path in result_folders:
+        for del_mech in del_mechs:
+            plt.clf()
+            plt.close()
+
+            # load experiment results file
+            results = dict()
+            for root, dirs, files in os.walk(results_folder_path):
+                for file in files:
+                    if file.endswith(".csv"):
+                        if del_mech in file:
+                            print(file)
+                            df = pd.read_csv(os.path.join(root, file))
+                            results[file] = df
+
+            # parse files for desired data
+            opt_results = dict()
+            means = []
+
+            # extract mean competence and optimal alpha from the file
+            for name, df in results.items():
+                opt_alpha = df["Optimal Alpha"].tolist()
+                opt_alpha = [round(eval(oa)[0], 4) for oa in opt_alpha]
+
+                key = eval(
+                    name[name.find("competencies_args=") + len("competencies_args="):name.find("-delegation_mech")])
+
+                means.append(key[2])
+                opt_results[key] = opt_alpha
+
+            # sort mean competence values
+            means.sort()
+            alphas = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+            alphas_dict = {round(j / 10, 3): j for j in range(len(alphas))}
+            data = np.zeros((len(alphas), len(means)))
+
+            # map data onto array
+            for idx, mean in enumerate(means):
+                opts = opt_results[(0, 1, mean, 0.05)]
+                for o in opts:
+                    data[alphas_dict[o], idx] += 1
+
+            print(data)
+
+            # put data onto a plot and save it
+
+            plt.imshow(data, cmap='hot', interpolation='nearest')
+            plt.colorbar()
+            plt.title("Frequency of Optimal Viscosity")
+            plt.xticks(ticks=range(len(means)), labels=means)
+            plt.yticks(ticks=range(len(alphas)), labels=alphas)
+            plt.xlabel("Mean Competence")
+            plt.ylabel("Alpha Value")
+
+            # plt.show()
+            plt.savefig(f"paper_experiments/Fig_1-optimal_alpha/plots/optimal_viscosity-{del_mech}.png")
+
+def plot_grofman_distance():
+    """
+
+    :return:
+    """
+    path = "paper_experiments/Fig_x-alpha_accuracy/experiment-2023-10-12_16-53-39-516246-competencies_args-delegation_mech-alpha-name=ER_gaussian/experiment-2023-10-12_16-53-39-516246-competencies_args-delegation_mech-alpha-name=ER_gaussian.csv"
+    df = pd.read_csv(path)
 
 
-# Set 2nd column title
-plt.sca(axs[0, 1])
-plt.title("Gaussian")
+
+    rc_param_dict = {
+        "lines.marker": ".",
+        "lines.linewidth": "1",
+    }
+
+    # get both grofman distances
+    actual_grofman_distance = df.iloc[[]]
+
+    filtered_df = plt_util.filter_df_to_match_values(df, row_values_to_match="random_better", row_indices_to_filter_on=[1])
 
 
-# Set 3rd column title
-plt.sca(axs[0, 2])
-plt.title("Exponential")
+    draw_single_series(df,
+                       row_labels=["Random Better"],
+                       col_values_to_include={1: ["random_better"]},
+                       rows_to_group_by=[1],
+                       x_range_row=[0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+                       y_val_rows=[6],
+                       params=rc_param_dict)
 
-for a in fig.axes:
-    print(f"# lines: {len(a.lines)}")
 
-lines, labels = fig.axes[4].get_legend_handles_labels()
-print(labels)
-fig.legend(lines, labels, loc='center', bbox_to_anchor=(0.5, 0.03), ncol=5)
-
-# axs[1, 1].legend(loc='upper center', bbox_to_anchor=(0.5, -0.2), fancybox=False, shadow=False, ncol=5)
-
-# fig.legend(loc="lower right")
-# fig.legend(bbox_to_anchor=(0, 1, 1, 0), loc="lower left", mode="expand", ncol=4)
-
-# plt.grid(visible=True, axis="y")
-
-# fig.title("Placeholder")
-fig.tight_layout()
-fig.subplots_adjust(bottom=0.15)
-
-plt.show()
+plot_optimal_alpha_heatmap()
