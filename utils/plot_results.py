@@ -1,4 +1,4 @@
-import collections
+import collections.abc
 
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -85,7 +85,7 @@ def filter_df_to_match_values(df, row_values_to_match, row_indices_to_filter_on)
     # TODO: indexed_row_values_to_match gives lists of values, how should we handle that? Probably at a higher level...
 
     for col_idx in range(0, len(df.columns)):
-        selection = df.iloc[row_indices_to_filter_on, col_idx].tolist()
+        selection = df.iloc[row_indices_to_filter_on, col_idx].tolist()[0]
         if selection == row_values_to_match:
             matching_column_indices.append(col_idx)
 
@@ -129,7 +129,7 @@ def plot_rows(df, series_indices, row_labels, x_range_row, use_std=True, params=
     # these values are used for setting the x coordinates, will need to be done manually for each different experiment
     if x_range_row is None:
         x_values = None
-    elif isinstance(x_range_row, collections.Iterable):
+    elif isinstance(x_range_row, collections.abc.Iterable):
         x_values = x_range_row
     else:
         first_row = df.iloc[x_range_row].tolist()

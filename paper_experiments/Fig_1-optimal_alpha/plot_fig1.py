@@ -287,34 +287,74 @@ def plot_optimal_alpha_heatmap():
             # plt.show()
             plt.savefig(f"paper_experiments/Fig_1-optimal_alpha/plots/optimal_viscosity-{del_mech}.png")
 
+
 def plot_grofman_distance():
     """
 
     :return:
     """
-    path = "paper_experiments/Fig_x-alpha_accuracy/experiment-2023-10-12_16-53-39-516246-competencies_args-delegation_mech-alpha-name=ER_gaussian/experiment-2023-10-12_16-53-39-516246-competencies_args-delegation_mech-alpha-name=ER_gaussian.csv"
-    df = pd.read_csv(path)
+    # path = "paper_experiments/Fig_x-alpha_accuracy/experiment-2023-10-12_16-53-39-516246-competencies_args-delegation_mech-alpha-name=ER_gaussian/experiment-2023-10-12_16-53-39-516246-competencies_args-delegation_mech-alpha-name=ER_gaussian.csv"
+    # df = pd.read_csv(path, header=None)
 
-
-
-    rc_param_dict = {
-        "lines.marker": ".",
-        "lines.linewidth": "1",
+    paths = {
+        "ER-gaussian": "paper_experiments/Fig_x-alpha_accuracy/experiment-2023-10-12_16-53-39-516246-competencies_args-delegation_mech-alpha-name=ER_gaussian/experiment-2023-10-12_16-53-39-516246-competencies_args-delegation_mech-alpha-name=ER_gaussian.csv",
+        "ER-uniform": "paper_experiments/Fig_x-alpha_accuracy/experiment-2023-10-12_17-14-18-061272-competencies_args-delegation_mech-alpha-name=ER_uniform/experiment-2023-10-12_17-14-18-061272-competencies_args-delegation_mech-alpha-name=ER_uniform.csv",
+        "ER-exponential": "paper_experiments/Fig_x-alpha_accuracy/experiment-2023-10-12_17-14-26-198998-competencies_args-delegation_mech-alpha-name=ER_exponential/experiment-2023-10-12_17-14-26-198998-competencies_args-delegation_mech-alpha-name=ER_exponential.csv",
+        "BA-gaussian": "paper_experiments/Fig_x-alpha_accuracy/experiment-2023-10-12_17-14-40-711243-competencies_args-delegation_mech-alpha-name=BA_gaussian/experiment-2023-10-12_17-14-40-711243-competencies_args-delegation_mech-alpha-name=BA_gaussian.csv",
+        "BA-uniform": "paper_experiments/Fig_x-alpha_accuracy/experiment-2023-10-12_17-14-50-491152-competencies_args-delegation_mech-alpha-name=BA_uniform/experiment-2023-10-12_17-14-50-491152-competencies_args-delegation_mech-alpha-name=BA_uniform.csv",
+        "BA-exponential": "paper_experiments/Fig_x-alpha_accuracy/experiment-2023-10-12_17-14-59-997834-competencies_args-delegation_mech-alpha-name=BA_exponential/experiment-2023-10-12_17-14-59-997834-competencies_args-delegation_mech-alpha-name=BA_exponential.csv",
     }
+    means = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+    del_mechs = ["max", "random_better", "proportional_better", "proportional_weighted"]
 
-    # get both grofman distances
-    actual_grofman_distance = df.iloc[[]]
+    for exp_name, path in paths.items():
+        df = pd.read_csv(path, header=None)
+        for idx, mean in enumerate(means):
+            for del_mech in del_mechs:
+                filtered_df = plt_util.filter_df_to_match_values(df, row_values_to_match=del_mech, row_indices_to_filter_on=[1])
+                competence_format = "error"
+                if "gaussian" in exp_name:
+                    competence_format = f"(0, 1, {mean}, 0.05)"
+                elif "uniform" in exp_name:
+                    competence_format = f"({mean-0.1}, {mean+0.1})"
+                elif "exponential" in exp_name:
+                    competence_format = f"({mean}, )"
+                filtered_df = plt_util.filter_df_to_match_values(filtered_df, row_values_to_match=competence_format, row_indices_to_filter_on=[0])
 
-    filtered_df = plt_util.filter_df_to_match_values(df, row_values_to_match="random_better", row_indices_to_filter_on=[1])
+                accs = filtered_df.iloc[5, 1:].tolist()
+                accs = [eval(x) for x in accs]
+                grofman_distances = filtered_df.iloc[9, 1:].tolist()
+                grofman_distances = [eval(x) for x in grofman_distances]
+
+                plt.scatter(x=grofman_distances, y=accs, label=del_mech, marker=".")
+
+            plt.title(f"Grofman distance and Accuracy, mean competence = {mean}")
+            plt.xlabel("Grofman Distance")
+            plt.ylabel("Accuracy")
+            plt.legend()
+            axlim = False
+            # plt.xscale("log")
+            if axlim:
+                plt.xlim((0, 1000))
+                plt.ylim((0, 1))
+                out_path = f"paper_experiments/Fig_x-alpha_accuracy/plots/regularized-{exp_name}-mean_competence={mean}.png"
+            else:
+                out_path = f"paper_experiments/Fig_x-alpha_accuracy/plots/unregularized-{exp_name}-mean_competence={mean}.png"
+            plt.savefig(out_path)
+            plt.close()
+            plt.cla()
+            # plt.show()
+
+    # draw_single_series(df,
+    #                    row_labels=["Max"],
+    #                    col_values_to_include={1: ["max"]},
+    #                    rows_to_group_by=[1],
+    #                    x_range_row=[0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
+    #                    y_val_rows=[6],
+    #                    params=rc_param_dict)
+    #
+    # plt.show()
 
 
-    draw_single_series(df,
-                       row_labels=["Random Better"],
-                       col_values_to_include={1: ["random_better"]},
-                       rows_to_group_by=[1],
-                       x_range_row=[0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9],
-                       y_val_rows=[6],
-                       params=rc_param_dict)
-
-
-plot_optimal_alpha_heatmap()
+plot_grofman_distance()
+# plot_optimal_alpha_heatmap()
