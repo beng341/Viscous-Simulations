@@ -223,14 +223,20 @@ def plot_optimal_alpha_heatmap():
     :return:
     """
 
-    result_folders = [
-        "paper_experiments/Fig_1-optimal_alpha/experiment-2023-10-25_17-39-46-087868-competencies_args-delegation_mech-name=BA_gaussian/detailed_results"]
+    result_folders = {
+        "BA_gaussian": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-43-57-129031-competencies_args-delegation_mech-name=BA_gaussian/detailed_results",
+        "BA_uniform": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-44-15-461351-competencies_args-delegation_mech-name=BA_uniform/detailed_results",
+        "BA_exponential": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-44-05-916800-competencies_args-delegation_mech-name=BA_exponential/detailed_results",
+        "ER_gaussian": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-43-02-365895-competencies_args-delegation_mech-name=ER_gaussian/detailed_results",
+        "ER_uniform": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-42-35-573598-competencies_args-delegation_mech-name=ER_uniform/detailed_results",
+        "ER_exponential": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-43-12-500611-competencies_args-delegation_mech-name=ER_exponential/detailed_results",
+    }
     del_mechs = ["delegation_mech=max", "delegation_mech=random_better", "delegation_mech=proportional_better",
                  "delegation_mech=proportional_weighted"]
     # results_folder_path = "paper_experiments/Fig_1-optimal_alpha/experiment-2023-10-25_17-39-46-087868-competencies_args-delegation_mech-name=BA_gaussian/detailed_results"
     # del_mech = "delegation_mech=max"
 
-    for results_folder_path in result_folders:
+    for exp_name, results_folder_path in result_folders.items():
         for del_mech in del_mechs:
             plt.clf()
             plt.close()
@@ -248,6 +254,7 @@ def plot_optimal_alpha_heatmap():
             # parse files for desired data
             opt_results = dict()
             means = []
+            mean_keys = dict()
 
             # extract mean competence and optimal alpha from the file
             for name, df in results.items():
@@ -257,7 +264,15 @@ def plot_optimal_alpha_heatmap():
                 key = eval(
                     name[name.find("competencies_args=") + len("competencies_args="):name.find("-delegation_mech")])
 
-                means.append(key[2])
+
+                if "gaussian" in exp_name:
+                    means.append(key[2])
+                elif "uniform" in exp_name:
+                    means.append(round(np.mean(key), 1))
+                elif "exponential" in exp_name:
+                    means.append(key[0])
+
+                mean_keys[means[-1]] = key
                 opt_results[key] = opt_alpha
 
             # sort mean competence values
@@ -268,7 +283,9 @@ def plot_optimal_alpha_heatmap():
 
             # map data onto array
             for idx, mean in enumerate(means):
-                opts = opt_results[(0, 1, mean, 0.05)]
+                opts = opt_results[mean_keys[mean]]
+                # opts = opt_results[(0, 1, mean, 0.05)]
+
                 for o in opts:
                     data[alphas_dict[o], idx] += 1
 
@@ -285,7 +302,7 @@ def plot_optimal_alpha_heatmap():
             plt.ylabel("Alpha Value")
 
             # plt.show()
-            plt.savefig(f"paper_experiments/Fig_1-optimal_alpha/plots/optimal_viscosity-{del_mech}.png")
+            plt.savefig(f"paper_experiments/Fig_1-optimal_alpha/plots/optimal_viscosity/{exp_name}-optimal_viscosity-{del_mech}.png")
 
 
 def plot_grofman_distance():
@@ -356,5 +373,5 @@ def plot_grofman_distance():
     # plt.show()
 
 
-plot_grofman_distance()
-# plot_optimal_alpha_heatmap()
+# plot_grofman_distance()
+plot_optimal_alpha_heatmap()
