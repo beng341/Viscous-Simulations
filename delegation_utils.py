@@ -371,7 +371,9 @@ def delegation_distance_from_optimal_weights(election, viscosity=None):
 
     opt_weights = election.delegations.get_guru_accuracies(election.competencies).values()  # get current guru accuracies
     opt_weights = [np.log(w / (1.0001 - w)) for w in opt_weights]  # optimal weight for each accuracy
-    opt_weights = sorted([num_voters * w / np.sum(opt_weights) for w in opt_weights], reverse=True)
+    # opt_weights = sorted([num_voters * w / np.sum(opt_weights) for w in opt_weights], reverse=True)
+    opt_weights = sorted([sum(real_weights) * w / np.sum(opt_weights) for w in opt_weights], reverse=True)
+    exit("Check delegation_utils, make sure this is sensible.")
 
     # get difference of two lists
     real_weights = np.array(real_weights)

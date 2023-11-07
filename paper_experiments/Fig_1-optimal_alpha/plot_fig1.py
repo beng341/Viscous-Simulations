@@ -223,6 +223,66 @@ def plot_optimal_alpha_heatmap():
     :return:
     """
 
+    def plot_heatmap_data(results_folder_path, del_mech):
+        """
+        Do everything with the actual data related to the plotting of heat maps.
+        Do nothing visual beyond that.
+        :return:
+        """
+        # load experiment results file
+        results = dict()
+        for root, dirs, files in os.walk(results_folder_path):
+            for file in files:
+                if file.endswith(".csv"):
+                    if del_mech in file:
+                        print(file)
+                        df = pd.read_csv(os.path.join(root, file))
+                        results[file] = df
+
+        # parse files for desired data
+        opt_results = dict()
+        means = []
+        mean_keys = dict()
+
+        # extract mean competence and optimal alpha from the file
+        for name, df in results.items():
+            opt_alpha = df["Optimal Alpha"].tolist()
+            opt_alpha = [round(eval(oa)[0], 4) for oa in opt_alpha]
+
+            key = eval(
+                name[name.find("competencies_args=") + len("competencies_args="):name.find("-delegation_mech")])
+
+            if "gaussian" in exp_name:
+                means.append(key[2])
+            elif "uniform" in exp_name:
+                means.append(round(np.mean(key), 1))
+            elif "exponential" in exp_name:
+                means.append(key[0])
+
+            mean_keys[means[-1]] = key
+            opt_results[key] = opt_alpha
+
+        # sort mean competence values
+        means.sort()
+        alphas = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
+        alphas_dict = {round(j / 10, 3): j for j in range(len(alphas))}
+        data = np.zeros((len(alphas), len(means)))
+
+        # map data onto array
+        for idx, mean in enumerate(means):
+            opts = opt_results[mean_keys[mean]]
+            # opts = opt_results[(0, 1, mean, 0.05)]
+
+            for o in opts:
+                data[alphas_dict[o], idx] += 1
+
+        # print(data)
+
+        # put data onto a plot and save it
+
+        im = plt.imshow(data, cmap='hot', interpolation='nearest')
+        return means, alphas, im
+
     result_folders = {
         "BA_gaussian": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-43-57-129031-competencies_args-delegation_mech-name=BA_gaussian/detailed_results",
         "BA_uniform": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-44-15-461351-competencies_args-delegation_mech-name=BA_uniform/detailed_results",
@@ -231,78 +291,63 @@ def plot_optimal_alpha_heatmap():
         "ER_uniform": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-42-35-573598-competencies_args-delegation_mech-name=ER_uniform/detailed_results",
         "ER_exponential": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-43-12-500611-competencies_args-delegation_mech-name=ER_exponential/detailed_results",
     }
+    # result_folders_list = ["BA_gaussian", "BA_uniform", "BA_exponential", "ER_gaussian", "ER_uniform", "ER_exponential"]
+    result_folders_list = ["BA_gaussian", "BA_uniform", "BA_exponential"]
+    # result_folders_list = ["ER_gaussian", "ER_uniform", "ER_exponential"]
     del_mechs = ["delegation_mech=max", "delegation_mech=random_better", "delegation_mech=proportional_better",
                  "delegation_mech=proportional_weighted"]
     # results_folder_path = "paper_experiments/Fig_1-optimal_alpha/experiment-2023-10-25_17-39-46-087868-competencies_args-delegation_mech-name=BA_gaussian/detailed_results"
     # del_mech = "delegation_mech=max"
 
-    for exp_name, results_folder_path in result_folders.items():
-        for del_mech in del_mechs:
-            plt.clf()
-            plt.close()
+    fig, axs = plt.subplots(nrows=3, ncols=4, figsize=(10, 6))
+    # fig, axs = plt.subplots(nrows=3, ncols=4, figsize=(8, 6), gridspec_kw=dict(hspace=0.1))
 
-            # load experiment results file
-            results = dict()
-            for root, dirs, files in os.walk(results_folder_path):
-                for file in files:
-                    if file.endswith(".csv"):
-                        if del_mech in file:
-                            print(file)
-                            df = pd.read_csv(os.path.join(root, file))
-                            results[file] = df
+    for (r, c), ax in np.ndenumerate(axs):
+        exp_name = result_folders_list[r]
+        results_folder_path = result_folders[exp_name]
+        del_mech = del_mechs[c]
+        plt.sca(ax)
 
-            # parse files for desired data
-            opt_results = dict()
-            means = []
-            mean_keys = dict()
+        means, alphas, im = plot_heatmap_data(results_folder_path, del_mech)
 
-            # extract mean competence and optimal alpha from the file
-            for name, df in results.items():
-                opt_alpha = df["Optimal Alpha"].tolist()
-                opt_alpha = [round(eval(oa)[0], 4) for oa in opt_alpha]
+        if c == 0:
+            y_label = "Optimal $\\alpha$"
+            plt.ylabel(ylabel=y_label)
+            plt.yticks(ticks=range(0, len(alphas), 2), labels=alphas[::2])
+        else:
+            plt.yticks(ticks=[], labels=[])
+        if r == 0:
+            if c == 0:
+                plt.title("Max")
+            if c == 1:
+                plt.title("Random Better")
+            if c == 2:
+                plt.title("Prop. Better")
+            if c == 3:
+                plt.title("Prop. Weighted")
+        if r == 2:
+            x_label = "Mean Competence"
+            plt.xlabel(xlabel=x_label)
+            plt.xticks(ticks=range(0, len(means), 2), labels=means[::2])
+            # plt.xticks(ticks=range(len(means)), labels=means)
+        else:
+            plt.xticks(ticks=[], labels=[])
 
-                key = eval(
-                    name[name.find("competencies_args=") + len("competencies_args="):name.find("-delegation_mech")])
+        # plt.colorbar(fraction=0.1)
+    plt.colorbar(ax=axs, orientation="vertical", shrink=0.5, fraction=0.02, anchor=(7, 0.5))
+    plt.suptitle("Frequency of Optimal $\\alpha$ Values by Mean Voter Competence - BA(10) Networks")
 
+    rows = ["Gaussian", "Uniform", "Exponential"]
+    pad = 3
+    for ax, row in zip(axs[:, 0], rows):
+        ax.annotate(row, xy=(0, 0.5), xytext=(-ax.yaxis.labelpad - pad, 0),
+                    xycoords=ax.yaxis.label, textcoords='offset points',
+                    size=14, ha='right', va='center', rotation=90)
 
-                if "gaussian" in exp_name:
-                    means.append(key[2])
-                elif "uniform" in exp_name:
-                    means.append(round(np.mean(key), 1))
-                elif "exponential" in exp_name:
-                    means.append(key[0])
-
-                mean_keys[means[-1]] = key
-                opt_results[key] = opt_alpha
-
-            # sort mean competence values
-            means.sort()
-            alphas = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
-            alphas_dict = {round(j / 10, 3): j for j in range(len(alphas))}
-            data = np.zeros((len(alphas), len(means)))
-
-            # map data onto array
-            for idx, mean in enumerate(means):
-                opts = opt_results[mean_keys[mean]]
-                # opts = opt_results[(0, 1, mean, 0.05)]
-
-                for o in opts:
-                    data[alphas_dict[o], idx] += 1
-
-            print(data)
-
-            # put data onto a plot and save it
-
-            plt.imshow(data, cmap='hot', interpolation='nearest')
-            plt.colorbar()
-            plt.title("Frequency of Optimal Viscosity")
-            plt.xticks(ticks=range(len(means)), labels=means)
-            plt.yticks(ticks=range(len(alphas)), labels=alphas)
-            plt.xlabel("Mean Competence")
-            plt.ylabel("Alpha Value")
-
-            # plt.show()
-            plt.savefig(f"paper_experiments/Fig_1-optimal_alpha/plots/optimal_viscosity/{exp_name}-optimal_viscosity-{del_mech}.png")
+    # plt.tight_layout()
+    plt.subplots_adjust(hspace=0.1)
+    plt.show()
+            # plt.savefig(f"paper_experiments/Fig_1-optimal_alpha/plots/optimal_viscosity/{exp_name}-optimal_viscosity-{del_mech}.png")
 
 
 def plot_grofman_distance():
