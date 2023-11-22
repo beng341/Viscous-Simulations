@@ -5,6 +5,8 @@ import os
 import time
 import numpy as np
 import pandas as pd
+import power_index_calculator as calculator
+import math
 
 
 def generate_single_network(network_type, num_nodes, args=()):
@@ -186,6 +188,22 @@ def calculate_network_statistics(g):
     ]
 
     return [neighbour_degrees, mean_degree, connectivity, cluster_coeff, radius, diameter], names
+
+
+def calculate_gini_index(voter_weights):
+    # from https://stackoverflow.com/questions/48999542/more-efficient-weighted-gini-coefficient-in-python
+
+    sorted_x = np.sort(voter_weights)
+    n = len(voter_weights)
+    cumx = np.cumsum(sorted_x, dtype=float)
+    # The above formula, with all weights equal to 1 simplifies to:
+    return (n + 1 - 2 * np.sum(cumx) / cumx[-1]) / n
+
+
+def calculate_banzhaf_index(voter_weights):
+    quota = math.ceil(sum(voter_weights) / 2)
+    banzhaf = list(calculator.banzhaf(weight=voter_weights, quota=quota))
+    return banzhaf
 
 
 def validate_network(network):

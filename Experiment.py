@@ -2,7 +2,7 @@
 
 import config
 import delegation_utils
-import utils.network_utils
+import utils.network_utils as nu
 from Election import Election
 from utils import file_utils as fu
 import networkx as nx
@@ -38,9 +38,18 @@ class Experiment:
         self.calculate_liquid_prob = False
         self.calculate_direct_prob = False
 
-        self.calculate_avg_chain_length = False
         self.calculate_grofman_distance = False
         self.grofman_distances = []
+
+        self.calculate_gini_weight_index = False
+        self.gini_indices_guru_weight = []
+
+        self.calculate_banzhaf_weight_index = False
+        self.banzhaf_indices_guru_weight = []
+
+        self.calculate_gini_chain_length_index = False
+        self.gini_indices_chain_lengths = []
+
 
         self.avg_chain_sizes = []
 
@@ -116,17 +125,39 @@ class Experiment:
                 trial_results.append(opt_acc_std)
                 trial_results.append(dist_from_optimal)
 
-            if self.calculate_avg_chain_length:
-                # Getting the average degree of the chains
-                avg_chain = 0
+            if self.calculate_gini_chain_length_index:
+                # Get chain lengths associated with each guru; take their mean
+                chain_lengths = dict()
                 for i in range(self.num_voters):
-                    avg_chain += len(el.delegations.get_path_from_voter_to_guru(i, el.delegations.get_guru_of_voter(i)))
-                avg_chain = avg_chain / self.num_voters
-                self.avg_chain_sizes.append(avg_chain)
+                    guru = el.delegations.get_guru_of_voter(i)
+                    if guru not in chain_lengths:
+                        chain_lengths[guru] = []
+                    chain_lengths[guru].append(len(el.delegations.get_path_from_voter_to_guru(i, guru)))
+                chain_length_means = dict()
+                means = []
+                for guru, chains in chain_lengths.items():
+                    chain_length_means[guru] = np.mean(chains)
+                    means.append(np.mean(chains))
+
+                # Get gini index of all the mean chain lengths
+                chain_length_gini = nu.calculate_gini_index(means)
+                self.gini_indices_chain_lengths.append(chain_length_gini)
 
             if self.calculate_grofman_distance:
                 dist = delegation_utils.delegation_distance_from_optimal_weights(el)
                 self.grofman_distances.append(dist)
+
+            if self.calculate_gini_weight_index:
+                guru_weights = list(el.delegations.get_guru_weights().values())
+                guru_gini = nu.calculate_gini_index(guru_weights)
+                self.gini_indices_guru_weight.append(guru_gini)
+
+            if self.calculate_banzhaf_weight_index:
+                guru_weights = list(el.delegations.get_guru_weights().values())
+                guru_banzhaf = nu.calculate_banzhaf_index(guru_weights)
+                self.banzhaf_indices_guru_weight.append(guru_banzhaf)
+
+
 
             self.elections.append(el)
             self.results.append(trial_results)
@@ -274,6 +305,9 @@ def single_experiment_from_config(param_dict):
     ex.calculate_direct_prob = param_dict["experiment"]["calculate_direct_prob"]
     ex.calculate_avg_chain_length = param_dict["output"]["chain_length"]
     ex.calculate_grofman_distance = param_dict["output"]["grofman_distance"]
+    ex.calculate_gini_weight_index = param_dict["output"]["guru_weight_gini_index"]
+    ex.calculate_banzhaf_weight_index = param_dict["output"]["guru_weight_banzhaf_index"]
+    ex.calculate_gini_chain_length_index = param_dict["output"]["chain_length_gini_index"]
 
     ex.num_samples = param_dict["election"]["num_samples"]
 
@@ -299,7 +333,7 @@ def single_experiment_from_config(param_dict):
         return batch_experiments
     elif ex.voter_network_type == "custom":
         path = param_dict["election"]["voter_network_path"]
-        edges = utils.network_utils.read_network_file(path)
+        edges = nu.read_network_file(path)
         dg = nx.DiGraph()
         dg.add_edges_from(edges)
         ex.voter_network_type = dg

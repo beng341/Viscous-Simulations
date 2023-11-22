@@ -20,7 +20,7 @@ def loadGame(game, N):
 
 	# T is number of timestamps (10 frames)
 	T = len(df_network)
-	# load VFOA network to T x N x (N+1) array
+	# load VFOA network to T voter_weights N voter_weights (N+1) array
 	# vfoa[t, n, i] is the probability of player n+1 looking at object i at time t
 	# i: 0 - laptop, 1 - player 1, 2 - player 2, ..., N - player N
 	vfoa = np.reshape(df_network.values, (T,N,N+1))

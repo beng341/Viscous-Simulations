@@ -41,7 +41,7 @@ def add_plot_from_path(ax, path, annealing_in_data=False):
     if not annealing_in_data:
         x_range_row = 9
 
-    # sort rows by variance so x value is always increasing in plot as it should be
+    # sort rows by variance so voter_weights value is always increasing in plot as it should be
     df.sort_values(by=df.index[x_range_row], axis=1, inplace=True)
 
     # Draw each individual series

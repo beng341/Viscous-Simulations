@@ -126,7 +126,7 @@ def plot_rows(df, series_indices, row_labels, x_range_row, use_std=True, params=
     """
 
     # should get all values in first row (not column with the label) and convert to the correct type (int, tuple, etc)
-    # these values are used for setting the x coordinates, will need to be done manually for each different experiment
+    # these values are used for setting the voter_weights coordinates, will need to be done manually for each different experiment
     if x_range_row is None:
         x_values = None
     elif isinstance(x_range_row, collections.abc.Iterable):
@@ -360,7 +360,7 @@ def plot_competency_dist_results():
     # each delegation mechanism/competency distribution pair. Then a series might be "uniform mean 0.7 with max dels"
     rows_to_group_by = [0, 2]
 
-    # The single row containing the values to use on the x axis. In this method this should correspond to either the
+    # The single row containing the values to use on the voter_weights axis. In this method this should correspond to either the
     # guru_chance or sortition_args rows.
     x_range_row = 1
 
@@ -606,7 +606,7 @@ def plot_network_properties_and_accuracy(network_statistics_df, df_network_idx_p
     # all_filtered_dfs = [filter_df_to_match_values(df, row_indices_to_filter_on, row_values_to_match) for df in result_dfs]
     #
     # # sort all_filtered_dfs to be in order by network_indices
-    # l = sorted([(all_filtered_dfs[idx], network_indices[idx]) for idx in range(len(network_indices))], key=lambda x: x[1])
+    # l = sorted([(all_filtered_dfs[idx], network_indices[idx]) for idx in range(len(network_indices))], key=lambda voter_weights: voter_weights[1])
     # all_filtered_dfs = [l[idx][0] for idx in range(len(l))]
     #
     # # sort network statistics to ensure same ordering as filtered dfs
@@ -617,7 +617,7 @@ def plot_network_properties_and_accuracy(network_statistics_df, df_network_idx_p
     # now we have network_statistics_df and all_filtered_dfs sorted and ready to pull data from for plotting
     #########
 
-    # choose a network statistic for the x-axis
+    # choose a network statistic for the voter_weights-axis
 
     x_vals = network_statistics_df[network_statistic]
     x_vals = x_vals.tolist()
@@ -644,12 +644,12 @@ def plot_network_properties_and_accuracy(network_statistics_df, df_network_idx_p
 def plot_viscous_delegation_mechanism_accuracy_competence_placement():
     """
     Plot accuracy of multiple delegation mechanisms, each mechanism as one series.
-    x-axis is viscosity
+    voter_weights-axis is viscosity
     y-axis is accuracy
     I'm making this for data that has three different network types so make three subplots. Can adjust if reusing later.
     :return:
     """
-    # (x, y) - x indicates row in axs grid
+    # (voter_weights, y) - voter_weights indicates row in axs grid
     fig, axs = plt.subplots(nrows=3, ncols=3, figsize=(12, 6))
 
     # Despite name, this uses exponential competence
@@ -663,7 +663,7 @@ def plot_viscous_delegation_mechanism_accuracy_competence_placement():
                                             row_indices_to_filter=[0, 1],  # should point to rows forming the unique combinations that match with a series
                                             series_indices_to_add=[5],  # row where the data being plotted is stored
                                             row_labels=["ER p=0.1", "ER p=0.3", "ER p=0.5"],    # label for legend only
-                                            x_range_row=2,    # values that go on the x axis (one int)
+                                            x_range_row=2,    # values that go on the voter_weights axis (one int)
                                             col_values_to_include={1: ["degree_based"]},   # row_idx: row_value for what columns to include
                                             show_plot=False,
                                             use_std=False)
@@ -706,7 +706,7 @@ def plot_viscous_delegation_mechanism_accuracy_competence_placement():
                                             row_indices_to_filter=[0, 1],  # should point to rows forming the unique combinations that match with a series
                                             series_indices_to_add=[5],  # row where the data being plotted is stored
                                             row_labels=["degree based p=0.1", "degree based p=0.3", "degree based p=0.5"],    # label for legend only
-                                            x_range_row=2,    # values that go on the x axis (one int)
+                                            x_range_row=2,    # values that go on the voter_weights axis (one int)
                                             col_values_to_include={1: ["degree_based"]},   # row_idx: row_value for what columns to include
                                             show_plot=False,
                                             use_std=False)
@@ -749,7 +749,7 @@ def plot_viscous_delegation_mechanism_accuracy_competence_placement():
                                             row_indices_to_filter=[0, 1],  # should point to rows forming the unique combinations that match with a series
                                             series_indices_to_add=[5],  # row where the data being plotted is stored
                                             row_labels=["degree based p=0.1", "degree based p=0.3", "degree based p=0.5"],    # label for legend only
-                                            x_range_row=2,    # values that go on the x axis (one int)
+                                            x_range_row=2,    # values that go on the voter_weights axis (one int)
                                             col_values_to_include={1: ["degree_based"]},   # row_idx: row_value for what columns to include
                                             show_plot=False,
                                             use_std=False)
@@ -829,12 +829,12 @@ def plot_viscous_delegation_mechanism_accuracy_competence_placement():
 def plot_viscous_delegation_mechanism_accuracy_random_placement():
     """
     Plot accuracy of multiple delegation mechanisms, each mechanism as one series.
-    x-axis is viscosity
+    voter_weights-axis is viscosity
     y-axis is accuracy
     I'm making this for data that has three different network types so make three subplots. Can adjust if reusing later.
     :return:
     """
-    # (x, y) - x indicates row in axs grid
+    # (voter_weights, y) - voter_weights indicates row in axs grid
     fig, axs = plt.subplots(nrows=3, ncols=3, figsize=(12, 6))
 
     ################################################
@@ -850,7 +850,7 @@ def plot_viscous_delegation_mechanism_accuracy_random_placement():
                                             row_indices_to_filter=[0, 1],  # should point to rows forming the unique combinations that match with a series
                                             series_indices_to_add=[5],  # row where the data being plotted is stored
                                             row_labels=["ER p=0.1", "ER p=0.3", "ER p=0.5"],    # label for legend only
-                                            x_range_row=2,    # values that go on the x axis (one int)
+                                            x_range_row=2,    # values that go on the voter_weights axis (one int)
                                             col_values_to_include={1: ["degree_based"]},   # row_idx: row_value for what columns to include
                                             show_plot=False,
                                             use_std=False)
@@ -893,7 +893,7 @@ def plot_viscous_delegation_mechanism_accuracy_random_placement():
                                             row_indices_to_filter=[0, 1],  # should point to rows forming the unique combinations that match with a series
                                             series_indices_to_add=[5],  # row where the data being plotted is stored
                                             row_labels=["degree based p=0.1", "degree based p=0.3", "degree based p=0.5"],    # label for legend only
-                                            x_range_row=2,    # values that go on the x axis (one int)
+                                            x_range_row=2,    # values that go on the voter_weights axis (one int)
                                             col_values_to_include={1: ["degree_based"]},   # row_idx: row_value for what columns to include
                                             show_plot=False,
                                             use_std=False)
@@ -936,7 +936,7 @@ def plot_viscous_delegation_mechanism_accuracy_random_placement():
                                             row_indices_to_filter=[0, 1],  # should point to rows forming the unique combinations that match with a series
                                             series_indices_to_add=[5],  # row where the data being plotted is stored
                                             row_labels=["degree based p=0.1", "degree based p=0.3", "degree based p=0.5"],    # label for legend only
-                                            x_range_row=2,    # values that go on the x axis (one int)
+                                            x_range_row=2,    # values that go on the voter_weights axis (one int)
                                             col_values_to_include={1: ["degree_based"]},   # row_idx: row_value for what columns to include
                                             show_plot=False,
                                             use_std=False)

@@ -7,7 +7,7 @@
 
 [experiment]
 # the prefix prepended to each output file
-experiment_name = "viscous_experiment"
+experiment_name = "test_new_output_metrics"
 # number of random initializations to average results over
 trials = 10
 # True iff accuracy of direct democracy should be calculated as part of the experiment
@@ -20,8 +20,11 @@ calculate_liquid_prob = True
 output_path = "results"
 # how long each set of experiment parameters took to finish running
 cpu_time_ms = True
-chain_length = True
+individual_details = True
 grofman_distance = True
+guru_weight_gini_index = True
+guru_weight_banzhaf_index = False
+chain_length_gini_index = True
 
 [election]
 # total size of voting population
@@ -49,7 +52,7 @@ guru_chance = 0.2
 [viscosity]
 # whether or not to do delegation. If False, start with the voter network and delegate to get a delegation graph.
 # If True, skip delegating and start with the delegation graph
-skip_delegation = False
+skip_delegation = True
 # Whether or not to run trials to find the optimal alpha for a given network and voter setup
 # tests the given number of values, spaced evenly over [0,1] with the above number of samples
 # Ignores the value of alpha used elsewhere
@@ -64,12 +67,12 @@ alpha = 1
 # what method to use to create the delegation graph
 # see code for acceptable values
 # currently: "stars_and_chains", "competence_based-star", "competence_based-graph"
-delegation_graph_type = "stars_and_chains"
-delegation_graph_args = (3, 30, 0.51, 6, 4, 0.75)
+#delegation_graph_type = "stars_and_chains"
+#delegation_graph_args = (3, 30, 0.51, 6, 4, 0.75)
 #delegation_graph_type = "competence_based-star"
 #delegation_graph_args = (0.2, )
-#delegation_graph_type = "competence_based-graph"
-#delegation_graph_args = (0.2, )
+delegation_graph_type = "competence_based-graph"
+delegation_graph_args = (0.2, )
 # how to distribute competences on the delegation graph
 # does not change the distribution, only affects how they are placed
 # see code for acceptable values; including "random", not yet done:"stars-highest", "chains-highest"

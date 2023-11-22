@@ -88,7 +88,17 @@ def save_detailed_results(experiments, config_data, exp_name):
         changed_params = [f"{k}={v}" for k, v in unique_values.items()]
         unique_string = "-".join(changed_params)
 
-        results_data = {"Guru Accuracies": [], "Guru Weights": [], "Optimal Alpha": []}
+        results_data = {
+            "Guru Accuracies": [],
+            "Guru Weights": [],
+            "Optimal Alpha": [],
+            "Grofman Distance": [],
+            "Guru Weight Gini": [],
+            "Guru Weight Banzhaf": [],
+            "Chain Length Gini": []
+        }
+        df = pd.DataFrame()
+
 
         # Collect information from each individual election within each experiment
         for el in ex.elections:
@@ -104,6 +114,24 @@ def save_detailed_results(experiments, config_data, exp_name):
             if len(el.optimal_alphas) > 0:
                 alpha_opts = el.optimal_alphas
                 results_data["Optimal Alpha"].append(alpha_opts)
+
+        if ex.calculate_grofman_distance:
+            results_data["Grofman Distance"] = ex.grofman_distances
+        if ex.calculate_gini_weight_index:
+            results_data["Guru Weight Gini"] = ex.gini_indices_guru_weight
+        if ex.calculate_banzhaf_weight_index:
+            results_data["Guru Weight Banzhaf"] = ex.banzhaf_indices_guru_weight
+        if ex.calculate_gini_chain_length_index:
+            results_data["Chain Length Gini"] = ex.gini_indices_chain_lengths
+
+        # if len(results_data["Optimal Alpha"]) == 0:
+        #     del results_data["Optimal Alpha"]
+        to_delete = []
+        for key, val in results_data.items():
+            if len(val) == 0:
+                to_delete.append(key)
+        for key in to_delete:
+            del results_data[key]
 
         # Output a single file for each Experiment that was run
         df = pd.DataFrame.from_dict(results_data)

@@ -52,7 +52,7 @@ def calculate_homogeneous_group_accuracy(n=10, p=0.9):
 
 def calculate_equivalent_group_size(n=10, p=0.9, x=0.1):
     """
-    From Theorem 2 in Grofman's paper, a group of size n+y with competence p-x has equal group accuracy to a group
+    From Theorem 2 in Grofman's paper, a group of size n+y with competence p-voter_weights has equal group accuracy to a group
     of size n with competence p if y is chosen according to the formula implemented here.
     Returns the value of y that should be added to n if all other parameters are as given.
     :param n:

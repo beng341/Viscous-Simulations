@@ -184,7 +184,7 @@ def delegate_continuous(voter, network, competencies, delegations, args=None):
     """
 
     neighbour_acc_pairs = [(i, competencies[i]) for i in list(network.neighbors(voter))]
-    # sorted(neighbour_acc_pairs, key=lambda x: x[1])    # should be unnecessary to sort, right?
+    # sorted(neighbour_acc_pairs, key=lambda voter_weights: voter_weights[1])    # should be unnecessary to sort, right?
 
     competence_sum = sum([pair[1] for pair in neighbour_acc_pairs])
     rand_value = random.uniform(0, competence_sum)
@@ -402,7 +402,7 @@ def optimize_alpha(total_weight, log_sum, logs, polynomial_coefficients, alpha):
     :param total_weight: Total weight in the system at the current alpha
     :param log_sum: sum of log(q/1-q) expressions
     :param logs: log(q/1-q) for each voter competence; proportional to optimal weight
-    :param polynomial_coefficients: n x m list where item (v, d) contains number of voters at distance d from
+    :param polynomial_coefficients: n voter_weights m list where item (v, d) contains number of voters at distance d from
     the voter v. First zero value should occur only after the distance where that voter receives no more delegations.
     :param alpha: Current value of alpha
     :return:
