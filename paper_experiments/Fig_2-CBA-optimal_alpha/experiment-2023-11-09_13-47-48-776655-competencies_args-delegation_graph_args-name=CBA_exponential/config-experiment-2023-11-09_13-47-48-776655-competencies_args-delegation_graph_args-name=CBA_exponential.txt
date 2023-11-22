@@ -1,0 +1,36 @@
+[experiment]
+experiment_name = "CBA_exponential"
+trials = 50
+calculate_direct_prob = True
+calculate_liquid_prob = True
+
+[output]
+output_path = "paper_experiments/Fig_2-CBA-optimal_alpha"
+cpu_time_ms = True
+chain_length = True
+grofman_distance = True
+
+[election]
+num_voters = 100
+voter_network_type = "BA"
+voter_network_args = (10, )
+voter_network_path = "no_path"
+num_samples = 1000
+competencies_dist = "exponential"
+competencies_args = [(0.1, ), (0.2, ), (0.3, ), (0.4, ), (0.5, ), (0.6, ), (0.7, ), (0.8, ), (0.9, )]
+
+[delegation]
+delegation_mech = "max"
+delegation_args = ()
+guru_chance = 0.2
+
+[viscosity]
+skip_delegation = True
+find_optimal_alpha = True
+num_alphas_to_test = 21
+optimal_alpha_search_trials = 30
+alpha = 1
+delegation_graph_type = "competence_based-graph"
+delegation_graph_args = [(0.2, 1.0), (0.2, 0.0), (0.2, -1.0)]
+competence_placement_method = "random"
+

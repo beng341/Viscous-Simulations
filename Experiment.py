@@ -207,7 +207,7 @@ def experiment_results_dict(config_data, experiment):
                 opt_acc_stds.append(r[4])
                 opt_distances.append(r[5])
         from scipy.stats import mode
-        opt_alpha = mode(opt_alphas)[0].tolist()[0]
+        opt_alpha = mode(opt_alphas)[0].tolist()
         opt_alpha_acc = np.mean(opt_accs)
         opt_acc_std = np.mean(opt_acc_stds)
         number_of_ones = opt_alphas.count(1)

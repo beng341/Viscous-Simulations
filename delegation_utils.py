@@ -332,14 +332,18 @@ def delegation_graph_competence_based_attachment(election, args):
     """
     assert election.competencies_is_set and election.competencies_are_placed
 
-    p = args[0]
+    delegation_chance = args[0] # chance of each voter delegating
+    if len(args) > 1:
+        attachment_factor = args[1]
+    else:
+        attachment_factor = 1.0
     num_voters = election.n
 
     delegations = []
     del_graph = nx.DiGraph()
     guru_competencies = dict()
     for i in range(num_voters):
-        if len(delegations) == 0 or random.random() < p:
+        if len(delegations) == 0 or random.random() < delegation_chance:
             delegations.append(i)
             guru_competencies[i] = election.competencies[i]
 
@@ -347,8 +351,14 @@ def delegation_graph_competence_based_attachment(election, args):
             del_graph.add_node(i)
         else:
             # i is not a guru; should delegate to any other voter proportional to their in_degree
-            in_degrees = [1+del_graph.in_degree(j) for j in del_graph.nodes]
-            j = random.choices(in_degrees, weights=in_degrees)[0]
+            in_degrees = np.asarray([1+del_graph.in_degree(j) for j in del_graph.nodes])
+            nodes = list(del_graph.nodes)
+            weights = np.power(in_degrees, attachment_factor).tolist()
+            # print("Delegating to someone with probabilities:")
+            # print(weights)
+            # print(in_degrees.tolist())
+            j = random.choices(population=nodes, weights=weights)[0]
+            # print(f"Delegating to {j}")
             delegations.append(j)
             del_graph.add_node(i)
             del_graph.add_edge(i, j)
@@ -373,7 +383,6 @@ def delegation_distance_from_optimal_weights(election, viscosity=None):
     opt_weights = [np.log(w / (1.0001 - w)) for w in opt_weights]  # optimal weight for each accuracy
     # opt_weights = sorted([num_voters * w / np.sum(opt_weights) for w in opt_weights], reverse=True)
     opt_weights = sorted([sum(real_weights) * w / np.sum(opt_weights) for w in opt_weights], reverse=True)
-    exit("Check delegation_utils, make sure this is sensible.")
 
     # get difference of two lists
     real_weights = np.array(real_weights)
@@ -382,3 +391,20 @@ def delegation_distance_from_optimal_weights(election, viscosity=None):
     diff = np.sqrt(np.sum((real_weights - opt_weights) ** 2))
 
     return diff
+
+
+def optimize_alpha(total_weight, log_sum, logs, polynomial_coefficients, alpha):
+    """
+    Determine the optimal alpha based on the weights of voters to the Grofman weights.
+    Note that polynomial powers can be computed from the coefficients since the list is ordered and contains an element
+    for every value between 0 and max_distance.
+
+    :param total_weight: Total weight in the system at the current alpha
+    :param log_sum: sum of log(q/1-q) expressions
+    :param logs: log(q/1-q) for each voter competence; proportional to optimal weight
+    :param polynomial_coefficients: n x m list where item (v, d) contains number of voters at distance d from
+    the voter v. First zero value should occur only after the distance where that voter receives no more delegations.
+    :param alpha: Current value of alpha
+    :return:
+    """
+

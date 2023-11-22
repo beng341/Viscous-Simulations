@@ -311,7 +311,7 @@ def plot_optimal_alpha_heatmap():
         means, alphas, im = plot_heatmap_data(results_folder_path, del_mech)
 
         if c == 0:
-            y_label = "Optimal $\\alpha$"
+            y_label = "Mode of $\\alpha^*$"
             plt.ylabel(ylabel=y_label)
             plt.yticks(ticks=range(0, len(alphas), 2), labels=alphas[::2])
         else:
@@ -335,7 +335,9 @@ def plot_optimal_alpha_heatmap():
 
         # plt.colorbar(fraction=0.1)
     plt.colorbar(ax=axs, orientation="vertical", shrink=0.5, fraction=0.02, anchor=(7, 0.5))
-    plt.suptitle("Frequency of Optimal $\\alpha$ Values by Mean Voter Competence - BA(10) Networks")
+    # plt.suptitle("Frequency of Optimal $\\alpha$ Values by Mean Voter Competence - BA Networks")
+    # plt.suptitle("Frequency of Optimal $\\alpha$ Values by Mean Voter Competence - ER Networks")
+    plt.suptitle("Frequency of Optimal $\\alpha$ Values by Mean Voter Competence")
 
     rows = ["Gaussian", "Uniform", "Exponential"]
     pad = 3

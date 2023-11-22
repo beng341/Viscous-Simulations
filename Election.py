@@ -184,7 +184,8 @@ class Election:
             delegations = du.delegation_graph_competence_based_attachment(self, delegation_graph_args)
             delegation_forest = DF.forest_from_delegations(delegations, viscosity=self.viscosity)
             self.delegations = delegation_forest
-            # nx.draw(delegation_forest.G, node_size=30, with_labels=False)
+            plt.figure(figsize=(4, 3.5))
+            # nx.draw(delegation_forest.G, node_size=15, with_labels=False)
             # plt.show()
 
     def _run_delegation_mechanism(self, guru_chance, mechanism, args):
