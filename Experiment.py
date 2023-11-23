@@ -44,9 +44,6 @@ class Experiment:
         self.calculate_gini_weight_index = False
         self.gini_indices_guru_weight = []
 
-        self.calculate_banzhaf_weight_index = False
-        self.banzhaf_indices_guru_weight = []
-
         self.calculate_gini_chain_length_index = False
         self.gini_indices_chain_lengths = []
 
@@ -151,11 +148,6 @@ class Experiment:
                 guru_weights = list(el.delegations.get_guru_weights().values())
                 guru_gini = nu.calculate_gini_index(guru_weights)
                 self.gini_indices_guru_weight.append(guru_gini)
-
-            if self.calculate_banzhaf_weight_index:
-                guru_weights = list(el.delegations.get_guru_weights().values())
-                guru_banzhaf = nu.calculate_banzhaf_index(guru_weights)
-                self.banzhaf_indices_guru_weight.append(guru_banzhaf)
 
 
 

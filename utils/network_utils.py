@@ -5,7 +5,6 @@ import os
 import time
 import numpy as np
 import pandas as pd
-import power_index_calculator as calculator
 import math
 
 
@@ -198,12 +197,6 @@ def calculate_gini_index(voter_weights):
     cumx = np.cumsum(sorted_x, dtype=float)
     # The above formula, with all weights equal to 1 simplifies to:
     return (n + 1 - 2 * np.sum(cumx) / cumx[-1]) / n
-
-
-def calculate_banzhaf_index(voter_weights):
-    quota = math.ceil(sum(voter_weights) / 2)
-    banzhaf = list(calculator.banzhaf(weight=voter_weights, quota=quota))
-    return banzhaf
 
 
 def validate_network(network):
