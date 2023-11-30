@@ -1,0 +1,217 @@
+Details,Competence Params,metric value,Y Value,Spearman p,Pearson p
+ER Max with Exponential Competencies,"(0.1,)",Grofman Distance,Accuracy,0.00021,0.0001
+ER Max with Exponential Competencies,"(0.2,)",Grofman Distance,Accuracy,0.00215,7e-05
+ER Max with Exponential Competencies,"(0.3,)",Grofman Distance,Accuracy,0.00014,0.10197
+ER Max with Exponential Competencies,"(0.4,)",Grofman Distance,Accuracy,0.00085,0.35013
+ER Max with Exponential Competencies,"(0.5,)",Grofman Distance,Accuracy,0.66875,0.72873
+ER Max with Exponential Competencies,"(0.6,)",Grofman Distance,Accuracy,0.07073,0.98836
+ER Max with Exponential Competencies,"(0.7,)",Grofman Distance,Accuracy,0.0001,0.02284
+ER Max with Exponential Competencies,"(0.8,)",Grofman Distance,Accuracy,0.82713,0.96027
+ER Max with Exponential Competencies,"(0.9,)",Grofman Distance,Accuracy,0.1121,0.0939
+ER Max with Exponential Competencies,"(0.1,)",Grofman Distance,Optimal Alpha,nan,nan
+ER Max with Exponential Competencies,"(0.2,)",Grofman Distance,Optimal Alpha,0.04109,0.05541
+ER Max with Exponential Competencies,"(0.3,)",Grofman Distance,Optimal Alpha,0.32701,0.81709
+ER Max with Exponential Competencies,"(0.4,)",Grofman Distance,Optimal Alpha,0.68123,0.72821
+ER Max with Exponential Competencies,"(0.5,)",Grofman Distance,Optimal Alpha,0.73653,0.51176
+ER Max with Exponential Competencies,"(0.6,)",Grofman Distance,Optimal Alpha,0.85199,0.56407
+ER Max with Exponential Competencies,"(0.7,)",Grofman Distance,Optimal Alpha,0.84734,0.85881
+ER Max with Exponential Competencies,"(0.8,)",Grofman Distance,Optimal Alpha,0.55412,0.05971
+ER Max with Exponential Competencies,"(0.9,)",Grofman Distance,Optimal Alpha,0.62494,0.89414
+ER Max with Exponential Competencies,"(0.1,)",Guru Weight Gini,Accuracy,7e-05,4e-05
+ER Max with Exponential Competencies,"(0.2,)",Guru Weight Gini,Accuracy,0.13646,0.06919
+ER Max with Exponential Competencies,"(0.3,)",Guru Weight Gini,Accuracy,0.4497,0.17201
+ER Max with Exponential Competencies,"(0.4,)",Guru Weight Gini,Accuracy,0.00836,0.004
+ER Max with Exponential Competencies,"(0.5,)",Guru Weight Gini,Accuracy,0.01038,0.01262
+ER Max with Exponential Competencies,"(0.6,)",Guru Weight Gini,Accuracy,0.01075,0.02252
+ER Max with Exponential Competencies,"(0.7,)",Guru Weight Gini,Accuracy,0.39807,0.02342
+ER Max with Exponential Competencies,"(0.8,)",Guru Weight Gini,Accuracy,0.94017,0.56497
+ER Max with Exponential Competencies,"(0.9,)",Guru Weight Gini,Accuracy,0.07056,0.037
+ER Max with Exponential Competencies,"(0.1,)",Guru Weight Gini,Optimal Alpha,nan,nan
+ER Max with Exponential Competencies,"(0.2,)",Guru Weight Gini,Optimal Alpha,0.15305,0.14823
+ER Max with Exponential Competencies,"(0.3,)",Guru Weight Gini,Optimal Alpha,0.30803,0.59965
+ER Max with Exponential Competencies,"(0.4,)",Guru Weight Gini,Optimal Alpha,0.46199,0.52171
+ER Max with Exponential Competencies,"(0.5,)",Guru Weight Gini,Optimal Alpha,0.71235,0.75514
+ER Max with Exponential Competencies,"(0.6,)",Guru Weight Gini,Optimal Alpha,0.97946,0.81217
+ER Max with Exponential Competencies,"(0.7,)",Guru Weight Gini,Optimal Alpha,0.85214,0.99001
+ER Max with Exponential Competencies,"(0.8,)",Guru Weight Gini,Optimal Alpha,0.34122,0.32107
+ER Max with Exponential Competencies,"(0.9,)",Guru Weight Gini,Optimal Alpha,0.24918,0.30152
+ER Max with Exponential Competencies,"(0.1,)",Chain Length Gini,Accuracy,0.96304,0.91083
+ER Max with Exponential Competencies,"(0.2,)",Chain Length Gini,Accuracy,0.01446,0.00821
+ER Max with Exponential Competencies,"(0.3,)",Chain Length Gini,Accuracy,0.04369,0.07444
+ER Max with Exponential Competencies,"(0.4,)",Chain Length Gini,Accuracy,0.00408,0.01988
+ER Max with Exponential Competencies,"(0.5,)",Chain Length Gini,Accuracy,4e-05,2e-05
+ER Max with Exponential Competencies,"(0.6,)",Chain Length Gini,Accuracy,0.02511,0.1679
+ER Max with Exponential Competencies,"(0.7,)",Chain Length Gini,Accuracy,0.0152,0.0815
+ER Max with Exponential Competencies,"(0.8,)",Chain Length Gini,Accuracy,0.14855,0.11101
+ER Max with Exponential Competencies,"(0.9,)",Chain Length Gini,Accuracy,0.17491,0.18606
+ER Max with Exponential Competencies,"(0.1,)",Chain Length Gini,Optimal Alpha,nan,nan
+ER Max with Exponential Competencies,"(0.2,)",Chain Length Gini,Optimal Alpha,0.01835,0.0054
+ER Max with Exponential Competencies,"(0.3,)",Chain Length Gini,Optimal Alpha,0.39003,0.08417
+ER Max with Exponential Competencies,"(0.4,)",Chain Length Gini,Optimal Alpha,0.66075,0.18845
+ER Max with Exponential Competencies,"(0.5,)",Chain Length Gini,Optimal Alpha,0.50817,0.18438
+ER Max with Exponential Competencies,"(0.6,)",Chain Length Gini,Optimal Alpha,0.7936,0.74415
+ER Max with Exponential Competencies,"(0.7,)",Chain Length Gini,Optimal Alpha,0.43627,0.91493
+ER Max with Exponential Competencies,"(0.8,)",Chain Length Gini,Optimal Alpha,0.08244,0.18141
+ER Max with Exponential Competencies,"(0.9,)",Chain Length Gini,Optimal Alpha,0.27686,0.23277
+ER Random Better with Exponential Competencies,"(0.1,)",Grofman Distance,Accuracy,0.0,5e-05
+ER Random Better with Exponential Competencies,"(0.2,)",Grofman Distance,Accuracy,1e-05,0.00055
+ER Random Better with Exponential Competencies,"(0.3,)",Grofman Distance,Accuracy,0.00445,0.30085
+ER Random Better with Exponential Competencies,"(0.4,)",Grofman Distance,Accuracy,0.00238,0.21301
+ER Random Better with Exponential Competencies,"(0.5,)",Grofman Distance,Accuracy,0.1703,0.89111
+ER Random Better with Exponential Competencies,"(0.6,)",Grofman Distance,Accuracy,nan,nan
+ER Random Better with Exponential Competencies,"(0.7,)",Grofman Distance,Accuracy,nan,nan
+ER Random Better with Exponential Competencies,"(0.8,)",Grofman Distance,Accuracy,nan,nan
+ER Random Better with Exponential Competencies,"(0.9,)",Grofman Distance,Accuracy,nan,nan
+ER Random Better with Exponential Competencies,"(0.1,)",Grofman Distance,Optimal Alpha,nan,nan
+ER Random Better with Exponential Competencies,"(0.2,)",Grofman Distance,Optimal Alpha,nan,nan
+ER Random Better with Exponential Competencies,"(0.3,)",Grofman Distance,Optimal Alpha,0.20301,0.59655
+ER Random Better with Exponential Competencies,"(0.4,)",Grofman Distance,Optimal Alpha,0.30846,0.35189
+ER Random Better with Exponential Competencies,"(0.5,)",Grofman Distance,Optimal Alpha,0.51969,0.1095
+ER Random Better with Exponential Competencies,"(0.6,)",Grofman Distance,Optimal Alpha,0.90495,0.92801
+ER Random Better with Exponential Competencies,"(0.7,)",Grofman Distance,Optimal Alpha,0.85376,0.87463
+ER Random Better with Exponential Competencies,"(0.8,)",Grofman Distance,Optimal Alpha,0.21113,0.20669
+ER Random Better with Exponential Competencies,"(0.9,)",Grofman Distance,Optimal Alpha,0.21351,0.28507
+ER Random Better with Exponential Competencies,"(0.1,)",Guru Weight Gini,Accuracy,0.0,0.0
+ER Random Better with Exponential Competencies,"(0.2,)",Guru Weight Gini,Accuracy,0.00018,2e-05
+ER Random Better with Exponential Competencies,"(0.3,)",Guru Weight Gini,Accuracy,0.53686,0.29809
+ER Random Better with Exponential Competencies,"(0.4,)",Guru Weight Gini,Accuracy,0.45409,0.93116
+ER Random Better with Exponential Competencies,"(0.5,)",Guru Weight Gini,Accuracy,0.22892,0.22824
+ER Random Better with Exponential Competencies,"(0.6,)",Guru Weight Gini,Accuracy,nan,nan
+ER Random Better with Exponential Competencies,"(0.7,)",Guru Weight Gini,Accuracy,nan,nan
+ER Random Better with Exponential Competencies,"(0.8,)",Guru Weight Gini,Accuracy,nan,nan
+ER Random Better with Exponential Competencies,"(0.9,)",Guru Weight Gini,Accuracy,nan,nan
+ER Random Better with Exponential Competencies,"(0.1,)",Guru Weight Gini,Optimal Alpha,nan,nan
+ER Random Better with Exponential Competencies,"(0.2,)",Guru Weight Gini,Optimal Alpha,nan,nan
+ER Random Better with Exponential Competencies,"(0.3,)",Guru Weight Gini,Optimal Alpha,0.56126,0.72794
+ER Random Better with Exponential Competencies,"(0.4,)",Guru Weight Gini,Optimal Alpha,0.15966,0.16224
+ER Random Better with Exponential Competencies,"(0.5,)",Guru Weight Gini,Optimal Alpha,0.14928,0.15089
+ER Random Better with Exponential Competencies,"(0.6,)",Guru Weight Gini,Optimal Alpha,0.44815,0.46264
+ER Random Better with Exponential Competencies,"(0.7,)",Guru Weight Gini,Optimal Alpha,0.5382,0.49678
+ER Random Better with Exponential Competencies,"(0.8,)",Guru Weight Gini,Optimal Alpha,0.35143,0.22603
+ER Random Better with Exponential Competencies,"(0.9,)",Guru Weight Gini,Optimal Alpha,0.36955,0.5739
+ER Random Better with Exponential Competencies,"(0.1,)",Chain Length Gini,Accuracy,0.01329,0.06993
+ER Random Better with Exponential Competencies,"(0.2,)",Chain Length Gini,Accuracy,0.04922,0.01062
+ER Random Better with Exponential Competencies,"(0.3,)",Chain Length Gini,Accuracy,0.39973,0.5129
+ER Random Better with Exponential Competencies,"(0.4,)",Chain Length Gini,Accuracy,0.84266,0.31588
+ER Random Better with Exponential Competencies,"(0.5,)",Chain Length Gini,Accuracy,0.13781,0.13727
+ER Random Better with Exponential Competencies,"(0.6,)",Chain Length Gini,Accuracy,nan,nan
+ER Random Better with Exponential Competencies,"(0.7,)",Chain Length Gini,Accuracy,nan,nan
+ER Random Better with Exponential Competencies,"(0.8,)",Chain Length Gini,Accuracy,nan,nan
+ER Random Better with Exponential Competencies,"(0.9,)",Chain Length Gini,Accuracy,nan,nan
+ER Random Better with Exponential Competencies,"(0.1,)",Chain Length Gini,Optimal Alpha,nan,nan
+ER Random Better with Exponential Competencies,"(0.2,)",Chain Length Gini,Optimal Alpha,nan,nan
+ER Random Better with Exponential Competencies,"(0.3,)",Chain Length Gini,Optimal Alpha,0.47254,0.7159
+ER Random Better with Exponential Competencies,"(0.4,)",Chain Length Gini,Optimal Alpha,0.98755,0.63471
+ER Random Better with Exponential Competencies,"(0.5,)",Chain Length Gini,Optimal Alpha,0.99131,0.93335
+ER Random Better with Exponential Competencies,"(0.6,)",Chain Length Gini,Optimal Alpha,0.05132,0.05642
+ER Random Better with Exponential Competencies,"(0.7,)",Chain Length Gini,Optimal Alpha,0.60821,0.57396
+ER Random Better with Exponential Competencies,"(0.8,)",Chain Length Gini,Optimal Alpha,0.36246,0.36402
+ER Random Better with Exponential Competencies,"(0.9,)",Chain Length Gini,Optimal Alpha,0.46825,0.38914
+ER Prop. Better with Exponential Competencies,"(0.1,)",Grofman Distance,Accuracy,0.0,0.0
+ER Prop. Better with Exponential Competencies,"(0.2,)",Grofman Distance,Accuracy,0.0,0.00135
+ER Prop. Better with Exponential Competencies,"(0.3,)",Grofman Distance,Accuracy,0.87794,0.8629
+ER Prop. Better with Exponential Competencies,"(0.4,)",Grofman Distance,Accuracy,0.08969,0.0
+ER Prop. Better with Exponential Competencies,"(0.5,)",Grofman Distance,Accuracy,nan,nan
+ER Prop. Better with Exponential Competencies,"(0.6,)",Grofman Distance,Accuracy,nan,nan
+ER Prop. Better with Exponential Competencies,"(0.7,)",Grofman Distance,Accuracy,nan,nan
+ER Prop. Better with Exponential Competencies,"(0.8,)",Grofman Distance,Accuracy,nan,nan
+ER Prop. Better with Exponential Competencies,"(0.9,)",Grofman Distance,Accuracy,nan,nan
+ER Prop. Better with Exponential Competencies,"(0.1,)",Grofman Distance,Optimal Alpha,nan,nan
+ER Prop. Better with Exponential Competencies,"(0.2,)",Grofman Distance,Optimal Alpha,nan,nan
+ER Prop. Better with Exponential Competencies,"(0.3,)",Grofman Distance,Optimal Alpha,0.02453,0.20875
+ER Prop. Better with Exponential Competencies,"(0.4,)",Grofman Distance,Optimal Alpha,0.52243,0.73577
+ER Prop. Better with Exponential Competencies,"(0.5,)",Grofman Distance,Optimal Alpha,0.50639,0.60065
+ER Prop. Better with Exponential Competencies,"(0.6,)",Grofman Distance,Optimal Alpha,0.24731,0.46895
+ER Prop. Better with Exponential Competencies,"(0.7,)",Grofman Distance,Optimal Alpha,0.37846,0.29823
+ER Prop. Better with Exponential Competencies,"(0.8,)",Grofman Distance,Optimal Alpha,0.79001,0.29986
+ER Prop. Better with Exponential Competencies,"(0.9,)",Grofman Distance,Optimal Alpha,0.91528,0.97387
+ER Prop. Better with Exponential Competencies,"(0.1,)",Guru Weight Gini,Accuracy,0.0,0.0
+ER Prop. Better with Exponential Competencies,"(0.2,)",Guru Weight Gini,Accuracy,0.00499,0.02579
+ER Prop. Better with Exponential Competencies,"(0.3,)",Guru Weight Gini,Accuracy,0.67325,0.59937
+ER Prop. Better with Exponential Competencies,"(0.4,)",Guru Weight Gini,Accuracy,0.09281,0.31874
+ER Prop. Better with Exponential Competencies,"(0.5,)",Guru Weight Gini,Accuracy,nan,nan
+ER Prop. Better with Exponential Competencies,"(0.6,)",Guru Weight Gini,Accuracy,nan,nan
+ER Prop. Better with Exponential Competencies,"(0.7,)",Guru Weight Gini,Accuracy,nan,nan
+ER Prop. Better with Exponential Competencies,"(0.8,)",Guru Weight Gini,Accuracy,nan,nan
+ER Prop. Better with Exponential Competencies,"(0.9,)",Guru Weight Gini,Accuracy,nan,nan
+ER Prop. Better with Exponential Competencies,"(0.1,)",Guru Weight Gini,Optimal Alpha,nan,nan
+ER Prop. Better with Exponential Competencies,"(0.2,)",Guru Weight Gini,Optimal Alpha,nan,nan
+ER Prop. Better with Exponential Competencies,"(0.3,)",Guru Weight Gini,Optimal Alpha,0.11935,0.22299
+ER Prop. Better with Exponential Competencies,"(0.4,)",Guru Weight Gini,Optimal Alpha,0.6858,0.58954
+ER Prop. Better with Exponential Competencies,"(0.5,)",Guru Weight Gini,Optimal Alpha,0.43396,0.53084
+ER Prop. Better with Exponential Competencies,"(0.6,)",Guru Weight Gini,Optimal Alpha,0.28456,0.38698
+ER Prop. Better with Exponential Competencies,"(0.7,)",Guru Weight Gini,Optimal Alpha,0.2777,0.33172
+ER Prop. Better with Exponential Competencies,"(0.8,)",Guru Weight Gini,Optimal Alpha,0.82174,0.54988
+ER Prop. Better with Exponential Competencies,"(0.9,)",Guru Weight Gini,Optimal Alpha,0.84813,0.82693
+ER Prop. Better with Exponential Competencies,"(0.1,)",Chain Length Gini,Accuracy,0.03038,0.05643
+ER Prop. Better with Exponential Competencies,"(0.2,)",Chain Length Gini,Accuracy,0.08551,0.22316
+ER Prop. Better with Exponential Competencies,"(0.3,)",Chain Length Gini,Accuracy,0.91514,0.47347
+ER Prop. Better with Exponential Competencies,"(0.4,)",Chain Length Gini,Accuracy,0.79235,0.45469
+ER Prop. Better with Exponential Competencies,"(0.5,)",Chain Length Gini,Accuracy,nan,nan
+ER Prop. Better with Exponential Competencies,"(0.6,)",Chain Length Gini,Accuracy,nan,nan
+ER Prop. Better with Exponential Competencies,"(0.7,)",Chain Length Gini,Accuracy,nan,nan
+ER Prop. Better with Exponential Competencies,"(0.8,)",Chain Length Gini,Accuracy,nan,nan
+ER Prop. Better with Exponential Competencies,"(0.9,)",Chain Length Gini,Accuracy,nan,nan
+ER Prop. Better with Exponential Competencies,"(0.1,)",Chain Length Gini,Optimal Alpha,nan,nan
+ER Prop. Better with Exponential Competencies,"(0.2,)",Chain Length Gini,Optimal Alpha,nan,nan
+ER Prop. Better with Exponential Competencies,"(0.3,)",Chain Length Gini,Optimal Alpha,0.69327,0.63557
+ER Prop. Better with Exponential Competencies,"(0.4,)",Chain Length Gini,Optimal Alpha,0.1318,0.14385
+ER Prop. Better with Exponential Competencies,"(0.5,)",Chain Length Gini,Optimal Alpha,0.86068,0.9603
+ER Prop. Better with Exponential Competencies,"(0.6,)",Chain Length Gini,Optimal Alpha,0.44234,0.44256
+ER Prop. Better with Exponential Competencies,"(0.7,)",Chain Length Gini,Optimal Alpha,0.52443,0.58603
+ER Prop. Better with Exponential Competencies,"(0.8,)",Chain Length Gini,Optimal Alpha,0.44728,0.40536
+ER Prop. Better with Exponential Competencies,"(0.9,)",Chain Length Gini,Optimal Alpha,0.62419,0.90375
+ER Prop. Weighted with Exponential Competencies,"(0.1,)",Grofman Distance,Accuracy,0.0,0.0
+ER Prop. Weighted with Exponential Competencies,"(0.2,)",Grofman Distance,Accuracy,0.0,0.00231
+ER Prop. Weighted with Exponential Competencies,"(0.3,)",Grofman Distance,Accuracy,0.80959,0.50545
+ER Prop. Weighted with Exponential Competencies,"(0.4,)",Grofman Distance,Accuracy,0.17826,0.07566
+ER Prop. Weighted with Exponential Competencies,"(0.5,)",Grofman Distance,Accuracy,nan,nan
+ER Prop. Weighted with Exponential Competencies,"(0.6,)",Grofman Distance,Accuracy,nan,nan
+ER Prop. Weighted with Exponential Competencies,"(0.7,)",Grofman Distance,Accuracy,nan,nan
+ER Prop. Weighted with Exponential Competencies,"(0.8,)",Grofman Distance,Accuracy,nan,nan
+ER Prop. Weighted with Exponential Competencies,"(0.9,)",Grofman Distance,Accuracy,nan,nan
+ER Prop. Weighted with Exponential Competencies,"(0.1,)",Grofman Distance,Optimal Alpha,nan,nan
+ER Prop. Weighted with Exponential Competencies,"(0.2,)",Grofman Distance,Optimal Alpha,nan,nan
+ER Prop. Weighted with Exponential Competencies,"(0.3,)",Grofman Distance,Optimal Alpha,0.96606,0.8826
+ER Prop. Weighted with Exponential Competencies,"(0.4,)",Grofman Distance,Optimal Alpha,0.33,0.70386
+ER Prop. Weighted with Exponential Competencies,"(0.5,)",Grofman Distance,Optimal Alpha,0.84813,0.68697
+ER Prop. Weighted with Exponential Competencies,"(0.6,)",Grofman Distance,Optimal Alpha,0.94184,0.8136
+ER Prop. Weighted with Exponential Competencies,"(0.7,)",Grofman Distance,Optimal Alpha,0.27959,0.14692
+ER Prop. Weighted with Exponential Competencies,"(0.8,)",Grofman Distance,Optimal Alpha,0.6693,0.65154
+ER Prop. Weighted with Exponential Competencies,"(0.9,)",Grofman Distance,Optimal Alpha,0.53648,0.59514
+ER Prop. Weighted with Exponential Competencies,"(0.1,)",Guru Weight Gini,Accuracy,0.0,0.0
+ER Prop. Weighted with Exponential Competencies,"(0.2,)",Guru Weight Gini,Accuracy,0.00232,0.00646
+ER Prop. Weighted with Exponential Competencies,"(0.3,)",Guru Weight Gini,Accuracy,0.33644,0.00506
+ER Prop. Weighted with Exponential Competencies,"(0.4,)",Guru Weight Gini,Accuracy,0.2431,0.50293
+ER Prop. Weighted with Exponential Competencies,"(0.5,)",Guru Weight Gini,Accuracy,nan,nan
+ER Prop. Weighted with Exponential Competencies,"(0.6,)",Guru Weight Gini,Accuracy,nan,nan
+ER Prop. Weighted with Exponential Competencies,"(0.7,)",Guru Weight Gini,Accuracy,nan,nan
+ER Prop. Weighted with Exponential Competencies,"(0.8,)",Guru Weight Gini,Accuracy,nan,nan
+ER Prop. Weighted with Exponential Competencies,"(0.9,)",Guru Weight Gini,Accuracy,nan,nan
+ER Prop. Weighted with Exponential Competencies,"(0.1,)",Guru Weight Gini,Optimal Alpha,nan,nan
+ER Prop. Weighted with Exponential Competencies,"(0.2,)",Guru Weight Gini,Optimal Alpha,nan,nan
+ER Prop. Weighted with Exponential Competencies,"(0.3,)",Guru Weight Gini,Optimal Alpha,0.39296,0.40705
+ER Prop. Weighted with Exponential Competencies,"(0.4,)",Guru Weight Gini,Optimal Alpha,0.50375,0.54947
+ER Prop. Weighted with Exponential Competencies,"(0.5,)",Guru Weight Gini,Optimal Alpha,0.48151,0.59696
+ER Prop. Weighted with Exponential Competencies,"(0.6,)",Guru Weight Gini,Optimal Alpha,0.74649,0.91398
+ER Prop. Weighted with Exponential Competencies,"(0.7,)",Guru Weight Gini,Optimal Alpha,0.28411,0.39082
+ER Prop. Weighted with Exponential Competencies,"(0.8,)",Guru Weight Gini,Optimal Alpha,0.64931,0.91589
+ER Prop. Weighted with Exponential Competencies,"(0.9,)",Guru Weight Gini,Optimal Alpha,0.79579,0.82634
+ER Prop. Weighted with Exponential Competencies,"(0.1,)",Chain Length Gini,Accuracy,0.06647,0.43927
+ER Prop. Weighted with Exponential Competencies,"(0.2,)",Chain Length Gini,Accuracy,0.15532,0.05316
+ER Prop. Weighted with Exponential Competencies,"(0.3,)",Chain Length Gini,Accuracy,0.27754,0.01397
+ER Prop. Weighted with Exponential Competencies,"(0.4,)",Chain Length Gini,Accuracy,0.25704,0.42362
+ER Prop. Weighted with Exponential Competencies,"(0.5,)",Chain Length Gini,Accuracy,nan,nan
+ER Prop. Weighted with Exponential Competencies,"(0.6,)",Chain Length Gini,Accuracy,nan,nan
+ER Prop. Weighted with Exponential Competencies,"(0.7,)",Chain Length Gini,Accuracy,nan,nan
+ER Prop. Weighted with Exponential Competencies,"(0.8,)",Chain Length Gini,Accuracy,nan,nan
+ER Prop. Weighted with Exponential Competencies,"(0.9,)",Chain Length Gini,Accuracy,nan,nan
+ER Prop. Weighted with Exponential Competencies,"(0.1,)",Chain Length Gini,Optimal Alpha,nan,nan
+ER Prop. Weighted with Exponential Competencies,"(0.2,)",Chain Length Gini,Optimal Alpha,nan,nan
+ER Prop. Weighted with Exponential Competencies,"(0.3,)",Chain Length Gini,Optimal Alpha,0.56502,0.83253
+ER Prop. Weighted with Exponential Competencies,"(0.4,)",Chain Length Gini,Optimal Alpha,0.6537,0.65304
+ER Prop. Weighted with Exponential Competencies,"(0.5,)",Chain Length Gini,Optimal Alpha,0.49496,0.73758
+ER Prop. Weighted with Exponential Competencies,"(0.6,)",Chain Length Gini,Optimal Alpha,0.92527,0.87261
+ER Prop. Weighted with Exponential Competencies,"(0.7,)",Chain Length Gini,Optimal Alpha,0.21354,0.27263
+ER Prop. Weighted with Exponential Competencies,"(0.8,)",Chain Length Gini,Optimal Alpha,0.32598,0.45017
+ER Prop. Weighted with Exponential Competencies,"(0.9,)",Chain Length Gini,Optimal Alpha,0.34739,0.39923

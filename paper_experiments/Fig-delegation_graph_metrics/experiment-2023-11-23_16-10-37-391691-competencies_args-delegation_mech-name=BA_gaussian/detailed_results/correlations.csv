@@ -1,0 +1,217 @@
+Details,Competence Params,metric value,Y Value,Spearman p,Pearson p
+BA Max with Gaussian Competencies,"(0, 1, 0.1, 0.05)",Grofman Distance,Accuracy,0.00323,9e-05
+BA Max with Gaussian Competencies,"(0, 1, 0.2, 0.05)",Grofman Distance,Accuracy,0.01966,0.00204
+BA Max with Gaussian Competencies,"(0, 1, 0.3, 0.05)",Grofman Distance,Accuracy,0.46976,0.27784
+BA Max with Gaussian Competencies,"(0, 1, 0.4, 0.05)",Grofman Distance,Accuracy,0.6527,0.83929
+BA Max with Gaussian Competencies,"(0, 1, 0.5, 0.05)",Grofman Distance,Accuracy,0.01708,0.27077
+BA Max with Gaussian Competencies,"(0, 1, 0.6, 0.05)",Grofman Distance,Accuracy,3e-05,1e-05
+BA Max with Gaussian Competencies,"(0, 1, 0.7, 0.05)",Grofman Distance,Accuracy,0.00016,5e-05
+BA Max with Gaussian Competencies,"(0, 1, 0.8, 0.05)",Grofman Distance,Accuracy,0.0,0.0
+BA Max with Gaussian Competencies,"(0, 1, 0.9, 0.05)",Grofman Distance,Accuracy,1e-05,0.00019
+BA Max with Gaussian Competencies,"(0, 1, 0.1, 0.05)",Grofman Distance,Optimal Alpha,0.31999,0.37517
+BA Max with Gaussian Competencies,"(0, 1, 0.2, 0.05)",Grofman Distance,Optimal Alpha,nan,nan
+BA Max with Gaussian Competencies,"(0, 1, 0.3, 0.05)",Grofman Distance,Optimal Alpha,0.28739,0.30116
+BA Max with Gaussian Competencies,"(0, 1, 0.4, 0.05)",Grofman Distance,Optimal Alpha,nan,nan
+BA Max with Gaussian Competencies,"(0, 1, 0.5, 0.05)",Grofman Distance,Optimal Alpha,0.07606,0.45039
+BA Max with Gaussian Competencies,"(0, 1, 0.6, 0.05)",Grofman Distance,Optimal Alpha,0.3159,0.1832
+BA Max with Gaussian Competencies,"(0, 1, 0.7, 0.05)",Grofman Distance,Optimal Alpha,0.0958,0.03128
+BA Max with Gaussian Competencies,"(0, 1, 0.8, 0.05)",Grofman Distance,Optimal Alpha,0.34734,0.22381
+BA Max with Gaussian Competencies,"(0, 1, 0.9, 0.05)",Grofman Distance,Optimal Alpha,0.92989,0.04961
+BA Max with Gaussian Competencies,"(0, 1, 0.1, 0.05)",Guru Weight Gini,Accuracy,0.02777,0.00055
+BA Max with Gaussian Competencies,"(0, 1, 0.2, 0.05)",Guru Weight Gini,Accuracy,0.17295,0.06491
+BA Max with Gaussian Competencies,"(0, 1, 0.3, 0.05)",Guru Weight Gini,Accuracy,0.74827,0.51966
+BA Max with Gaussian Competencies,"(0, 1, 0.4, 0.05)",Guru Weight Gini,Accuracy,0.17329,0.28624
+BA Max with Gaussian Competencies,"(0, 1, 0.5, 0.05)",Guru Weight Gini,Accuracy,0.19112,0.26783
+BA Max with Gaussian Competencies,"(0, 1, 0.6, 0.05)",Guru Weight Gini,Accuracy,3e-05,1e-05
+BA Max with Gaussian Competencies,"(0, 1, 0.7, 0.05)",Guru Weight Gini,Accuracy,0.00096,0.00232
+BA Max with Gaussian Competencies,"(0, 1, 0.8, 0.05)",Guru Weight Gini,Accuracy,0.0,0.0
+BA Max with Gaussian Competencies,"(0, 1, 0.9, 0.05)",Guru Weight Gini,Accuracy,0.0006,0.00258
+BA Max with Gaussian Competencies,"(0, 1, 0.1, 0.05)",Guru Weight Gini,Optimal Alpha,0.91848,0.93693
+BA Max with Gaussian Competencies,"(0, 1, 0.2, 0.05)",Guru Weight Gini,Optimal Alpha,nan,nan
+BA Max with Gaussian Competencies,"(0, 1, 0.3, 0.05)",Guru Weight Gini,Optimal Alpha,0.8112,0.78632
+BA Max with Gaussian Competencies,"(0, 1, 0.4, 0.05)",Guru Weight Gini,Optimal Alpha,nan,nan
+BA Max with Gaussian Competencies,"(0, 1, 0.5, 0.05)",Guru Weight Gini,Optimal Alpha,0.23971,0.61641
+BA Max with Gaussian Competencies,"(0, 1, 0.6, 0.05)",Guru Weight Gini,Optimal Alpha,0.69798,0.65145
+BA Max with Gaussian Competencies,"(0, 1, 0.7, 0.05)",Guru Weight Gini,Optimal Alpha,0.16357,0.11845
+BA Max with Gaussian Competencies,"(0, 1, 0.8, 0.05)",Guru Weight Gini,Optimal Alpha,0.31988,0.27996
+BA Max with Gaussian Competencies,"(0, 1, 0.9, 0.05)",Guru Weight Gini,Optimal Alpha,0.09911,0.21557
+BA Max with Gaussian Competencies,"(0, 1, 0.1, 0.05)",Chain Length Gini,Accuracy,0.00867,0.05226
+BA Max with Gaussian Competencies,"(0, 1, 0.2, 0.05)",Chain Length Gini,Accuracy,0.00051,0.01287
+BA Max with Gaussian Competencies,"(0, 1, 0.3, 0.05)",Chain Length Gini,Accuracy,0.02242,0.07674
+BA Max with Gaussian Competencies,"(0, 1, 0.4, 0.05)",Chain Length Gini,Accuracy,0.0305,0.01231
+BA Max with Gaussian Competencies,"(0, 1, 0.5, 0.05)",Chain Length Gini,Accuracy,0.19304,0.37874
+BA Max with Gaussian Competencies,"(0, 1, 0.6, 0.05)",Chain Length Gini,Accuracy,0.04016,0.09917
+BA Max with Gaussian Competencies,"(0, 1, 0.7, 0.05)",Chain Length Gini,Accuracy,0.14067,0.22621
+BA Max with Gaussian Competencies,"(0, 1, 0.8, 0.05)",Chain Length Gini,Accuracy,0.17783,0.33898
+BA Max with Gaussian Competencies,"(0, 1, 0.9, 0.05)",Chain Length Gini,Accuracy,0.02348,0.00478
+BA Max with Gaussian Competencies,"(0, 1, 0.1, 0.05)",Chain Length Gini,Optimal Alpha,0.20301,0.27392
+BA Max with Gaussian Competencies,"(0, 1, 0.2, 0.05)",Chain Length Gini,Optimal Alpha,nan,nan
+BA Max with Gaussian Competencies,"(0, 1, 0.3, 0.05)",Chain Length Gini,Optimal Alpha,0.39191,0.56291
+BA Max with Gaussian Competencies,"(0, 1, 0.4, 0.05)",Chain Length Gini,Optimal Alpha,nan,nan
+BA Max with Gaussian Competencies,"(0, 1, 0.5, 0.05)",Chain Length Gini,Optimal Alpha,0.27501,0.3273
+BA Max with Gaussian Competencies,"(0, 1, 0.6, 0.05)",Chain Length Gini,Optimal Alpha,0.14373,0.08795
+BA Max with Gaussian Competencies,"(0, 1, 0.7, 0.05)",Chain Length Gini,Optimal Alpha,0.6488,0.91228
+BA Max with Gaussian Competencies,"(0, 1, 0.8, 0.05)",Chain Length Gini,Optimal Alpha,0.67621,0.95458
+BA Max with Gaussian Competencies,"(0, 1, 0.9, 0.05)",Chain Length Gini,Optimal Alpha,0.02588,0.80163
+BA Random Better with Gaussian Competencies,"(0, 1, 0.1, 0.05)",Grofman Distance,Accuracy,0.0,0.0
+BA Random Better with Gaussian Competencies,"(0, 1, 0.2, 0.05)",Grofman Distance,Accuracy,0.0,0.0
+BA Random Better with Gaussian Competencies,"(0, 1, 0.3, 0.05)",Grofman Distance,Accuracy,0.0,0.0
+BA Random Better with Gaussian Competencies,"(0, 1, 0.4, 0.05)",Grofman Distance,Accuracy,0.0,0.0
+BA Random Better with Gaussian Competencies,"(0, 1, 0.5, 0.05)",Grofman Distance,Accuracy,0.00051,0.0652
+BA Random Better with Gaussian Competencies,"(0, 1, 0.6, 0.05)",Grofman Distance,Accuracy,0.0,0.0
+BA Random Better with Gaussian Competencies,"(0, 1, 0.7, 0.05)",Grofman Distance,Accuracy,0.0,0.0
+BA Random Better with Gaussian Competencies,"(0, 1, 0.8, 0.05)",Grofman Distance,Accuracy,0.0,0.0
+BA Random Better with Gaussian Competencies,"(0, 1, 0.9, 0.05)",Grofman Distance,Accuracy,0.0,0.0
+BA Random Better with Gaussian Competencies,"(0, 1, 0.1, 0.05)",Grofman Distance,Optimal Alpha,nan,nan
+BA Random Better with Gaussian Competencies,"(0, 1, 0.2, 0.05)",Grofman Distance,Optimal Alpha,nan,nan
+BA Random Better with Gaussian Competencies,"(0, 1, 0.3, 0.05)",Grofman Distance,Optimal Alpha,nan,nan
+BA Random Better with Gaussian Competencies,"(0, 1, 0.4, 0.05)",Grofman Distance,Optimal Alpha,nan,nan
+BA Random Better with Gaussian Competencies,"(0, 1, 0.5, 0.05)",Grofman Distance,Optimal Alpha,0.41531,0.43514
+BA Random Better with Gaussian Competencies,"(0, 1, 0.6, 0.05)",Grofman Distance,Optimal Alpha,0.02179,0.01716
+BA Random Better with Gaussian Competencies,"(0, 1, 0.7, 0.05)",Grofman Distance,Optimal Alpha,0.46317,0.16909
+BA Random Better with Gaussian Competencies,"(0, 1, 0.8, 0.05)",Grofman Distance,Optimal Alpha,0.55704,0.06014
+BA Random Better with Gaussian Competencies,"(0, 1, 0.9, 0.05)",Grofman Distance,Optimal Alpha,0.0,0.0
+BA Random Better with Gaussian Competencies,"(0, 1, 0.1, 0.05)",Guru Weight Gini,Accuracy,0.0,0.0
+BA Random Better with Gaussian Competencies,"(0, 1, 0.2, 0.05)",Guru Weight Gini,Accuracy,0.0,0.0
+BA Random Better with Gaussian Competencies,"(0, 1, 0.3, 0.05)",Guru Weight Gini,Accuracy,0.0,0.0
+BA Random Better with Gaussian Competencies,"(0, 1, 0.4, 0.05)",Guru Weight Gini,Accuracy,0.0,0.0
+BA Random Better with Gaussian Competencies,"(0, 1, 0.5, 0.05)",Guru Weight Gini,Accuracy,0.01467,0.01132
+BA Random Better with Gaussian Competencies,"(0, 1, 0.6, 0.05)",Guru Weight Gini,Accuracy,0.0,0.0
+BA Random Better with Gaussian Competencies,"(0, 1, 0.7, 0.05)",Guru Weight Gini,Accuracy,0.0,0.0
+BA Random Better with Gaussian Competencies,"(0, 1, 0.8, 0.05)",Guru Weight Gini,Accuracy,0.0,0.0
+BA Random Better with Gaussian Competencies,"(0, 1, 0.9, 0.05)",Guru Weight Gini,Accuracy,0.00028,5e-05
+BA Random Better with Gaussian Competencies,"(0, 1, 0.1, 0.05)",Guru Weight Gini,Optimal Alpha,nan,nan
+BA Random Better with Gaussian Competencies,"(0, 1, 0.2, 0.05)",Guru Weight Gini,Optimal Alpha,nan,nan
+BA Random Better with Gaussian Competencies,"(0, 1, 0.3, 0.05)",Guru Weight Gini,Optimal Alpha,nan,nan
+BA Random Better with Gaussian Competencies,"(0, 1, 0.4, 0.05)",Guru Weight Gini,Optimal Alpha,nan,nan
+BA Random Better with Gaussian Competencies,"(0, 1, 0.5, 0.05)",Guru Weight Gini,Optimal Alpha,0.44944,0.46917
+BA Random Better with Gaussian Competencies,"(0, 1, 0.6, 0.05)",Guru Weight Gini,Optimal Alpha,0.10542,0.01658
+BA Random Better with Gaussian Competencies,"(0, 1, 0.7, 0.05)",Guru Weight Gini,Optimal Alpha,0.40635,0.17485
+BA Random Better with Gaussian Competencies,"(0, 1, 0.8, 0.05)",Guru Weight Gini,Optimal Alpha,0.57066,0.05154
+BA Random Better with Gaussian Competencies,"(0, 1, 0.9, 0.05)",Guru Weight Gini,Optimal Alpha,7e-05,2e-05
+BA Random Better with Gaussian Competencies,"(0, 1, 0.1, 0.05)",Chain Length Gini,Accuracy,0.7987,0.12597
+BA Random Better with Gaussian Competencies,"(0, 1, 0.2, 0.05)",Chain Length Gini,Accuracy,0.04145,0.04972
+BA Random Better with Gaussian Competencies,"(0, 1, 0.3, 0.05)",Chain Length Gini,Accuracy,0.34271,0.27017
+BA Random Better with Gaussian Competencies,"(0, 1, 0.4, 0.05)",Chain Length Gini,Accuracy,0.85317,0.85736
+BA Random Better with Gaussian Competencies,"(0, 1, 0.5, 0.05)",Chain Length Gini,Accuracy,0.77957,0.46449
+BA Random Better with Gaussian Competencies,"(0, 1, 0.6, 0.05)",Chain Length Gini,Accuracy,0.31195,0.47361
+BA Random Better with Gaussian Competencies,"(0, 1, 0.7, 0.05)",Chain Length Gini,Accuracy,0.69708,0.39608
+BA Random Better with Gaussian Competencies,"(0, 1, 0.8, 0.05)",Chain Length Gini,Accuracy,0.01385,0.01866
+BA Random Better with Gaussian Competencies,"(0, 1, 0.9, 0.05)",Chain Length Gini,Accuracy,0.27666,0.63842
+BA Random Better with Gaussian Competencies,"(0, 1, 0.1, 0.05)",Chain Length Gini,Optimal Alpha,nan,nan
+BA Random Better with Gaussian Competencies,"(0, 1, 0.2, 0.05)",Chain Length Gini,Optimal Alpha,nan,nan
+BA Random Better with Gaussian Competencies,"(0, 1, 0.3, 0.05)",Chain Length Gini,Optimal Alpha,nan,nan
+BA Random Better with Gaussian Competencies,"(0, 1, 0.4, 0.05)",Chain Length Gini,Optimal Alpha,nan,nan
+BA Random Better with Gaussian Competencies,"(0, 1, 0.5, 0.05)",Chain Length Gini,Optimal Alpha,0.587,0.50023
+BA Random Better with Gaussian Competencies,"(0, 1, 0.6, 0.05)",Chain Length Gini,Optimal Alpha,0.34423,0.99984
+BA Random Better with Gaussian Competencies,"(0, 1, 0.7, 0.05)",Chain Length Gini,Optimal Alpha,0.34194,0.65654
+BA Random Better with Gaussian Competencies,"(0, 1, 0.8, 0.05)",Chain Length Gini,Optimal Alpha,0.78644,0.72308
+BA Random Better with Gaussian Competencies,"(0, 1, 0.9, 0.05)",Chain Length Gini,Optimal Alpha,0.02749,0.03203
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.1, 0.05)",Grofman Distance,Accuracy,0.0,0.0
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.2, 0.05)",Grofman Distance,Accuracy,0.0,0.0
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.3, 0.05)",Grofman Distance,Accuracy,0.00078,2e-05
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.4, 0.05)",Grofman Distance,Accuracy,0.26273,0.10116
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.5, 0.05)",Grofman Distance,Accuracy,0.69263,0.65611
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.6, 0.05)",Grofman Distance,Accuracy,0.00028,2e-05
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.7, 0.05)",Grofman Distance,Accuracy,0.00171,2e-05
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.8, 0.05)",Grofman Distance,Accuracy,5e-05,0.0
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.9, 0.05)",Grofman Distance,Accuracy,0.0,0.00018
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.1, 0.05)",Grofman Distance,Optimal Alpha,nan,nan
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.2, 0.05)",Grofman Distance,Optimal Alpha,nan,nan
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.3, 0.05)",Grofman Distance,Optimal Alpha,nan,nan
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.4, 0.05)",Grofman Distance,Optimal Alpha,nan,nan
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.5, 0.05)",Grofman Distance,Optimal Alpha,0.20008,0.41749
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.6, 0.05)",Grofman Distance,Optimal Alpha,0.41981,0.42585
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.7, 0.05)",Grofman Distance,Optimal Alpha,0.08211,0.05474
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.8, 0.05)",Grofman Distance,Optimal Alpha,0.9019,0.92863
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.9, 0.05)",Grofman Distance,Optimal Alpha,0.0058,0.0
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.1, 0.05)",Guru Weight Gini,Accuracy,0.00038,7e-05
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.2, 0.05)",Guru Weight Gini,Accuracy,0.00011,0.0
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.3, 0.05)",Guru Weight Gini,Accuracy,0.00656,0.00071
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.4, 0.05)",Guru Weight Gini,Accuracy,0.18482,0.18521
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.5, 0.05)",Guru Weight Gini,Accuracy,0.70834,0.25828
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.6, 0.05)",Guru Weight Gini,Accuracy,0.01143,0.00072
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.7, 0.05)",Guru Weight Gini,Accuracy,0.01133,0.00111
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.8, 0.05)",Guru Weight Gini,Accuracy,0.00012,0.0
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.9, 0.05)",Guru Weight Gini,Accuracy,0.00053,0.00304
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.1, 0.05)",Guru Weight Gini,Optimal Alpha,nan,nan
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.2, 0.05)",Guru Weight Gini,Optimal Alpha,nan,nan
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.3, 0.05)",Guru Weight Gini,Optimal Alpha,nan,nan
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.4, 0.05)",Guru Weight Gini,Optimal Alpha,nan,nan
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.5, 0.05)",Guru Weight Gini,Optimal Alpha,0.0967,0.38614
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.6, 0.05)",Guru Weight Gini,Optimal Alpha,0.38752,0.43595
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.7, 0.05)",Guru Weight Gini,Optimal Alpha,0.05964,0.01358
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.8, 0.05)",Guru Weight Gini,Optimal Alpha,0.61467,0.75404
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.9, 0.05)",Guru Weight Gini,Optimal Alpha,0.03866,9e-05
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.1, 0.05)",Chain Length Gini,Accuracy,0.24918,0.26047
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.2, 0.05)",Chain Length Gini,Accuracy,0.02244,0.04427
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.3, 0.05)",Chain Length Gini,Accuracy,0.08838,0.2589
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.4, 0.05)",Chain Length Gini,Accuracy,0.3646,0.34113
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.5, 0.05)",Chain Length Gini,Accuracy,0.97966,0.91831
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.6, 0.05)",Chain Length Gini,Accuracy,0.92377,0.63843
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.7, 0.05)",Chain Length Gini,Accuracy,0.69536,0.22204
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.8, 0.05)",Chain Length Gini,Accuracy,0.07623,0.03027
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.9, 0.05)",Chain Length Gini,Accuracy,0.06621,0.12009
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.1, 0.05)",Chain Length Gini,Optimal Alpha,nan,nan
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.2, 0.05)",Chain Length Gini,Optimal Alpha,nan,nan
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.3, 0.05)",Chain Length Gini,Optimal Alpha,nan,nan
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.4, 0.05)",Chain Length Gini,Optimal Alpha,nan,nan
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.5, 0.05)",Chain Length Gini,Optimal Alpha,0.15331,0.47874
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.6, 0.05)",Chain Length Gini,Optimal Alpha,0.18786,0.1601
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.7, 0.05)",Chain Length Gini,Optimal Alpha,0.14629,0.16558
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.8, 0.05)",Chain Length Gini,Optimal Alpha,0.48449,0.52863
+BA Prop. Better with Gaussian Competencies,"(0, 1, 0.9, 0.05)",Chain Length Gini,Optimal Alpha,0.02011,0.02153
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.1, 0.05)",Grofman Distance,Accuracy,0.0,0.0
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.2, 0.05)",Grofman Distance,Accuracy,0.0,0.0
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.3, 0.05)",Grofman Distance,Accuracy,0.0,0.0
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.4, 0.05)",Grofman Distance,Accuracy,0.00036,0.00174
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.5, 0.05)",Grofman Distance,Accuracy,0.0506,0.5281
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.6, 0.05)",Grofman Distance,Accuracy,0.0,0.0
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.7, 0.05)",Grofman Distance,Accuracy,0.0,0.0
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.8, 0.05)",Grofman Distance,Accuracy,0.0,0.0
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.9, 0.05)",Grofman Distance,Accuracy,0.0,4e-05
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.1, 0.05)",Grofman Distance,Optimal Alpha,nan,nan
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.2, 0.05)",Grofman Distance,Optimal Alpha,nan,nan
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.3, 0.05)",Grofman Distance,Optimal Alpha,nan,nan
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.4, 0.05)",Grofman Distance,Optimal Alpha,nan,nan
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.5, 0.05)",Grofman Distance,Optimal Alpha,0.12,0.79319
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.6, 0.05)",Grofman Distance,Optimal Alpha,0.67858,0.529
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.7, 0.05)",Grofman Distance,Optimal Alpha,0.7067,0.80886
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.8, 0.05)",Grofman Distance,Optimal Alpha,0.71698,0.46918
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.9, 0.05)",Grofman Distance,Optimal Alpha,0.0,0.0
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.1, 0.05)",Guru Weight Gini,Accuracy,0.0,0.0
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.2, 0.05)",Guru Weight Gini,Accuracy,0.0,0.0
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.3, 0.05)",Guru Weight Gini,Accuracy,1e-05,0.0
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.4, 0.05)",Guru Weight Gini,Accuracy,0.00043,0.00075
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.5, 0.05)",Guru Weight Gini,Accuracy,0.00047,0.00079
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.6, 0.05)",Guru Weight Gini,Accuracy,0.0,0.0
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.7, 0.05)",Guru Weight Gini,Accuracy,0.0,0.0
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.8, 0.05)",Guru Weight Gini,Accuracy,0.0,0.0
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.9, 0.05)",Guru Weight Gini,Accuracy,0.0,0.00044
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.1, 0.05)",Guru Weight Gini,Optimal Alpha,nan,nan
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.2, 0.05)",Guru Weight Gini,Optimal Alpha,nan,nan
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.3, 0.05)",Guru Weight Gini,Optimal Alpha,nan,nan
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.4, 0.05)",Guru Weight Gini,Optimal Alpha,nan,nan
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.5, 0.05)",Guru Weight Gini,Optimal Alpha,0.7587,0.86831
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.6, 0.05)",Guru Weight Gini,Optimal Alpha,0.6412,0.88528
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.7, 0.05)",Guru Weight Gini,Optimal Alpha,0.63916,0.77411
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.8, 0.05)",Guru Weight Gini,Optimal Alpha,0.79853,0.29053
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.9, 0.05)",Guru Weight Gini,Optimal Alpha,0.0,0.0
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.1, 0.05)",Chain Length Gini,Accuracy,0.06487,0.14855
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.2, 0.05)",Chain Length Gini,Accuracy,0.16141,0.03817
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.3, 0.05)",Chain Length Gini,Accuracy,0.2502,0.36377
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.4, 0.05)",Chain Length Gini,Accuracy,0.55615,0.70952
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.5, 0.05)",Chain Length Gini,Accuracy,0.01275,0.0257
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.6, 0.05)",Chain Length Gini,Accuracy,0.30496,0.26051
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.7, 0.05)",Chain Length Gini,Accuracy,0.17289,0.11669
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.8, 0.05)",Chain Length Gini,Accuracy,0.06669,0.09232
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.9, 0.05)",Chain Length Gini,Accuracy,0.00727,0.02123
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.1, 0.05)",Chain Length Gini,Optimal Alpha,nan,nan
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.2, 0.05)",Chain Length Gini,Optimal Alpha,nan,nan
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.3, 0.05)",Chain Length Gini,Optimal Alpha,nan,nan
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.4, 0.05)",Chain Length Gini,Optimal Alpha,nan,nan
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.5, 0.05)",Chain Length Gini,Optimal Alpha,0.91848,0.85477
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.6, 0.05)",Chain Length Gini,Optimal Alpha,0.24004,0.15371
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.7, 0.05)",Chain Length Gini,Optimal Alpha,0.57279,0.36954
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.8, 0.05)",Chain Length Gini,Optimal Alpha,0.41587,0.73486
+BA Prop. Weighted with Gaussian Competencies,"(0, 1, 0.9, 0.05)",Chain Length Gini,Optimal Alpha,0.00241,0.00497

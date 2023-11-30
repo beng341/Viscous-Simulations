@@ -314,6 +314,7 @@ def single_experiment_from_config(param_dict):
         if not os.path.isabs(folder_path):
             folder_path = os.path.abspath(folder_path)
         paths = fu.file_paths_in_folder(folder_path=folder_path, extension=".edges")
+        paths += fu.file_paths_in_folder(folder_path=folder_path, extension=".gml")
 
         batch_experiments = []
         for path in paths:
@@ -325,12 +326,15 @@ def single_experiment_from_config(param_dict):
         return batch_experiments
     elif ex.voter_network_type == "custom":
         path = param_dict["election"]["voter_network_path"]
-        edges = nu.read_network_file(path)
-        dg = nx.DiGraph()
-        dg.add_edges_from(edges)
-        ex.voter_network_type = dg
+        # edges = nu.read_network_file(path)
+        # dg = nx.DiGraph()
+        # dg.add_edges_from(edges)
+        print(f"Making graph from {path}.")
+        g = nu.network_from_file(path)
+        ex.voter_network_type = g
+        print(f"Made graph from {path} with {len(g.nodes)} nodes.")
 
-        ex.num_voters = len(dg.nodes)
+        ex.num_voters = len(g.nodes)
 
     return ex
 

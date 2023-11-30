@@ -256,15 +256,32 @@ def read_network_file(filename):
     :param filename: path+name of the file
     :return: List of edges that can be used to construct an nx.DiGraph
     """
-    file = open(filename, "r")
-    edges = []
-    for line in file.readlines():
-        line = line.replace("\t", " ").rstrip()
-        nodes = line.split(" ")
-        edges.append(tuple([int(node) for node in nodes]))
+    if filename.endswith(".gml"):
+        pass
+    else:
+        file = open(filename, "r")
+        edges = []
+        for line in file.readlines():
+            line = line.replace("\t", " ").rstrip()
+            nodes = line.split(" ")
+            edges.append(tuple([int(node) for node in nodes]))
 
     return edges
 
+
+def network_from_file(filename):
+    """
+
+    :param filename:
+    :return:
+    """
+    if filename.endswith(".gml"):
+        g = nx.read_gml(filename)
+    else:
+        edges = read_network_file(filename)
+        g = nx.DiGraph()
+        g.add_edges_from(edges)
+    return g
 
 
 if __name__ == "__main__":
