@@ -7,9 +7,9 @@
 
 [experiment]
 # the prefix prepended to each output file
-experiment_name = "folder_uniform"
+experiment_name = "ER_gaussian"
 # number of random initializations to average results over
-trials = 2
+trials = 30
 # True iff accuracy of direct democracy should be calculated as part of the experiment
 calculate_direct_prob = True
 # True iff accuracy of liquid/viscous democracy should be calculated (probably should be True...)
@@ -17,7 +17,7 @@ calculate_liquid_prob = True
 
 [output]
 # folder in which results of this experiment will be placed
-output_path = "paper_experiments/Fig-real_networks"
+output_path = "paper_experiments/Fig-real_networks/email"
 # how long each set of experiment parameters took to finish running
 cpu_time_ms = True
 chain_length = True
@@ -28,15 +28,15 @@ grofman_distance = True
 num_voters = 100
 # network that voters exist upon (pre-delegation)
 # often irrelevant; only matters when not focusing just on delegation graph
-# accepted values are "ER", "BA" or "custom", each with different parameter formats (see code)
-voter_network_type = "folder"
+# accepted values are "ER", "BA", "custom" or "folder", each with different parameter formats (see code)
+voter_network_type = "custom"
 voter_network_args = (10, )
-voter_network_path = "data/real_world_networks"
+voter_network_path = "data/real_world_networks/email.edges"
 # number of random samples to take when calculating accuracy; each sample is one simulated election
 num_samples = 1000
 # distribution of competence values that voters are drawn from
-competencies_dist = "uniform"
-competencies_args = [(0.05, 0.25), (0.1, 0.3), (0.2, 0.4), (0.3, 0.5), (0.4, 0.6), (0.5, 0.7), (0.6, 0.8), (0.7, 0.9), (0.8, 1)]
+competencies_dist = "gaussian"
+competencies_args = [(0, 1, 0.1, 0.05), (0, 1, 0.2, 0.05), (0, 1, 0.3, 0.05), (0, 1, 0.4, 0.05), (0, 1, 0.5, 0.05), (0, 1, 0.6, 0.05), (0, 1, 0.7, 0.05), (0, 1, 0.8, 0.05), (0, 1, 0.9, 0.05)]
 
 [delegation]
 # the heuristic should voters use to make their delegations; used only when delegating from an actual voter network

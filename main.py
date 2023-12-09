@@ -9,7 +9,7 @@ import config
 from utils import file_utils as fu
 
 # config_path = os.getcwd() + "/config_examples/config_documented.txt"
-config_path = os.getcwd() + "/paper_experiments/Fig-real_networks/folder_uniform.txt"
+config_path = os.getcwd() + "/paper_experiments/Fig-real_networks/folder_uniform_scratch.txt"
 # config_path = os.getcwd() + "/paper_experiments/Fig-delegation_graph_metrics/ER_gaussian.txt"
 
 s = sys.argv

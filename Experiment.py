@@ -334,6 +334,7 @@ def single_experiment_from_config(param_dict):
         ex.voter_network_type = g
         print(f"Made graph from {path} with {len(g.nodes)} nodes.")
 
+        param_dict["election"]["num_voters"] = len(g.nodes)
         ex.num_voters = len(g.nodes)
 
     return ex

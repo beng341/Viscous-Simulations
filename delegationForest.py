@@ -31,8 +31,8 @@ class forest:
         :param j:
         :return: True or False depending on whether the delegation was made successfully
         """
-        neighbours = list(self.voter_network.neighbors(i))
-        h = hash(self.voter_network)
+        # neighbours = list(self.voter_network.neighbors(i))
+        # h = hash(self.voter_network)
         if self.validate_neighbours and j not in self.voter_network.neighbors(i):
             # cannot have i delegate to j unless j is a neighbour of i
             return False
