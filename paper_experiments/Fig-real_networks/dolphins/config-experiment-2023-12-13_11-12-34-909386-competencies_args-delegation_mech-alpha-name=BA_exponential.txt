@@ -1,0 +1,36 @@
+[experiment]
+experiment_name = "BA_exponential"
+trials = 30
+calculate_direct_prob = True
+calculate_liquid_prob = True
+
+[output]
+output_path = "paper_experiments/Fig-real_networks/dolphins"
+cpu_time_ms = True
+chain_length = True
+grofman_distance = True
+
+[election]
+num_voters = 100
+voter_network_type = "custom"
+voter_network_args = (10, )
+voter_network_path = "data/real_world_networks/dolphins.gml"
+num_samples = 1000
+competencies_dist = "exponential"
+competencies_args = [(0.1, ), (0.2, ), (0.3, ), (0.4, ), (0.5, ), (0.6, ), (0.7, ), (0.8, ), (0.9, )]
+
+[delegation]
+delegation_mech = ["random_better", "max", "proportional_better", "proportional_weighted"]
+delegation_args = ()
+guru_chance = 0.2
+
+[viscosity]
+skip_delegation = False
+find_optimal_alpha = False
+num_alphas_to_test = 11
+optimal_alpha_search_trials = 30
+alpha = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1]
+delegation_graph_type = "competence_based-graph"
+delegation_graph_args = (0.2, )
+competence_placement_method = "random"
+
