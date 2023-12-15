@@ -1,13 +1,13 @@
 Details,Competence Params,metric value,Y Value,Spearman p,Pearson p
-BA Max with Uniform Competencies,"(0.05, 0.25)",Grofman Distance,Accuracy,0.00294,4e-05
-BA Max with Uniform Competencies,"(0.1, 0.3)",Grofman Distance,Accuracy,0.0,1e-05
-BA Max with Uniform Competencies,"(0.2, 0.4)",Grofman Distance,Accuracy,0.00219,0.00082
-BA Max with Uniform Competencies,"(0.3, 0.5)",Grofman Distance,Accuracy,0.68341,0.64164
-BA Max with Uniform Competencies,"(0.4, 0.6)",Grofman Distance,Accuracy,0.71731,0.82728
-BA Max with Uniform Competencies,"(0.5, 0.7)",Grofman Distance,Accuracy,0.00011,2e-05
-BA Max with Uniform Competencies,"(0.6, 0.8)",Grofman Distance,Accuracy,0.00064,0.00055
+BA Max with Uniform Competencies,"(0.05, 0.25)",Grofman Distance,Accuracy,8e-05,1e-05
+BA Max with Uniform Competencies,"(0.1, 0.3)",Grofman Distance,Accuracy,2e-05,2e-05
+BA Max with Uniform Competencies,"(0.2, 0.4)",Grofman Distance,Accuracy,0.00167,0.00064
+BA Max with Uniform Competencies,"(0.3, 0.5)",Grofman Distance,Accuracy,0.30679,0.2426
+BA Max with Uniform Competencies,"(0.4, 0.6)",Grofman Distance,Accuracy,0.34233,0.60672
+BA Max with Uniform Competencies,"(0.5, 0.7)",Grofman Distance,Accuracy,0.00045,2e-05
+BA Max with Uniform Competencies,"(0.6, 0.8)",Grofman Distance,Accuracy,0.00517,0.00191
 BA Max with Uniform Competencies,"(0.7, 0.9)",Grofman Distance,Accuracy,0.0,0.0
-BA Max with Uniform Competencies,"(0.8, 1)",Grofman Distance,Accuracy,0.0,0.0009
+BA Max with Uniform Competencies,"(0.8, 1)",Grofman Distance,Accuracy,0.0,0.00079
 BA Max with Uniform Competencies,"(0.05, 0.25)",Grofman Distance,Optimal Alpha,0.8112,0.81568
 BA Max with Uniform Competencies,"(0.1, 0.3)",Grofman Distance,Optimal Alpha,0.28739,0.38265
 BA Max with Uniform Competencies,"(0.2, 0.4)",Grofman Distance,Optimal Alpha,nan,nan
@@ -17,15 +17,15 @@ BA Max with Uniform Competencies,"(0.5, 0.7)",Grofman Distance,Optimal Alpha,0.3
 BA Max with Uniform Competencies,"(0.6, 0.8)",Grofman Distance,Optimal Alpha,0.78945,0.44225
 BA Max with Uniform Competencies,"(0.7, 0.9)",Grofman Distance,Optimal Alpha,0.23471,0.01395
 BA Max with Uniform Competencies,"(0.8, 1)",Grofman Distance,Optimal Alpha,0.00785,0.00015
-BA Max with Uniform Competencies,"(0.05, 0.25)",Guru Weight Gini,Accuracy,0.08382,0.00384
-BA Max with Uniform Competencies,"(0.1, 0.3)",Guru Weight Gini,Accuracy,0.00185,0.00193
-BA Max with Uniform Competencies,"(0.2, 0.4)",Guru Weight Gini,Accuracy,0.00039,1e-05
-BA Max with Uniform Competencies,"(0.3, 0.5)",Guru Weight Gini,Accuracy,0.30597,0.41401
-BA Max with Uniform Competencies,"(0.4, 0.6)",Guru Weight Gini,Accuracy,0.01937,0.04104
-BA Max with Uniform Competencies,"(0.5, 0.7)",Guru Weight Gini,Accuracy,0.00543,0.00059
-BA Max with Uniform Competencies,"(0.6, 0.8)",Guru Weight Gini,Accuracy,0.03469,0.00026
-BA Max with Uniform Competencies,"(0.7, 0.9)",Guru Weight Gini,Accuracy,0.0,1e-05
-BA Max with Uniform Competencies,"(0.8, 1)",Guru Weight Gini,Accuracy,4e-05,0.00158
+BA Max with Uniform Competencies,"(0.05, 0.25)",Guru Weight Gini,Accuracy,0.12205,0.00563
+BA Max with Uniform Competencies,"(0.1, 0.3)",Guru Weight Gini,Accuracy,0.00075,0.0004
+BA Max with Uniform Competencies,"(0.2, 0.4)",Guru Weight Gini,Accuracy,0.00016,2e-05
+BA Max with Uniform Competencies,"(0.3, 0.5)",Guru Weight Gini,Accuracy,0.18745,0.21152
+BA Max with Uniform Competencies,"(0.4, 0.6)",Guru Weight Gini,Accuracy,0.00908,0.01086
+BA Max with Uniform Competencies,"(0.5, 0.7)",Guru Weight Gini,Accuracy,0.00056,8e-05
+BA Max with Uniform Competencies,"(0.6, 0.8)",Guru Weight Gini,Accuracy,0.04214,0.00176
+BA Max with Uniform Competencies,"(0.7, 0.9)",Guru Weight Gini,Accuracy,0.0,0.0
+BA Max with Uniform Competencies,"(0.8, 1)",Guru Weight Gini,Accuracy,5e-05,0.00209
 BA Max with Uniform Competencies,"(0.05, 0.25)",Guru Weight Gini,Optimal Alpha,0.8112,0.85309
 BA Max with Uniform Competencies,"(0.1, 0.3)",Guru Weight Gini,Optimal Alpha,0.65706,0.76011
 BA Max with Uniform Competencies,"(0.2, 0.4)",Guru Weight Gini,Optimal Alpha,nan,nan
@@ -35,15 +35,15 @@ BA Max with Uniform Competencies,"(0.5, 0.7)",Guru Weight Gini,Optimal Alpha,0.6
 BA Max with Uniform Competencies,"(0.6, 0.8)",Guru Weight Gini,Optimal Alpha,0.43444,0.72229
 BA Max with Uniform Competencies,"(0.7, 0.9)",Guru Weight Gini,Optimal Alpha,0.8178,0.16183
 BA Max with Uniform Competencies,"(0.8, 1)",Guru Weight Gini,Optimal Alpha,0.06809,0.00026
-BA Max with Uniform Competencies,"(0.05, 0.25)",Chain Length Gini,Accuracy,0.24275,0.20073
-BA Max with Uniform Competencies,"(0.1, 0.3)",Chain Length Gini,Accuracy,0.04403,0.25331
-BA Max with Uniform Competencies,"(0.2, 0.4)",Chain Length Gini,Accuracy,0.94932,0.6186
-BA Max with Uniform Competencies,"(0.3, 0.5)",Chain Length Gini,Accuracy,0.07824,0.05236
-BA Max with Uniform Competencies,"(0.4, 0.6)",Chain Length Gini,Accuracy,0.0718,0.01804
-BA Max with Uniform Competencies,"(0.5, 0.7)",Chain Length Gini,Accuracy,0.90854,0.81668
-BA Max with Uniform Competencies,"(0.6, 0.8)",Chain Length Gini,Accuracy,0.00859,0.06218
-BA Max with Uniform Competencies,"(0.7, 0.9)",Chain Length Gini,Accuracy,0.42995,0.17687
-BA Max with Uniform Competencies,"(0.8, 1)",Chain Length Gini,Accuracy,0.00074,0.0001
+BA Max with Uniform Competencies,"(0.05, 0.25)",Chain Length Gini,Accuracy,0.03253,0.06905
+BA Max with Uniform Competencies,"(0.1, 0.3)",Chain Length Gini,Accuracy,0.02437,0.16882
+BA Max with Uniform Competencies,"(0.2, 0.4)",Chain Length Gini,Accuracy,0.88235,0.70752
+BA Max with Uniform Competencies,"(0.3, 0.5)",Chain Length Gini,Accuracy,0.17738,0.14574
+BA Max with Uniform Competencies,"(0.4, 0.6)",Chain Length Gini,Accuracy,0.02634,0.01773
+BA Max with Uniform Competencies,"(0.5, 0.7)",Chain Length Gini,Accuracy,0.24829,0.31992
+BA Max with Uniform Competencies,"(0.6, 0.8)",Chain Length Gini,Accuracy,0.28472,0.16973
+BA Max with Uniform Competencies,"(0.7, 0.9)",Chain Length Gini,Accuracy,0.49718,0.17565
+BA Max with Uniform Competencies,"(0.8, 1)",Chain Length Gini,Accuracy,0.00071,0.00037
 BA Max with Uniform Competencies,"(0.05, 0.25)",Chain Length Gini,Optimal Alpha,0.97279,0.93708
 BA Max with Uniform Competencies,"(0.1, 0.3)",Chain Length Gini,Optimal Alpha,0.15752,0.25001
 BA Max with Uniform Competencies,"(0.2, 0.4)",Chain Length Gini,Optimal Alpha,nan,nan
@@ -57,11 +57,11 @@ BA Random Better with Uniform Competencies,"(0.05, 0.25)",Grofman Distance,Accur
 BA Random Better with Uniform Competencies,"(0.1, 0.3)",Grofman Distance,Accuracy,0.0,0.0
 BA Random Better with Uniform Competencies,"(0.2, 0.4)",Grofman Distance,Accuracy,0.0,0.0
 BA Random Better with Uniform Competencies,"(0.3, 0.5)",Grofman Distance,Accuracy,0.0,0.0
-BA Random Better with Uniform Competencies,"(0.4, 0.6)",Grofman Distance,Accuracy,0.0,0.04522
+BA Random Better with Uniform Competencies,"(0.4, 0.6)",Grofman Distance,Accuracy,0.0,0.03036
 BA Random Better with Uniform Competencies,"(0.5, 0.7)",Grofman Distance,Accuracy,0.0,0.0
 BA Random Better with Uniform Competencies,"(0.6, 0.8)",Grofman Distance,Accuracy,0.0,0.0
 BA Random Better with Uniform Competencies,"(0.7, 0.9)",Grofman Distance,Accuracy,0.0,0.0
-BA Random Better with Uniform Competencies,"(0.8, 1)",Grofman Distance,Accuracy,0.00605,6e-05
+BA Random Better with Uniform Competencies,"(0.8, 1)",Grofman Distance,Accuracy,0.00238,2e-05
 BA Random Better with Uniform Competencies,"(0.05, 0.25)",Grofman Distance,Optimal Alpha,nan,nan
 BA Random Better with Uniform Competencies,"(0.1, 0.3)",Grofman Distance,Optimal Alpha,nan,nan
 BA Random Better with Uniform Competencies,"(0.2, 0.4)",Grofman Distance,Optimal Alpha,nan,nan
@@ -74,12 +74,12 @@ BA Random Better with Uniform Competencies,"(0.8, 1)",Grofman Distance,Optimal A
 BA Random Better with Uniform Competencies,"(0.05, 0.25)",Guru Weight Gini,Accuracy,0.0,0.0
 BA Random Better with Uniform Competencies,"(0.1, 0.3)",Guru Weight Gini,Accuracy,0.0,0.0
 BA Random Better with Uniform Competencies,"(0.2, 0.4)",Guru Weight Gini,Accuracy,0.0,0.0
-BA Random Better with Uniform Competencies,"(0.3, 0.5)",Guru Weight Gini,Accuracy,0.0,0.0
+BA Random Better with Uniform Competencies,"(0.3, 0.5)",Guru Weight Gini,Accuracy,7e-05,3e-05
 BA Random Better with Uniform Competencies,"(0.4, 0.6)",Guru Weight Gini,Accuracy,0.0,0.0
-BA Random Better with Uniform Competencies,"(0.5, 0.7)",Guru Weight Gini,Accuracy,0.0,0.0
+BA Random Better with Uniform Competencies,"(0.5, 0.7)",Guru Weight Gini,Accuracy,3e-05,0.00013
 BA Random Better with Uniform Competencies,"(0.6, 0.8)",Guru Weight Gini,Accuracy,0.0,0.0
 BA Random Better with Uniform Competencies,"(0.7, 0.9)",Guru Weight Gini,Accuracy,0.0,0.0
-BA Random Better with Uniform Competencies,"(0.8, 1)",Guru Weight Gini,Accuracy,0.00246,0.00094
+BA Random Better with Uniform Competencies,"(0.8, 1)",Guru Weight Gini,Accuracy,0.01848,0.00838
 BA Random Better with Uniform Competencies,"(0.05, 0.25)",Guru Weight Gini,Optimal Alpha,nan,nan
 BA Random Better with Uniform Competencies,"(0.1, 0.3)",Guru Weight Gini,Optimal Alpha,nan,nan
 BA Random Better with Uniform Competencies,"(0.2, 0.4)",Guru Weight Gini,Optimal Alpha,nan,nan
@@ -89,15 +89,15 @@ BA Random Better with Uniform Competencies,"(0.5, 0.7)",Guru Weight Gini,Optimal
 BA Random Better with Uniform Competencies,"(0.6, 0.8)",Guru Weight Gini,Optimal Alpha,0.86923,0.48227
 BA Random Better with Uniform Competencies,"(0.7, 0.9)",Guru Weight Gini,Optimal Alpha,0.0241,1e-05
 BA Random Better with Uniform Competencies,"(0.8, 1)",Guru Weight Gini,Optimal Alpha,0.07437,0.05875
-BA Random Better with Uniform Competencies,"(0.05, 0.25)",Chain Length Gini,Accuracy,0.13066,0.74189
-BA Random Better with Uniform Competencies,"(0.1, 0.3)",Chain Length Gini,Accuracy,0.02935,0.12128
-BA Random Better with Uniform Competencies,"(0.2, 0.4)",Chain Length Gini,Accuracy,0.00455,0.00882
-BA Random Better with Uniform Competencies,"(0.3, 0.5)",Chain Length Gini,Accuracy,0.93799,0.28858
-BA Random Better with Uniform Competencies,"(0.4, 0.6)",Chain Length Gini,Accuracy,0.68265,0.62697
-BA Random Better with Uniform Competencies,"(0.5, 0.7)",Chain Length Gini,Accuracy,0.38123,0.57288
-BA Random Better with Uniform Competencies,"(0.6, 0.8)",Chain Length Gini,Accuracy,0.42483,0.39918
-BA Random Better with Uniform Competencies,"(0.7, 0.9)",Chain Length Gini,Accuracy,0.79484,0.00174
-BA Random Better with Uniform Competencies,"(0.8, 1)",Chain Length Gini,Accuracy,0.0422,0.30756
+BA Random Better with Uniform Competencies,"(0.05, 0.25)",Chain Length Gini,Accuracy,0.11606,0.53584
+BA Random Better with Uniform Competencies,"(0.1, 0.3)",Chain Length Gini,Accuracy,0.01504,0.10988
+BA Random Better with Uniform Competencies,"(0.2, 0.4)",Chain Length Gini,Accuracy,0.00065,0.00299
+BA Random Better with Uniform Competencies,"(0.3, 0.5)",Chain Length Gini,Accuracy,0.30251,0.13055
+BA Random Better with Uniform Competencies,"(0.4, 0.6)",Chain Length Gini,Accuracy,0.35193,0.36521
+BA Random Better with Uniform Competencies,"(0.5, 0.7)",Chain Length Gini,Accuracy,0.26973,0.49507
+BA Random Better with Uniform Competencies,"(0.6, 0.8)",Chain Length Gini,Accuracy,0.44118,0.40637
+BA Random Better with Uniform Competencies,"(0.7, 0.9)",Chain Length Gini,Accuracy,0.64035,0.00328
+BA Random Better with Uniform Competencies,"(0.8, 1)",Chain Length Gini,Accuracy,0.13657,0.62161
 BA Random Better with Uniform Competencies,"(0.05, 0.25)",Chain Length Gini,Optimal Alpha,nan,nan
 BA Random Better with Uniform Competencies,"(0.1, 0.3)",Chain Length Gini,Optimal Alpha,nan,nan
 BA Random Better with Uniform Competencies,"(0.2, 0.4)",Chain Length Gini,Optimal Alpha,nan,nan
@@ -107,15 +107,15 @@ BA Random Better with Uniform Competencies,"(0.5, 0.7)",Chain Length Gini,Optima
 BA Random Better with Uniform Competencies,"(0.6, 0.8)",Chain Length Gini,Optimal Alpha,0.38886,0.36713
 BA Random Better with Uniform Competencies,"(0.7, 0.9)",Chain Length Gini,Optimal Alpha,0.59411,0.14375
 BA Random Better with Uniform Competencies,"(0.8, 1)",Chain Length Gini,Optimal Alpha,0.30331,0.27788
-BA Prop. Better with Uniform Competencies,"(0.05, 0.25)",Grofman Distance,Accuracy,1e-05,0.0
-BA Prop. Better with Uniform Competencies,"(0.1, 0.3)",Grofman Distance,Accuracy,1e-05,0.0
-BA Prop. Better with Uniform Competencies,"(0.2, 0.4)",Grofman Distance,Accuracy,0.00104,0.0
-BA Prop. Better with Uniform Competencies,"(0.3, 0.5)",Grofman Distance,Accuracy,7e-05,3e-05
-BA Prop. Better with Uniform Competencies,"(0.4, 0.6)",Grofman Distance,Accuracy,0.03979,0.13713
-BA Prop. Better with Uniform Competencies,"(0.5, 0.7)",Grofman Distance,Accuracy,0.00015,1e-05
+BA Prop. Better with Uniform Competencies,"(0.05, 0.25)",Grofman Distance,Accuracy,0.0,0.0
+BA Prop. Better with Uniform Competencies,"(0.1, 0.3)",Grofman Distance,Accuracy,0.00022,0.0
+BA Prop. Better with Uniform Competencies,"(0.2, 0.4)",Grofman Distance,Accuracy,0.0,0.0
+BA Prop. Better with Uniform Competencies,"(0.3, 0.5)",Grofman Distance,Accuracy,2e-05,0.00016
+BA Prop. Better with Uniform Competencies,"(0.4, 0.6)",Grofman Distance,Accuracy,0.04899,0.59284
+BA Prop. Better with Uniform Competencies,"(0.5, 0.7)",Grofman Distance,Accuracy,2e-05,1e-05
 BA Prop. Better with Uniform Competencies,"(0.6, 0.8)",Grofman Distance,Accuracy,0.0,0.0
 BA Prop. Better with Uniform Competencies,"(0.7, 0.9)",Grofman Distance,Accuracy,0.0,0.0
-BA Prop. Better with Uniform Competencies,"(0.8, 1)",Grofman Distance,Accuracy,0.00093,0.04174
+BA Prop. Better with Uniform Competencies,"(0.8, 1)",Grofman Distance,Accuracy,0.00028,0.00332
 BA Prop. Better with Uniform Competencies,"(0.05, 0.25)",Grofman Distance,Optimal Alpha,nan,nan
 BA Prop. Better with Uniform Competencies,"(0.1, 0.3)",Grofman Distance,Optimal Alpha,nan,nan
 BA Prop. Better with Uniform Competencies,"(0.2, 0.4)",Grofman Distance,Optimal Alpha,nan,nan
@@ -125,15 +125,15 @@ BA Prop. Better with Uniform Competencies,"(0.5, 0.7)",Grofman Distance,Optimal 
 BA Prop. Better with Uniform Competencies,"(0.6, 0.8)",Grofman Distance,Optimal Alpha,0.74493,0.93699
 BA Prop. Better with Uniform Competencies,"(0.7, 0.9)",Grofman Distance,Optimal Alpha,0.90693,0.63235
 BA Prop. Better with Uniform Competencies,"(0.8, 1)",Grofman Distance,Optimal Alpha,0.00123,0.00045
-BA Prop. Better with Uniform Competencies,"(0.05, 0.25)",Guru Weight Gini,Accuracy,5e-05,1e-05
-BA Prop. Better with Uniform Competencies,"(0.1, 0.3)",Guru Weight Gini,Accuracy,0.00166,0.0004
-BA Prop. Better with Uniform Competencies,"(0.2, 0.4)",Guru Weight Gini,Accuracy,0.02494,0.00012
-BA Prop. Better with Uniform Competencies,"(0.3, 0.5)",Guru Weight Gini,Accuracy,0.00033,8e-05
-BA Prop. Better with Uniform Competencies,"(0.4, 0.6)",Guru Weight Gini,Accuracy,0.38915,0.21677
-BA Prop. Better with Uniform Competencies,"(0.5, 0.7)",Guru Weight Gini,Accuracy,0.00029,0.00093
-BA Prop. Better with Uniform Competencies,"(0.6, 0.8)",Guru Weight Gini,Accuracy,0.00147,2e-05
+BA Prop. Better with Uniform Competencies,"(0.05, 0.25)",Guru Weight Gini,Accuracy,0.00035,2e-05
+BA Prop. Better with Uniform Competencies,"(0.1, 0.3)",Guru Weight Gini,Accuracy,0.02322,0.00158
+BA Prop. Better with Uniform Competencies,"(0.2, 0.4)",Guru Weight Gini,Accuracy,0.00076,3e-05
+BA Prop. Better with Uniform Competencies,"(0.3, 0.5)",Guru Weight Gini,Accuracy,0.00608,0.00054
+BA Prop. Better with Uniform Competencies,"(0.4, 0.6)",Guru Weight Gini,Accuracy,2e-05,4e-05
+BA Prop. Better with Uniform Competencies,"(0.5, 0.7)",Guru Weight Gini,Accuracy,0.01656,0.00561
+BA Prop. Better with Uniform Competencies,"(0.6, 0.8)",Guru Weight Gini,Accuracy,5e-05,0.0
 BA Prop. Better with Uniform Competencies,"(0.7, 0.9)",Guru Weight Gini,Accuracy,0.0,0.0
-BA Prop. Better with Uniform Competencies,"(0.8, 1)",Guru Weight Gini,Accuracy,0.00144,0.0262
+BA Prop. Better with Uniform Competencies,"(0.8, 1)",Guru Weight Gini,Accuracy,0.03642,0.1136
 BA Prop. Better with Uniform Competencies,"(0.05, 0.25)",Guru Weight Gini,Optimal Alpha,nan,nan
 BA Prop. Better with Uniform Competencies,"(0.1, 0.3)",Guru Weight Gini,Optimal Alpha,nan,nan
 BA Prop. Better with Uniform Competencies,"(0.2, 0.4)",Guru Weight Gini,Optimal Alpha,nan,nan
@@ -143,15 +143,15 @@ BA Prop. Better with Uniform Competencies,"(0.5, 0.7)",Guru Weight Gini,Optimal 
 BA Prop. Better with Uniform Competencies,"(0.6, 0.8)",Guru Weight Gini,Optimal Alpha,0.52714,0.96607
 BA Prop. Better with Uniform Competencies,"(0.7, 0.9)",Guru Weight Gini,Optimal Alpha,0.49488,0.75511
 BA Prop. Better with Uniform Competencies,"(0.8, 1)",Guru Weight Gini,Optimal Alpha,0.01398,0.00639
-BA Prop. Better with Uniform Competencies,"(0.05, 0.25)",Chain Length Gini,Accuracy,0.30616,0.46061
-BA Prop. Better with Uniform Competencies,"(0.1, 0.3)",Chain Length Gini,Accuracy,0.00689,0.00202
-BA Prop. Better with Uniform Competencies,"(0.2, 0.4)",Chain Length Gini,Accuracy,0.60428,0.84645
-BA Prop. Better with Uniform Competencies,"(0.3, 0.5)",Chain Length Gini,Accuracy,0.18565,0.17606
-BA Prop. Better with Uniform Competencies,"(0.4, 0.6)",Chain Length Gini,Accuracy,0.05526,0.07509
-BA Prop. Better with Uniform Competencies,"(0.5, 0.7)",Chain Length Gini,Accuracy,8e-05,0.00194
-BA Prop. Better with Uniform Competencies,"(0.6, 0.8)",Chain Length Gini,Accuracy,0.25924,0.34624
-BA Prop. Better with Uniform Competencies,"(0.7, 0.9)",Chain Length Gini,Accuracy,0.2833,0.08733
-BA Prop. Better with Uniform Competencies,"(0.8, 1)",Chain Length Gini,Accuracy,0.25662,0.53026
+BA Prop. Better with Uniform Competencies,"(0.05, 0.25)",Chain Length Gini,Accuracy,0.54925,0.49248
+BA Prop. Better with Uniform Competencies,"(0.1, 0.3)",Chain Length Gini,Accuracy,0.00479,0.00265
+BA Prop. Better with Uniform Competencies,"(0.2, 0.4)",Chain Length Gini,Accuracy,0.7737,0.99367
+BA Prop. Better with Uniform Competencies,"(0.3, 0.5)",Chain Length Gini,Accuracy,0.46471,0.34961
+BA Prop. Better with Uniform Competencies,"(0.4, 0.6)",Chain Length Gini,Accuracy,0.78612,0.76039
+BA Prop. Better with Uniform Competencies,"(0.5, 0.7)",Chain Length Gini,Accuracy,0.03235,0.01037
+BA Prop. Better with Uniform Competencies,"(0.6, 0.8)",Chain Length Gini,Accuracy,0.59577,0.41446
+BA Prop. Better with Uniform Competencies,"(0.7, 0.9)",Chain Length Gini,Accuracy,0.05137,0.02777
+BA Prop. Better with Uniform Competencies,"(0.8, 1)",Chain Length Gini,Accuracy,0.12297,0.46106
 BA Prop. Better with Uniform Competencies,"(0.05, 0.25)",Chain Length Gini,Optimal Alpha,nan,nan
 BA Prop. Better with Uniform Competencies,"(0.1, 0.3)",Chain Length Gini,Optimal Alpha,nan,nan
 BA Prop. Better with Uniform Competencies,"(0.2, 0.4)",Chain Length Gini,Optimal Alpha,nan,nan
@@ -165,11 +165,11 @@ BA Prop. Weighted with Uniform Competencies,"(0.05, 0.25)",Grofman Distance,Accu
 BA Prop. Weighted with Uniform Competencies,"(0.1, 0.3)",Grofman Distance,Accuracy,0.0,0.0
 BA Prop. Weighted with Uniform Competencies,"(0.2, 0.4)",Grofman Distance,Accuracy,0.0,0.0
 BA Prop. Weighted with Uniform Competencies,"(0.3, 0.5)",Grofman Distance,Accuracy,0.0,0.0
-BA Prop. Weighted with Uniform Competencies,"(0.4, 0.6)",Grofman Distance,Accuracy,0.05749,0.12074
+BA Prop. Weighted with Uniform Competencies,"(0.4, 0.6)",Grofman Distance,Accuracy,0.08906,0.33566
 BA Prop. Weighted with Uniform Competencies,"(0.5, 0.7)",Grofman Distance,Accuracy,0.0,0.0
 BA Prop. Weighted with Uniform Competencies,"(0.6, 0.8)",Grofman Distance,Accuracy,0.0,0.0
 BA Prop. Weighted with Uniform Competencies,"(0.7, 0.9)",Grofman Distance,Accuracy,0.0,0.0
-BA Prop. Weighted with Uniform Competencies,"(0.8, 1)",Grofman Distance,Accuracy,5e-05,7e-05
+BA Prop. Weighted with Uniform Competencies,"(0.8, 1)",Grofman Distance,Accuracy,0.0,0.0
 BA Prop. Weighted with Uniform Competencies,"(0.05, 0.25)",Grofman Distance,Optimal Alpha,nan,nan
 BA Prop. Weighted with Uniform Competencies,"(0.1, 0.3)",Grofman Distance,Optimal Alpha,nan,nan
 BA Prop. Weighted with Uniform Competencies,"(0.2, 0.4)",Grofman Distance,Optimal Alpha,nan,nan
@@ -182,12 +182,12 @@ BA Prop. Weighted with Uniform Competencies,"(0.8, 1)",Grofman Distance,Optimal 
 BA Prop. Weighted with Uniform Competencies,"(0.05, 0.25)",Guru Weight Gini,Accuracy,0.0,0.0
 BA Prop. Weighted with Uniform Competencies,"(0.1, 0.3)",Guru Weight Gini,Accuracy,0.0,0.0
 BA Prop. Weighted with Uniform Competencies,"(0.2, 0.4)",Guru Weight Gini,Accuracy,0.0,0.0
-BA Prop. Weighted with Uniform Competencies,"(0.3, 0.5)",Guru Weight Gini,Accuracy,0.0,0.0
+BA Prop. Weighted with Uniform Competencies,"(0.3, 0.5)",Guru Weight Gini,Accuracy,2e-05,0.0
 BA Prop. Weighted with Uniform Competencies,"(0.4, 0.6)",Guru Weight Gini,Accuracy,0.0,0.0
 BA Prop. Weighted with Uniform Competencies,"(0.5, 0.7)",Guru Weight Gini,Accuracy,0.0,0.0
 BA Prop. Weighted with Uniform Competencies,"(0.6, 0.8)",Guru Weight Gini,Accuracy,0.0,0.0
 BA Prop. Weighted with Uniform Competencies,"(0.7, 0.9)",Guru Weight Gini,Accuracy,0.0,0.0
-BA Prop. Weighted with Uniform Competencies,"(0.8, 1)",Guru Weight Gini,Accuracy,0.03619,0.02115
+BA Prop. Weighted with Uniform Competencies,"(0.8, 1)",Guru Weight Gini,Accuracy,0.00053,0.01396
 BA Prop. Weighted with Uniform Competencies,"(0.05, 0.25)",Guru Weight Gini,Optimal Alpha,nan,nan
 BA Prop. Weighted with Uniform Competencies,"(0.1, 0.3)",Guru Weight Gini,Optimal Alpha,nan,nan
 BA Prop. Weighted with Uniform Competencies,"(0.2, 0.4)",Guru Weight Gini,Optimal Alpha,nan,nan
@@ -197,15 +197,15 @@ BA Prop. Weighted with Uniform Competencies,"(0.5, 0.7)",Guru Weight Gini,Optima
 BA Prop. Weighted with Uniform Competencies,"(0.6, 0.8)",Guru Weight Gini,Optimal Alpha,0.44473,0.40155
 BA Prop. Weighted with Uniform Competencies,"(0.7, 0.9)",Guru Weight Gini,Optimal Alpha,0.82111,0.01279
 BA Prop. Weighted with Uniform Competencies,"(0.8, 1)",Guru Weight Gini,Optimal Alpha,0.01286,0.01462
-BA Prop. Weighted with Uniform Competencies,"(0.05, 0.25)",Chain Length Gini,Accuracy,0.03924,0.10727
-BA Prop. Weighted with Uniform Competencies,"(0.1, 0.3)",Chain Length Gini,Accuracy,0.07334,0.11964
-BA Prop. Weighted with Uniform Competencies,"(0.2, 0.4)",Chain Length Gini,Accuracy,0.00904,0.02717
-BA Prop. Weighted with Uniform Competencies,"(0.3, 0.5)",Chain Length Gini,Accuracy,0.05748,0.11459
-BA Prop. Weighted with Uniform Competencies,"(0.4, 0.6)",Chain Length Gini,Accuracy,0.68158,0.78164
-BA Prop. Weighted with Uniform Competencies,"(0.5, 0.7)",Chain Length Gini,Accuracy,0.00381,0.00864
-BA Prop. Weighted with Uniform Competencies,"(0.6, 0.8)",Chain Length Gini,Accuracy,0.7455,0.96813
-BA Prop. Weighted with Uniform Competencies,"(0.7, 0.9)",Chain Length Gini,Accuracy,0.65371,0.80937
-BA Prop. Weighted with Uniform Competencies,"(0.8, 1)",Chain Length Gini,Accuracy,0.56151,0.77879
+BA Prop. Weighted with Uniform Competencies,"(0.05, 0.25)",Chain Length Gini,Accuracy,0.0686,0.2151
+BA Prop. Weighted with Uniform Competencies,"(0.1, 0.3)",Chain Length Gini,Accuracy,0.04088,0.10356
+BA Prop. Weighted with Uniform Competencies,"(0.2, 0.4)",Chain Length Gini,Accuracy,0.00487,0.01663
+BA Prop. Weighted with Uniform Competencies,"(0.3, 0.5)",Chain Length Gini,Accuracy,0.03399,0.05605
+BA Prop. Weighted with Uniform Competencies,"(0.4, 0.6)",Chain Length Gini,Accuracy,0.74901,0.71359
+BA Prop. Weighted with Uniform Competencies,"(0.5, 0.7)",Chain Length Gini,Accuracy,0.0175,0.01502
+BA Prop. Weighted with Uniform Competencies,"(0.6, 0.8)",Chain Length Gini,Accuracy,0.48541,0.81752
+BA Prop. Weighted with Uniform Competencies,"(0.7, 0.9)",Chain Length Gini,Accuracy,0.49393,0.84547
+BA Prop. Weighted with Uniform Competencies,"(0.8, 1)",Chain Length Gini,Accuracy,0.44213,0.63687
 BA Prop. Weighted with Uniform Competencies,"(0.05, 0.25)",Chain Length Gini,Optimal Alpha,nan,nan
 BA Prop. Weighted with Uniform Competencies,"(0.1, 0.3)",Chain Length Gini,Optimal Alpha,nan,nan
 BA Prop. Weighted with Uniform Competencies,"(0.2, 0.4)",Chain Length Gini,Optimal Alpha,nan,nan

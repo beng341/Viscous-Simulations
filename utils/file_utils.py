@@ -6,6 +6,7 @@ from datetime import datetime
 import ast
 import configparser
 import pickle
+import numpy as np
 
 
 def file_paths_in_folder(folder_path, extension=".txt", must_contain=[], recursive=False):
@@ -298,3 +299,86 @@ def deep_copy(config:configparser.ConfigParser)->configparser.ConfigParser:
     rep = pickle.dumps(config)
     new_config = pickle.loads(rep)
     return new_config
+
+
+def extract_delegation_mechanism_from_file(filename):
+    """
+    Note: Assumes that there is exactly one match and no overlap between delegation mechanisms and anything else.
+    (Might become a bad assumption for "max" in particular)
+    :param filename:
+    :return:
+    """
+    del_mechs = {
+        "max": "Max",
+        "random_better": "Random Better",
+        "proportional_better": "Prop. Better",
+        "proportional_weighted": "Prop. Weighted"
+    }
+    for del_mech in del_mechs.keys():
+        if f"={del_mech}" in filename:
+            return del_mech
+    return None
+
+
+def extract_network_type_from_file(filename):
+    """
+    Note: Assumes that there is exactly one match and no overlap between network types and anything else.
+    Might be limiting since the network types are so small...
+    For now, assume network type is in the format "={}_" as is the case with my current experiments.
+    :param filename:
+    :return:
+    """
+    network_types = {
+        "ER",
+        "BA"
+    }
+    for net_type in network_types:
+        if f"={net_type}_" in filename:
+            return net_type
+    return None
+
+
+def extract_competence_distribution_from_file(filename):
+    """
+    Note: Assumes that there is exactly one match and no overlap between competence distributions and anything else.
+    :param filename:
+    :return:
+    """
+    competencies = {
+        "uniform",
+        "gaussian",
+        "exponential"
+    }
+    for competence in competencies:
+        if f"{competence}" in filename:
+            return competence
+    return None
+
+
+def extract_mean_competence_from_file(filename):
+    """
+    Note: Assumes that there is exactly one match and no overlap between competence distributions and anything else.
+    :param filename:
+    :return:
+    """
+    competencies = {
+        "uniform",
+        "gaussian",
+        "exponential"
+    }
+    competence_dist = extract_competence_distribution_from_file(filename)
+    a = filename.find("competencies_args=")
+    b = filename[a:].find("-")
+    args = eval(filename[a + len("competencies_args="):a+b])
+
+    mean = -1
+
+    if competence_dist == "uniform":
+         mean = round(np.mean(args), 3)
+    elif competence_dist == "gaussian":
+        mean = args[2]
+    elif competence_dist == "exponential":
+        mean = args[0]
+
+    return mean
+

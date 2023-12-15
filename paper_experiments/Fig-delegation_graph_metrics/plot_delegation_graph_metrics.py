@@ -1,10 +1,9 @@
-import itertools
-import math
-
+from tqdm import tqdm
 import numpy as np
 import matplotlib.pyplot as plt
 import pandas as pd
 import utils.plot_results as plt_util
+import utils.file_utils as fu
 import os
 from Election import Election
 from scipy.stats import spearmanr
@@ -63,6 +62,9 @@ def plot_metric_values(file_names, metric_name, title, y_value="accuracy"):
     :param y_value:
     :return:
     """
+    default_colours = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b', '#e377c2',
+                       '#7f7f7f', '#bcbd22', '#17becf']
+
     rows = []
     for idx, file_name in enumerate(file_names):
         df = pd.read_csv(file_name)
@@ -159,57 +161,160 @@ def parse_file_names(folder_path, del_mech):
     return file_names
 
 
-default_colours = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b', '#e377c2',
-                   '#7f7f7f', '#bcbd22', '#17becf']
+def calculate_accuracies_from_detailed_results(df):
+    """
 
-metric_names = ["Grofman Distance", "Guru Weight Gini", "Chain Length Gini"]
-y_values = ["Accuracy", "Optimal Alpha"]
-folders = [
-    "paper_experiments/Fig-delegation_graph_metrics/experiment-2023-11-23_16-08-35-805101-competencies_args-delegation_mech-name=BA_uniform/detailed_results/",
-    "paper_experiments/Fig-delegation_graph_metrics/experiment-2023-11-23_16-10-37-391691-competencies_args-delegation_mech-name=BA_gaussian/detailed_results/",
-    "paper_experiments/Fig-delegation_graph_metrics/experiment-2023-11-23_16-10-48-642192-competencies_args-delegation_mech-name=BA_exponential/detailed_results/",
-    "paper_experiments/Fig-delegation_graph_metrics/experiment-2023-11-23_16-11-30-810406-competencies_args-delegation_mech-name=ER_uniform/detailed_results/",
-    "paper_experiments/Fig-delegation_graph_metrics/experiment-2023-11-23_16-11-31-203187-competencies_args-delegation_mech-name=ER_gaussian/detailed_results/",
-    "paper_experiments/Fig-delegation_graph_metrics/experiment-2023-11-23_16-12-02-128116-competencies_args-delegation_mech-name=ER_exponential/detailed_results/"
-]
-del_mechs = {
-    "max": "Max",
-    "random_better": "Random Better",
-    "proportional_better": "Prop. Better",
-    "proportional_weighted": "Prop. Weighted"
-}
+    :param df:
+    :return:
+    """
+    group_accs = []
 
-for folder in folders:
+    all_accs = df["Guru Accuracies"]
+    all_accs = all_accs.tolist()
+    all_accs = [eval(x) for x in all_accs]
+    all_weights = df["Guru Weights"]
+    all_weights = all_weights.tolist()
+    all_weights = [eval(x) for x in all_weights]
 
-    rows = []
-    for del_mech, metric_name, y_val in itertools.product(del_mechs.keys(), metric_names, y_values):
-        file_names = parse_file_names(folder_path=folder, del_mech=del_mech)
+    for accs, weights in zip(all_accs, all_weights):
+        accs = {v: acc for (v, acc) in accs}
+        weights = {v: weight for (v, weight) in weights}
+        acc_list = []
+        weight_list = []
+        for v in sorted(accs.keys()):
+            acc_list.append(accs[v])
+            weight_list.append(weights[v])
+        config = {
+            "election": {
+                "num_voters": 100,
+                "num_samples": 1000
+            },
+            "viscosity": {
+                "alpha": -1,
+                "skip_delegation": True
+            }
+        }
+        e = Election(config)
+        group_acc = e.prob_correct_approximate(voter_competencies=acc_list, weights=weight_list)
+        group_accs.append(group_acc)
+    return group_accs
 
-        plt.ylabel(y_val)
-        plt.xlabel(f"{metric_name}")
-        plt.ylim((0, 1))
 
-        if metric_name == "Grofman Distance":
-            plt.xlim((0, 100))
-        else:
-            plt.xlim((0, 1))
-        network_type = "BA"
-        if "name=ER" in folder:
-            network_type = "ER"
-        comps = "Uniform"
-        if "_exponential" in folder:
-            comps = "Exponential"
-        if "_gaussian" in folder:
-            comps = "Gaussian"
-        title = f"{network_type} {del_mechs[del_mech]} with {comps} Competencies"
-        plt.title(title)
+def merge_result_files():
+    """
+    Merge detailed_results folders from across 6 experiments into a single file and save that file.
+    :return:
+    """
 
-        new_rows = plot_metric_values(file_names, metric_name, title, y_value=y_val)
-        rows += new_rows
+    base_directory = "paper_experiments/Fig-delegation_graph_metrics"
+    subfolders = [
+        "experiment-2023-11-23_16-08-35-805101-competencies_args-delegation_mech-name=BA_uniform",
+        "experiment-2023-11-23_16-10-37-391691-competencies_args-delegation_mech-name=BA_gaussian",
+        "experiment-2023-11-23_16-10-48-642192-competencies_args-delegation_mech-name=BA_exponential",
+        "experiment-2023-11-23_16-11-30-810406-competencies_args-delegation_mech-name=ER_uniform",
+        "experiment-2023-11-23_16-11-31-203187-competencies_args-delegation_mech-name=ER_gaussian",
+        "experiment-2023-11-23_16-12-02-128116-competencies_args-delegation_mech-name=ER_exponential"
+    ]
 
-    columns = ["Details", "Competence Params", "metric value", "Y Value", "Spearman p", "Pearson p"]
-    correlation_df = pd.DataFrame(data=rows, columns=columns)
-    correlation_df.to_csv(f"{folder}/correlations.csv", index=False)
+    all_dfs = []
+
+    for sf in tqdm(subfolders):
+        print(sf)
+        detail_file_names = []
+        path = os.path.join(base_directory, sf, "detailed_results")
+
+        # find all filenames within this subfolder
+        for root, dirs, files in os.walk(path):
+            for file in files:
+                if file.endswith(".csv") and "correlations" not in file:
+                    detail_file_names.append(f"{path}/{file}")
+
+        # load each file, extract relevant columns
+        for detail_file in detail_file_names:
+            df = pd.read_csv(detail_file)
+
+            group_accs = calculate_accuracies_from_detailed_results(df)
+
+            df = df[["Optimal Alpha", "Grofman Distance", "Guru Weight Gini", "Chain Length Gini"]]
+
+            competence_distribution = fu.extract_competence_distribution_from_file(detail_file)
+            mean_comp = fu.extract_mean_competence_from_file(detail_file)
+            del_mechanism = fu.extract_delegation_mechanism_from_file(detail_file)
+            network_type = fu.extract_network_type_from_file(detail_file)
+
+            df["Network Type"] = [network_type for _ in range(len(df))]
+            df["Mean Competence"] = [mean_comp for _ in range(len(df))]
+            df["Competence Distribution"] = [competence_distribution for _ in range(len(df))]
+            df["Delegation Mechanism"] = [del_mechanism for _ in range(len(df))]
+            df["Group Accuracies"] = group_accs
+
+            all_dfs.append(df)
+
+    # merge everything into a single dataframe
+    mega_df = pd.concat(all_dfs, ignore_index=True, sort=True)
+
+    # tidy up optimal alpha column
+    optimal_alphas = []
+    for index, row in mega_df.iterrows():
+        optimal_alphas.append(eval(row["Optimal Alpha"])[0])
+    mega_df["Optimal Alpha"] = optimal_alphas
+
+    mega_df.to_csv("paper_experiments/Fig-delegation_graph_metrics/aggregate_results_data.csv", index=False)
+
+merge_result_files()
+exit()
+
+# default_colours = ['#1f77b4', '#ff7f0e', '#2ca02c', '#d62728', '#9467bd', '#8c564b', '#e377c2',
+#                    '#7f7f7f', '#bcbd22', '#17becf']
+#
+# metric_names = ["Grofman Distance", "Guru Weight Gini", "Chain Length Gini"]
+# y_values = ["Accuracy", "Optimal Alpha"]
+# folders = [
+#     "paper_experiments/Fig-delegation_graph_metrics/experiment-2023-11-23_16-08-35-805101-competencies_args-delegation_mech-name=BA_uniform/detailed_results/",
+#     "paper_experiments/Fig-delegation_graph_metrics/experiment-2023-11-23_16-10-37-391691-competencies_args-delegation_mech-name=BA_gaussian/detailed_results/",
+#     "paper_experiments/Fig-delegation_graph_metrics/experiment-2023-11-23_16-10-48-642192-competencies_args-delegation_mech-name=BA_exponential/detailed_results/",
+#     "paper_experiments/Fig-delegation_graph_metrics/experiment-2023-11-23_16-11-30-810406-competencies_args-delegation_mech-name=ER_uniform/detailed_results/",
+#     "paper_experiments/Fig-delegation_graph_metrics/experiment-2023-11-23_16-11-31-203187-competencies_args-delegation_mech-name=ER_gaussian/detailed_results/",
+#     "paper_experiments/Fig-delegation_graph_metrics/experiment-2023-11-23_16-12-02-128116-competencies_args-delegation_mech-name=ER_exponential/detailed_results/"
+# ]
+# del_mechs = {
+#     "max": "Max",
+#     "random_better": "Random Better",
+#     "proportional_better": "Prop. Better",
+#     "proportional_weighted": "Prop. Weighted"
+# }
+#
+# for folder in folders:
+#
+#     rows = []
+#     for del_mech, metric_name, y_val in itertools.product(del_mechs.keys(), metric_names, y_values):
+#         file_names = parse_file_names(folder_path=folder, del_mech=del_mech)
+#
+#         plt.ylabel(y_val)
+#         plt.xlabel(f"{metric_name}")
+#         plt.ylim((0, 1))
+#
+#         if metric_name == "Grofman Distance":
+#             plt.xlim((0, 100))
+#         else:
+#             plt.xlim((0, 1))
+#         network_type = "BA"
+#         if "name=ER" in folder:
+#             network_type = "ER"
+#         comps = "Uniform"
+#         if "_exponential" in folder:
+#             comps = "Exponential"
+#         if "_gaussian" in folder:
+#             comps = "Gaussian"
+#         title = f"{network_type} {del_mechs[del_mech]} with {comps} Competencies"
+#         plt.title(title)
+#
+#         new_rows = plot_metric_values(file_names, metric_name, title, y_value=y_val)
+#         rows += new_rows
+#
+#     columns = ["Details", "Competence Params", "metric value", "Y Value", "Spearman p", "Pearson p"]
+#     correlation_df = pd.DataFrame(data=rows, columns=columns)
+#     correlation_df.to_csv(f"{folder}/correlations.csv", index=False)
 
 
 # folder = "paper_experiments/Fig-delegation_graph_metrics/experiment-2023-11-23_16-08-35-805101-competencies_args-delegation_mech-name=BA_uniform/detailed_results/"
