@@ -7,7 +7,7 @@
 
 [experiment]
 # the prefix prepended to each output file
-experiment_name = "BA_exponential"
+experiment_name = "email_exponential"
 # number of random initializations to average results over
 trials = 30
 # True iff accuracy of direct democracy should be calculated as part of the experiment
@@ -20,7 +20,7 @@ calculate_liquid_prob = True
 output_path = "paper_experiments/Fig-real_networks/email"
 # how long each set of experiment parameters took to finish running
 cpu_time_ms = True
-chain_length = True
+individual_details = True
 grofman_distance = True
 
 [election]
@@ -52,8 +52,8 @@ guru_chance = 0.2
 skip_delegation = False
 # Whether or not to run trials to find the optimal alpha for a given network and voter setup
 # tests the given number of values, spaced evenly over [0,1] with the above number of samples
-find_optimal_alpha = False
-num_alphas_to_test = 11
+find_optimal_alpha = True
+num_alphas_to_test = 21
 # How many trials to average over at each alpha when computing optimal alpha
 # (Note: Each trial still uses the num_samples parameter above)
 optimal_alpha_search_trials = 30
