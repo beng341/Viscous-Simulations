@@ -217,7 +217,7 @@ def draw_competence_results():
     plt.show()
 
 
-def plot_optimal_alpha_heatmap(result_folders):
+def plot_optimal_alpha_heatmap(result_folders, network_name=None):
     """
 
     :return:
@@ -230,12 +230,13 @@ def plot_optimal_alpha_heatmap(result_folders):
         :return:
         """
         # load experiment results file
+        print(f"Beginning heatmaps for: {results_folder_path}")
         results = dict()
         for root, dirs, files in os.walk(results_folder_path):
             for file in files:
                 if file.endswith(".csv"):
                     if del_mech in file:
-                        print(file)
+                        # print(file)
                         df = pd.read_csv(os.path.join(root, file))
                         results[file] = df
 
@@ -255,7 +256,7 @@ def plot_optimal_alpha_heatmap(result_folders):
             if "gaussian" in exp_name:
                 means.append(key[2])
             elif "uniform" in exp_name:
-                means.append(round(np.mean(key), 1))
+                means.append(round(np.mean(key), 2))
             elif "exponential" in exp_name:
                 means.append(key[0])
 
@@ -263,6 +264,7 @@ def plot_optimal_alpha_heatmap(result_folders):
             opt_results[key] = opt_alpha
 
         # sort mean competence values
+        means = list(set(means))
         means.sort()
         alphas = [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0]
         alphas_dict = {round(j / 10, 3): j for j in range(len(alphas))}
@@ -274,9 +276,19 @@ def plot_optimal_alpha_heatmap(result_folders):
             # opts = opt_results[(0, 1, mean, 0.05)]
 
             for o in opts:
-                data[alphas_dict[o], idx] += 1
-
-        # print(data)
+                try:
+                    data[alphas_dict[o], idx] += 1
+                except KeyError:
+                    # Probably the value is some 0.x5 that's between 2 existing values. Add 0.5 to each nearby value.
+                    if f"{o}".endswith("5"):
+                        upper = round(o+0.05, 3)
+                        lower = round(o+0.05, 3)
+                        data[alphas_dict[upper], idx] += 0.5
+                        data[alphas_dict[lower], idx] += 0.5
+                    # print(f"KeyError - {o} not a valid alpha value.")
+                    # print(f"During error: mean={mean}, del_mech={del_mech}, idx={idx}")
+        print(f"# means: {len(means)}")
+        print(f"means: {means}")
 
         # put data onto a plot and save it
 
@@ -329,7 +341,10 @@ def plot_optimal_alpha_heatmap(result_folders):
     plt.colorbar(ax=axs, orientation="vertical", shrink=0.5, fraction=0.02, anchor=(7, 0.5))
     # plt.suptitle("Frequency of Optimal $\\alpha$ Values by Mean Voter Competence - BA Networks")
     # plt.suptitle("Frequency of Optimal $\\alpha$ Values by Mean Voter Competence - ER Networks")
-    plt.suptitle("Frequency of Optimal $\\alpha$ Values by Mean Voter Competence")
+    if network_name is None:
+        plt.suptitle("Frequency of Optimal $\\alpha$ Values by Mean Voter Competence")
+    else:
+        plt.suptitle(f"Frequency of Optimal $\\alpha$ Values by Mean Voter Competence - {network_name}")
 
     rows = ["Gaussian", "Uniform", "Exponential"]
     pad = 3
@@ -341,6 +356,9 @@ def plot_optimal_alpha_heatmap(result_folders):
     # plt.tight_layout()
     plt.subplots_adjust(hspace=0.1)
     plt.show()
+    plt.clf()
+    plt.close()
+    plt.cla()
             # plt.savefig(f"paper_experiments/Fig_1-optimal_alpha/plots/optimal_viscosity/{exp_name}-optimal_viscosity-{del_mech}.png")
 
 
@@ -415,19 +433,56 @@ def plot_grofman_distance():
 # plot_grofman_distance()
 
 
-result_folders = {
-    "BA_gaussian": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-43-57-129031-competencies_args-delegation_mech-name=BA_gaussian/detailed_results",
-    "BA_uniform": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-44-15-461351-competencies_args-delegation_mech-name=BA_uniform/detailed_results",
-    "BA_exponential": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-44-05-916800-competencies_args-delegation_mech-name=BA_exponential/detailed_results",
-    "ER_gaussian": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-43-02-365895-competencies_args-delegation_mech-name=ER_gaussian/detailed_results",
-    "ER_uniform": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-42-35-573598-competencies_args-delegation_mech-name=ER_uniform/detailed_results",
-    "ER_exponential": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-43-12-500611-competencies_args-delegation_mech-name=ER_exponential/detailed_results",
-}
-
 # result_folders = {
-#     "BA_gaussian": "paper_experiments/Fig-real_networks/celegansneural/experiment-2023-12-13_11-08-30-195578-competencies_args-delegation_mech-alpha-name=ER_gaussian/detailed_results",
-#     "BA_uniform": "paper_experiments/Fig-real_networks/celegansneural/experiment-2023-12-13_11-05-19-077918-competencies_args-delegation_mech-alpha-name=folder_uniform/detailed_results",
-#     "BA_exponential": "paper_experiments/Fig-real_networks/celegansneural/experiment-2023-12-13_11-15-06-510792-competencies_args-delegation_mech-alpha-name=BA_exponential/detailed_results",
+#     "BA_gaussian": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-43-57-129031-competencies_args-delegation_mech-name=BA_gaussian/detailed_results",
+#     "BA_uniform": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-44-15-461351-competencies_args-delegation_mech-name=BA_uniform/detailed_results",
+#     "BA_exponential": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-44-05-916800-competencies_args-delegation_mech-name=BA_exponential/detailed_results",
+#     "ER_gaussian": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-43-02-365895-competencies_args-delegation_mech-name=ER_gaussian/detailed_results",
+#     "ER_uniform": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-42-35-573598-competencies_args-delegation_mech-name=ER_uniform/detailed_results",
+#     "ER_exponential": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-43-12-500611-competencies_args-delegation_mech-name=ER_exponential/detailed_results",
 # }
 
-plot_optimal_alpha_heatmap(result_folders=result_folders)
+# celegansneural
+network_name = "celegansneural"
+result_folders = {
+    "BA_gaussian": "paper_experiments/Fig-real_networks/celegansneural/experiment-2023-12-20_14-32-09-843011-competencies_args-delegation_mech-alpha-name=celegansneural_gaussian/detailed_results",
+    "BA_uniform": "paper_experiments/Fig-real_networks/celegansneural/experiment-2023-12-20_14-31-56-198909-competencies_args-delegation_mech-alpha-name=celegansneural_uniform/detailed_results",
+    "BA_exponential": "paper_experiments/Fig-real_networks/celegansneural/experiment-2023-12-20_14-32-17-840454-competencies_args-delegation_mech-alpha-name=celegansneural_exponential/detailed_results",
+}
+plot_optimal_alpha_heatmap(result_folders=result_folders, network_name=network_name)
+
+# karate
+network_name = "karate"
+result_folders = {
+    "BA_gaussian": "paper_experiments/Fig-real_networks/karate/experiment-2023-12-20_14-25-59-361812-competencies_args-delegation_mech-alpha-name=karate_gaussian/detailed_results",
+    "BA_uniform": "paper_experiments/Fig-real_networks/karate/experiment-2023-12-20_14-26-26-022346-competencies_args-delegation_mech-alpha-name=karate_uniform/detailed_results",
+    "BA_exponential": "paper_experiments/Fig-real_networks/karate/experiment-2023-12-20_14-25-34-219933-competencies_args-delegation_mech-alpha-name=karate_exponential/detailed_results",
+}
+plot_optimal_alpha_heatmap(result_folders=result_folders, network_name=network_name)
+
+# jazz
+network_name = "jazz"
+result_folders = {
+    "BA_gaussian": "paper_experiments/Fig-real_networks/jazz/experiment-2023-12-20_14-27-35-103482-competencies_args-delegation_mech-alpha-name=jazz_gaussian/detailed_results",
+    "BA_uniform": "paper_experiments/Fig-real_networks/jazz/experiment-2023-12-20_14-27-23-666170-competencies_args-delegation_mech-alpha-name=jazz_uniform/detailed_results",
+    "BA_exponential": "paper_experiments/Fig-real_networks/jazz/experiment-2023-12-20_14-27-54-380849-competencies_args-delegation_mech-alpha-name=jazz_exponential/detailed_results",
+}
+plot_optimal_alpha_heatmap(result_folders=result_folders, network_name=network_name)
+
+# lesmis
+network_name = "lesmis"
+result_folders = {
+    "BA_gaussian": "paper_experiments/Fig-real_networks/lesmis/experiment-2023-12-20_14-27-59-774960-competencies_args-delegation_mech-alpha-name=lesmis_gaussian/detailed_results",
+    "BA_uniform": "paper_experiments/Fig-real_networks/lesmis/experiment-2023-12-20_14-27-56-105205-competencies_args-delegation_mech-alpha-name=lesmis_uniform/detailed_results",
+    "BA_exponential": "paper_experiments/Fig-real_networks/lesmis/experiment-2023-12-20_14-28-28-547255-competencies_args-delegation_mech-alpha-name=lesmis_exponential/detailed_results",
+}
+plot_optimal_alpha_heatmap(result_folders=result_folders, network_name=network_name)
+
+# dolphins
+network_name = "dolphins"
+result_folders = {
+    "BA_gaussian": "paper_experiments/Fig-real_networks/dolphins/experiment-2023-12-20_14-24-30-160145-competencies_args-delegation_mech-alpha-name=dolphin_gaussian/detailed_results",
+    "BA_uniform": "paper_experiments/Fig-real_networks/dolphins/experiment-2023-12-20_14-25-00-173836-competencies_args-delegation_mech-alpha-name=dolphins_uniform/detailed_results",
+    "BA_exponential": "paper_experiments/Fig-real_networks/dolphins/experiment-2023-12-20_14-24-13-609860-competencies_args-delegation_mech-alpha-name=dolphins_exponential/detailed_results",
+}
+plot_optimal_alpha_heatmap(result_folders=result_folders, network_name=network_name)
