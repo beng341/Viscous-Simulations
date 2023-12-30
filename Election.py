@@ -120,6 +120,8 @@ class Election:
             new_competencies = sorted(new_competence_order, key=lambda x: x[0][0])
             new_competencies = [nc[1] for nc in new_competencies]
             self.competencies = new_competencies
+        test = sum([d[1] for d in degrees])
+        print(f"Sum fo degrees: {test}")
         self.competencies_are_placed = True
 
     def reset_election(self):
