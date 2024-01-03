@@ -1,0 +1,39 @@
+[experiment]
+experiment_name = "ER_uniform_degree_based"
+trials = 50
+calculate_direct_prob = True
+calculate_liquid_prob = True
+
+[output]
+output_path = "paper_experiments/Fig-competence_placement"
+cpu_time_ms = True
+individual_details = True
+grofman_distance = True
+guru_weight_gini_index = True
+guru_weight_banzhaf_index = False
+chain_length_gini_index = True
+
+[election]
+num_voters = 100
+voter_network_type = "ER"
+voter_network_args = [(0.04, ), (0.1, ), (0.15, )]
+voter_network_path = "no_path"
+num_samples = 1000
+competencies_dist = "uniform"
+competencies_args = (0.4, 0.6)
+
+[delegation]
+delegation_mech = ["random_better", "max", "proportional_better", "proportional_weighted"]
+delegation_args = ()
+guru_chance = 0.2
+
+[viscosity]
+skip_delegation = False
+find_optimal_alpha = True
+num_alphas_to_test = 21
+optimal_alpha_search_trials = 30
+alpha = 1
+delegation_graph_type = "competence_based-graph"
+delegation_graph_args = (0.2, )
+competence_placement_method = ["degree", "inverse_degree"]
+
