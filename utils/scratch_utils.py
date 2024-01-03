@@ -119,6 +119,7 @@ def calculate_chain_and_component_accuracy(l=10, delegators_per_l=10, l_comp=0.8
         "election": {
             "num_voters": 100,
             "num_samples": 100000
+            # "num_samples": 100
         },
         "viscosity": {
             "alpha": viscosity,
@@ -149,7 +150,10 @@ def plot_stars_and_chains_accuracy():
 
     :return:
     """
-    plt.figure(figsize=(6.4, 4))
+    # plt.rcParams.update({'font.size': 12})
+    plt.rc('figure', titlesize=12)
+    plt.rc('axes', labelsize=12)
+    plt.figure(figsize=(6.4, 3.1))
     sc_result_dict = {
         (0.6, 0.5): [],
         (0.7, 0.5): [],
@@ -176,7 +180,7 @@ def plot_stars_and_chains_accuracy():
     plt.xlabel("$\\alpha$")
     plt.xticks(ticks=range(0, 101, 10), labels=[f"{round(i/100, 2)}" for i in range(0, 101, 10)])
     plt.legend(loc="lower left", ncols=3)
-    plt.tight_layout()
+    plt.tight_layout(rect=(0, -0.05, 1, 1.03))
     plt.show()
 
 
