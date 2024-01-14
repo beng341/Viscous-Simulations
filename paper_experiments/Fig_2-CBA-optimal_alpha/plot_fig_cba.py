@@ -8,8 +8,11 @@ import utils.plot_results as plt_util
 
 
 # 0. Set up plot environment
-fig, axs = plt.subplots(nrows=1, ncols=3, figsize=(12, 3.5))
+# plt.figure(figsize=(6.4, 3.1))
+fig, axs = plt.subplots(nrows=1, ncols=3, figsize=(12, 2.7))
+# fig, axs = plt.subplots(nrows=2, ncols=1, figsize=(6.4, 6.2))
 ax2s = []
+
 
 def draw_single_series(df, use_std=False, row_labels=[], col_values_to_include=dict(), rows_to_group_by=[], x_range_row=0, y_val_rows=[], params=None):
     """
@@ -28,7 +31,7 @@ def draw_single_series(df, use_std=False, row_labels=[], col_values_to_include=d
                                                      params=params)
 
 
-def add_plots_from_paths(ax, path_dict, attachment_params, show_opt_alpha):
+def add_plots_from_paths(ax, path_dict, attachment_params, show_opt_alpha, rc_params={}):
     """
 
     :param ax: Axis to draw upon
@@ -52,6 +55,7 @@ def add_plots_from_paths(ax, path_dict, attachment_params, show_opt_alpha):
         "lines.linewidth": "1",
         # "alpha": 1
     }
+    rc_param_dict.update(rc_params)
 
     draw_single_series(uniform_df,
                        row_labels=["Uniform"],
@@ -78,6 +82,8 @@ def add_plots_from_paths(ax, path_dict, attachment_params, show_opt_alpha):
                        params=rc_param_dict)
 
 
+
+
 show_opt_alpha = True
 paths_dict = {
     "uniform": "paper_experiments/Fig_2-CBA-optimal_alpha/experiment-2023-11-09_13-46-59-847998-competencies_args-delegation_graph_args-name=CBA_uniform/experiment-2023-11-09_13-46-59-847998-competencies_args-delegation_graph_args-name=CBA_uniform.csv",
@@ -91,8 +97,13 @@ paths_dict = {
 # add_plots_from_paths(axs[0], paths_dict, attachment_params="(0.2, -1.0)", show_opt_alpha=show_opt_alpha)
 # add_plots_from_paths(axs[1], paths_dict, attachment_params="(0.2, 0.0)", show_opt_alpha=show_opt_alpha)
 add_plots_from_paths(axs[0], paths_dict, attachment_params="(0.2, 1.0)", show_opt_alpha=show_opt_alpha)
+
+# ax2 = axs[0].twinx()
+# add_plots_from_paths(ax2, paths_dict, attachment_params="(0.2, 1.0)", show_opt_alpha=not show_opt_alpha, rc_params={"lines.linestyle": "--"})
 add_plots_from_paths(axs[1], paths_dict, attachment_params="(0.2, 1.0)", show_opt_alpha=not show_opt_alpha)
 
+# ax2.set_ylabel("Frequency $\\alpha^*$ < 1 (dashed)")
+# plt.delaxes(axs[1])
 
 #####################################################
 #       Add all non-data elements to figure
@@ -136,8 +147,6 @@ for y, ax in np.ndenumerate(axs):
         x_axis_label = "Example CBA Network"
         plt.xlabel(x_axis_label)
 
-
-
 # # Set 1st column title
 # plt.sca(axs[0])
 # # plt.title("CBA Attachment = -1")
@@ -170,6 +179,6 @@ fig.legend(lines, labels, loc='center', bbox_to_anchor=(0.5, 0.07), ncol=5)
 
 # fig.title("Placeholder")
 fig.tight_layout()
-fig.subplots_adjust(bottom=0.25)
+fig.subplots_adjust(bottom=0.3)
 
 plt.show()

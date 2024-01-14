@@ -9,8 +9,8 @@ import config
 from utils import file_utils as fu
 
 # config_path = os.getcwd() + "/config_examples/config_documented.txt"
-# config_path = os.getcwd() + "/paper_experiments/Fig-real_networks/folder_uniform_scratch.txt"
-config_path = os.getcwd() + "/paper_experiments/Fig-competence_placement/ER_gaussian-teeny.txt"
+config_path = os.getcwd() + "/paper_experiments/Fig_2-CBA-optimal_alpha/config-experiment-2023-11-09_12-49-00-983866-competencies_args-name=CBA_exponential.txt"
+# config_path = os.getcwd() + "/paper_experiments/Fig-competence_placement/ER_gaussian-teeny.txt"
 # config_path = os.getcwd() + "/paper_experiments/Fig-competence_placement/BA_gaussian_degree_inverse-teeny.txt"
 # config_path = os.getcwd() + "/paper_experiments/Fig-competence_placement/BA_gaussian-teeny.txt"
 

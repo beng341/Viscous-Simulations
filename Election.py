@@ -120,8 +120,6 @@ class Election:
             new_competencies = sorted(new_competence_order, key=lambda x: x[0][0])
             new_competencies = [nc[1] for nc in new_competencies]
             self.competencies = new_competencies
-        test = sum([d[1] for d in degrees])
-        print(f"Sum fo degrees: {test}")
         self.competencies_are_placed = True
 
     def reset_election(self):
@@ -180,15 +178,17 @@ class Election:
             delegations = du.delegation_graph_competence_based_attachment_simple(self, delegation_graph_args)
             delegation_forest = DF.forest_from_delegations(delegations, viscosity=self.viscosity)
             self.delegations = delegation_forest
+            # plt.figure(figsize=(6.4, 3.1))
             # nx.draw(delegation_forest.G, node_size=30, with_labels=False)
             # plt.show()
         elif delegation_graph_type == "competence_based-graph":
             delegations = du.delegation_graph_competence_based_attachment(self, delegation_graph_args)
             delegation_forest = DF.forest_from_delegations(delegations, viscosity=self.viscosity)
             self.delegations = delegation_forest
-            plt.figure(figsize=(4, 3.5))
-            # nx.draw(delegation_forest.G, node_size=15, with_labels=False)
-            # plt.show()
+            # plt.figure(figsize=(4, 3.5))
+            plt.figure(figsize=(6.4, 3.1))
+            nx.draw(delegation_forest.G, node_size=15, with_labels=False)
+            plt.show()
 
     def _run_delegation_mechanism(self, guru_chance, mechanism, args):
         """

@@ -372,7 +372,8 @@ def plot_optimal_alpha_heatmap(result_folders, network_name=None):
 
     plt.subplots_adjust(hspace=0.1, wspace=0.1)
     plt.tight_layout(rect=(-0.02, 0, 0.91, 1))
-    plt.show()
+    # plt.show()
+    plt.savefig(f"paper_experiments/Fig_1-optimal_alpha/plots/{network_name}.png")
     plt.clf()
     plt.close()
     plt.cla()
@@ -557,59 +558,68 @@ def plot_optimal_alpha_benefit():
 #     "ER_exponential": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-43-12-500611-competencies_args-delegation_mech-name=ER_exponential/detailed_results",
 # }
 
-# # celegansneural
-# network_name = "celegansneural"
-# result_folders = {
-#     "BA_gaussian": "paper_experiments/Fig-real_networks/celegansneural/experiment-2023-12-20_14-32-09-843011-competencies_args-delegation_mech-alpha-name=celegansneural_gaussian/detailed_results",
-#     "BA_uniform": "paper_experiments/Fig-real_networks/celegansneural/experiment-2023-12-20_14-31-56-198909-competencies_args-delegation_mech-alpha-name=celegansneural_uniform/detailed_results",
-#     "BA_exponential": "paper_experiments/Fig-real_networks/celegansneural/experiment-2023-12-20_14-32-17-840454-competencies_args-delegation_mech-alpha-name=celegansneural_exponential/detailed_results",
-# }
-# plot_optimal_alpha_heatmap(result_folders=result_folders, network_name=network_name)
-#
-# # karate
-# network_name = "karate"
-# result_folders = {
-#     "BA_gaussian": "paper_experiments/Fig-real_networks/karate/experiment-2023-12-20_14-25-59-361812-competencies_args-delegation_mech-alpha-name=karate_gaussian/detailed_results",
-#     "BA_uniform": "paper_experiments/Fig-real_networks/karate/experiment-2023-12-20_14-26-26-022346-competencies_args-delegation_mech-alpha-name=karate_uniform/detailed_results",
-#     "BA_exponential": "paper_experiments/Fig-real_networks/karate/experiment-2023-12-20_14-25-34-219933-competencies_args-delegation_mech-alpha-name=karate_exponential/detailed_results",
-# }
-# plot_optimal_alpha_heatmap(result_folders=result_folders, network_name=network_name)
-#
-# # jazz
-# network_name = "jazz"
-# result_folders = {
-#     "BA_gaussian": "paper_experiments/Fig-real_networks/jazz/experiment-2023-12-20_14-27-35-103482-competencies_args-delegation_mech-alpha-name=jazz_gaussian/detailed_results",
-#     "BA_uniform": "paper_experiments/Fig-real_networks/jazz/experiment-2023-12-20_14-27-23-666170-competencies_args-delegation_mech-alpha-name=jazz_uniform/detailed_results",
-#     "BA_exponential": "paper_experiments/Fig-real_networks/jazz/experiment-2023-12-20_14-27-54-380849-competencies_args-delegation_mech-alpha-name=jazz_exponential/detailed_results",
-# }
-# plot_optimal_alpha_heatmap(result_folders=result_folders, network_name=network_name)
-#
-# # lesmis
-# network_name = "lesmis"
-# result_folders = {
-#     "BA_gaussian": "paper_experiments/Fig-real_networks/lesmis/experiment-2023-12-20_14-27-59-774960-competencies_args-delegation_mech-alpha-name=lesmis_gaussian/detailed_results",
-#     "BA_uniform": "paper_experiments/Fig-real_networks/lesmis/experiment-2023-12-20_14-27-56-105205-competencies_args-delegation_mech-alpha-name=lesmis_uniform/detailed_results",
-#     "BA_exponential": "paper_experiments/Fig-real_networks/lesmis/experiment-2023-12-20_14-28-28-547255-competencies_args-delegation_mech-alpha-name=lesmis_exponential/detailed_results",
-# }
-# plot_optimal_alpha_heatmap(result_folders=result_folders, network_name=network_name)
-#
-# # dolphins
-# network_name = "dolphins"
-# result_folders = {
-#     "BA_gaussian": "paper_experiments/Fig-real_networks/dolphins/experiment-2023-12-20_14-24-30-160145-competencies_args-delegation_mech-alpha-name=dolphin_gaussian/detailed_results",
-#     "BA_uniform": "paper_experiments/Fig-real_networks/dolphins/experiment-2023-12-20_14-25-00-173836-competencies_args-delegation_mech-alpha-name=dolphins_uniform/detailed_results",
-#     "BA_exponential": "paper_experiments/Fig-real_networks/dolphins/experiment-2023-12-20_14-24-13-609860-competencies_args-delegation_mech-alpha-name=dolphins_exponential/detailed_results",
-# }
-# plot_optimal_alpha_heatmap(result_folders=result_folders, network_name=network_name)
-
-
-network_name = "artificial"
+# celegansneural
+network_name = "celegansneural"
 result_folders = {
-    "BA_gaussian": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-43-57-129031-competencies_args-delegation_mech-name=BA_gaussian/detailed_results",
-    "BA_uniform": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-44-15-461351-competencies_args-delegation_mech-name=BA_uniform/detailed_results",
-    "BA_exponential": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-44-05-916800-competencies_args-delegation_mech-name=BA_exponential/detailed_results",
-    "ER_gaussian": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-43-02-365895-competencies_args-delegation_mech-name=ER_gaussian/detailed_results",
-    "ER_uniform": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-42-35-573598-competencies_args-delegation_mech-name=ER_uniform/detailed_results",
-    "ER_exponential": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-43-12-500611-competencies_args-delegation_mech-name=ER_exponential/detailed_results",
+    "BA_gaussian": "paper_experiments/Fig-real_networks/celegansneural/experiment-2023-12-20_14-32-09-843011-competencies_args-delegation_mech-alpha-name=celegansneural_gaussian/detailed_results",
+    "BA_uniform": "paper_experiments/Fig-real_networks/celegansneural/experiment-2023-12-20_14-31-56-198909-competencies_args-delegation_mech-alpha-name=celegansneural_uniform/detailed_results",
+    "BA_exponential": "paper_experiments/Fig-real_networks/celegansneural/experiment-2023-12-20_14-32-17-840454-competencies_args-delegation_mech-alpha-name=celegansneural_exponential/detailed_results",
 }
-plot_optimal_alpha_heatmap(result_folders=result_folders, network_name="BA Networks")
+plot_optimal_alpha_heatmap(result_folders=result_folders, network_name=network_name)
+
+# karate
+network_name = "karate"
+result_folders = {
+    "BA_gaussian": "paper_experiments/Fig-real_networks/karate/experiment-2023-12-20_14-25-59-361812-competencies_args-delegation_mech-alpha-name=karate_gaussian/detailed_results",
+    "BA_uniform": "paper_experiments/Fig-real_networks/karate/experiment-2023-12-20_14-26-26-022346-competencies_args-delegation_mech-alpha-name=karate_uniform/detailed_results",
+    "BA_exponential": "paper_experiments/Fig-real_networks/karate/experiment-2023-12-20_14-25-34-219933-competencies_args-delegation_mech-alpha-name=karate_exponential/detailed_results",
+}
+plot_optimal_alpha_heatmap(result_folders=result_folders, network_name=network_name)
+
+# jazz
+network_name = "jazz"
+result_folders = {
+    "BA_gaussian": "paper_experiments/Fig-real_networks/jazz/experiment-2023-12-20_14-27-35-103482-competencies_args-delegation_mech-alpha-name=jazz_gaussian/detailed_results",
+    "BA_uniform": "paper_experiments/Fig-real_networks/jazz/experiment-2023-12-20_14-27-23-666170-competencies_args-delegation_mech-alpha-name=jazz_uniform/detailed_results",
+    "BA_exponential": "paper_experiments/Fig-real_networks/jazz/experiment-2023-12-20_14-27-54-380849-competencies_args-delegation_mech-alpha-name=jazz_exponential/detailed_results",
+}
+plot_optimal_alpha_heatmap(result_folders=result_folders, network_name=network_name)
+
+# lesmis
+network_name = "lesmis"
+result_folders = {
+    "BA_gaussian": "paper_experiments/Fig-real_networks/lesmis/experiment-2023-12-20_14-27-59-774960-competencies_args-delegation_mech-alpha-name=lesmis_gaussian/detailed_results",
+    "BA_uniform": "paper_experiments/Fig-real_networks/lesmis/experiment-2023-12-20_14-27-56-105205-competencies_args-delegation_mech-alpha-name=lesmis_uniform/detailed_results",
+    "BA_exponential": "paper_experiments/Fig-real_networks/lesmis/experiment-2023-12-20_14-28-28-547255-competencies_args-delegation_mech-alpha-name=lesmis_exponential/detailed_results",
+}
+plot_optimal_alpha_heatmap(result_folders=result_folders, network_name=network_name)
+
+# dolphins
+network_name = "dolphins"
+result_folders = {
+    "BA_gaussian": "paper_experiments/Fig-real_networks/dolphins/experiment-2023-12-20_14-24-30-160145-competencies_args-delegation_mech-alpha-name=dolphin_gaussian/detailed_results",
+    "BA_uniform": "paper_experiments/Fig-real_networks/dolphins/experiment-2023-12-20_14-25-00-173836-competencies_args-delegation_mech-alpha-name=dolphins_uniform/detailed_results",
+    "BA_exponential": "paper_experiments/Fig-real_networks/dolphins/experiment-2023-12-20_14-24-13-609860-competencies_args-delegation_mech-alpha-name=dolphins_exponential/detailed_results",
+}
+plot_optimal_alpha_heatmap(result_folders=result_folders, network_name=network_name)
+
+# dolphins
+network_name = "email"
+result_folders = {
+    "BA_gaussian": "paper_experiments/Fig-real_networks/email/experiment-2023-12-20_14-59-05-412762-competencies_args-delegation_mech-alpha-name=email_gaussian/detailed_results",
+    "BA_uniform": "paper_experiments/Fig-real_networks/email/experiment-2023-12-20_14-58-49-837160-competencies_args-delegation_mech-alpha-name=email_uniform/detailed_results",
+    "BA_exponential": "paper_experiments/Fig-real_networks/email/experiment-2023-12-20_14-59-07-097246-competencies_args-delegation_mech-alpha-name=email_exponential/detailed_results",
+}
+plot_optimal_alpha_heatmap(result_folders=result_folders, network_name=network_name)
+
+
+# network_name = "artificial"
+# result_folders = {
+#     "BA_gaussian": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-43-57-129031-competencies_args-delegation_mech-name=BA_gaussian/detailed_results",
+#     "BA_uniform": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-44-15-461351-competencies_args-delegation_mech-name=BA_uniform/detailed_results",
+#     "BA_exponential": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-44-05-916800-competencies_args-delegation_mech-name=BA_exponential/detailed_results",
+#     "ER_gaussian": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-43-02-365895-competencies_args-delegation_mech-name=ER_gaussian/detailed_results",
+#     "ER_uniform": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-42-35-573598-competencies_args-delegation_mech-name=ER_uniform/detailed_results",
+#     "ER_exponential": "paper_experiments/Fig_1-optimal_alpha/long/experiment-2023-11-01_17-43-12-500611-competencies_args-delegation_mech-name=ER_exponential/detailed_results",
+# }
+# plot_optimal_alpha_heatmap(result_folders=result_folders, network_name="BA Networks")
